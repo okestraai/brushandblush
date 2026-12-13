@@ -91,3 +91,18 @@ Consequences:
   All prices in the seed are placeholders pending the owner's pricing decision.
 - **Square designs**: none of the four PRD sizes is square, so the seed has no square designs. Owner to decide on a
   square size or letterboxing before the pipeline generates square art.
+
+## 2026-12-13 — Together AI is the LLM provider, as in DocuIntelli
+All text-LLM work goes through Together AI's OpenAI-compatible chat API
+(`https://api.together.xyz/v1/chat/completions`), the provider DocuIntelli uses
+(`DocuIntelli-azure/server/src/services/llmRouter.ts`). Port its lessons:
+- One `LlmClient` interface (token `LLM_CLIENT`) with a Together implementation and a mock for tests.
+- The model name is an admin setting (`LLM_MODEL`), not code, so it changes without a release.
+- Send `reasoning: { enabled: false }`: Together's thinking models otherwise spend max_tokens on
+  hidden reasoning and return an empty answer with HTTP 200.
+- Retries with backoff, a first-byte timeout, and a per-run cost cap (SEED-4).
+- `TOGETHER_API_KEY` in env; never logged.
+Uses: seed brief expansion and metadata (titles, descriptions, tags, colour guides, detail level,
+age band; PRD §18 steps 1 and 6), prompt building, and text checks on review text and gift
+messages. Not used for image safety decisions (those stay with ContentClassifier/HashMatcher).
+Image generation stays behind ImageGenerator; Together's hosted image models are one candidate (D3).

@@ -13,6 +13,9 @@ You build Milestones 6 and 7 of PRD §15 and the seeding pipeline in §18.
 - `pipeline/`: one resumable CLI per collection/category/brief (SEED-1); ImageGenerator interface (SEED-2); over-generate 50%; cost cap; run and coverage reports (SEED-4, SEED-5); prompt blocklist for real people, artists, brands, characters (SEED-9).
 - `apps/imaging` (Python): pure black/white conversion, despeckle, vector trace, closed-region and line-weight checks, duplicate detection (perceptual hash), watermarking, per-size masters.
 
+## LLM
+- All text-LLM calls go through `LlmClient` with the Together AI implementation (see DECISIONS.md, 2026-12-13). Port the patterns from `DocuIntelli-azure/server/src/services/llmRouter.ts`: model from settings, reasoning disabled, retries, timeout, cost cap. Use it for brief expansion and design metadata.
+
 ## Rules
 - Prompts and outputs are stored with each design for audit (MOD-5). Intimate prompts always specify adults.
 - Dev/staging seeded designs publish immediately; production publishes only reviewed ones (SEED-6).

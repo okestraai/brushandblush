@@ -6,6 +6,7 @@
 - [ ] D3 Image model for Couples + Kids catalog
 - [x] D4 Not needed for MVP (no explicit assets)
 - [x] D5 Phase 2 (custom outlines, group packs, two-address shipping, gifting, reviews, wishlists) is in the MVP (decided 2026-12-13)
+- [x] D8 LLM provider: Together AI, same as DocuIntelli (decided 2026-12-13)
 - [ ] D6 Photo-to-line-art approach/model for custom outlines
 - [ ] D7 Upload safety vendors: nudity classifier + CSAM hash-matching service (apply early; vendor approval takes time); reporting procedure with counsel
 - [ ] Product name and brand tone (UX proposal in docs/design/brand.md: two directions, recommends A "Sunday Studio"; owner to pick)
@@ -18,7 +19,7 @@
 ## Wave 2 (parallel, after the M1 contract is in place)
 - [ ] catalog-gate-engineer: M2 catalog + search + kids/couples separation + signed asset URLs (M5 age gate deferred with Intimate)
 - [ ] commerce-engineer: M3 configurator + pricing; M4 cart, checkout, Stripe, webhooks, emails, downloads
-- [ ] admin-pipeline-engineer: M6 admin console; M7 seeding pipeline + imaging worker
+- [ ] admin-pipeline-engineer: M6 admin console; M7 seeding pipeline + imaging worker; LlmClient (Together AI) per DECISIONS.md
 - [ ] ux-designer: UI review of each screen; design page, configurator, cart, admin review queue specs
 - [ ] qa-safety-reviewer: review-M2..M7
 
