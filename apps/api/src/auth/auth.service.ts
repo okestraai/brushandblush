@@ -59,10 +59,16 @@ export class AuthService {
   ) {}
 
   // ── password ────────────────────────────────────────────────────────────────
-  async signUp(input: SignUpRequest, meta: SessionMeta): Promise<AuthOutcome> {
+  private async assertSignupsOpen(): Promise<void> {
     if (!(await this.settings.get('SIGNUPS_ENABLED'))) {
       throw new ApiException(HttpStatus.FORBIDDEN, 'signups_closed', 'New accounts are paused right now');
     }
+  }
+
+  async signUp(input: SignUpRequest, meta: SessionMeta): Promise<AuthOutcome> {
+    await this.assertSignupsOpen();
+    // M1-F11 (NFR-6): every sign-up sends an email, so cap them per client address.
+    await this.limiter.hit(`signup-ip:${meta.ip ?? 'unknown'}`, this.env.SIGNUP_MAX_PER_ADDRESS, this.env.SIGNUP_WINDOW_SECONDS);
     const existing = await this.prisma.user.findUnique({ where: { email: input.email } });
     if (existing) throw new ApiException(HttpStatus.CONFLICT, 'email_taken', 'An account with this email already exists. Sign in instead.');
     const user = await this.prisma.user.create({
@@ -122,11 +128,12 @@ export class AuthService {
     if (!row || row.usedAt || row.expiresAt < now) throw invalid;
     const { count } = await this.prisma.magicLinkToken.updateMany({ where: { id: row.id, usedAt: null }, data: { usedAt: now } });
     if (count === 0) throw invalid;
-    const user = await this.prisma.user.upsert({
-      where: { email: row.email },
-      create: { email: row.email, emailVerifiedAt: now },
-      update: {},
-    });
+    // M1-F05 (ACC-1): a magic link signs in an existing account; it only creates one while sign-ups are open.
+    let user = await this.prisma.user.findUnique({ where: { email: row.email } });
+    if (!user) {
+      await this.assertSignupsOpen();
+      user = await this.prisma.user.upsert({ where: { email: row.email }, create: { email: row.email, emailVerifiedAt: now }, update: {} });
+    }
     const verified = user.emailVerifiedAt ? user : await this.prisma.user.update({ where: { id: user.id }, data: { emailVerifiedAt: now } });
     return this.completeFirstFactor(verified, meta);
   }
@@ -149,6 +156,8 @@ export class AuthService {
           data: { [subField]: id.sub, emailVerifiedAt: byEmail.emailVerifiedAt ?? new Date() },
         });
       } else {
+        // M1-F05: same rule for Google / Apple: no new accounts while sign-ups are closed.
+        await this.assertSignupsOpen();
         user = await this.prisma.user.create({
           data: { email: id.email, name: input.name ?? id.name, [subField]: id.sub, emailVerifiedAt: id.emailVerified ? new Date() : null },
         });

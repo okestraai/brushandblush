@@ -1,0 +1,9 @@
+{
+  "id": "scene-expansion",
+  "version": 1,
+  "job": "text",
+  "description": "LLM: expand a category's seed scene ideas into more distinct scenes (PRD §18 step 1).",
+  "template": "You write scene ideas for a colouring-kit store. Category: {{category}} ({{audience}}). Write {{count}} new, distinct scene ideas in the spirit of the examples. Each is one short phrase (max 12 words) describing what the people or subjects are doing and where. Never name real people, artists, brands, films, games or characters. {{audienceRule}} Answer as JSON: {\"scenes\": [\"...\"]}.",
+  "negative": "",
+  "strictSuffix": ""
+}

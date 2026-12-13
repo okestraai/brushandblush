@@ -223,6 +223,9 @@ model User {
   totpSecretEnc    String?   @map("totp_secret_enc")
   totpEnabledAt    DateTime? @map("totp_enabled_at")
   disabledAt       DateTime? @map("disabled_at")
+  /// ACC-4 tombstone (M1-F02/F03): set when the account was deleted but the row is kept (legal hold or audit history).
+  /// Personal fields are blanked, sign-in is impossible; the id keeps audit rows and held uploads attributable.
+  deletedAt        DateTime? @map("deleted_at")
   createdAt        DateTime  @default(now()) @map("created_at")
   updatedAt        DateTime  @updatedAt @map("updated_at")
 
@@ -237,6 +240,8 @@ model User {
   reviews       Review[]         @relation("ReviewAuthor")
   moderatedReviews Review[]      @relation("ReviewModerator")
   wishlists     Wishlist[]
+  designReviews DesignReview[] @relation("DesignReviewer")
+  orderNotes    OrderNote[]    @relation("OrderNoteAuthor")
 
   @@map("users")
 }
@@ -251,6 +256,10 @@ model RefreshToken {
   mfaVerified Boolean   @default(false) @map("mfa_verified")
   expiresAt   DateTime  @map("expires_at")
   revokedAt   DateTime? @map("revoked_at")
+  /// M1-F13: set when revoked by rotation (not sign-out / reuse); starts the concurrent-tab grace window.
+  rotatedAt   DateTime? @map("rotated_at")
+  /// M1-F13: the one grace sibling for this rotated token has been issued.
+  graceUsedAt DateTime? @map("grace_used_at")
   userAgent   String?   @map("user_agent")
   ip          String?
   createdAt   DateTime  @default(now()) @map("created_at")
@@ -376,7 +385,8 @@ model Design {
 
   collection Collection?       @relation(fields: [collectionId, audience], references: [id, audience], onDelete: Restrict, onUpdate: Cascade)
   category   Category?         @relation(fields: [categoryId, collectionId], references: [id, collectionId], onDelete: Restrict, onUpdate: Cascade)
-  owner      User?             @relation("CustomDesignOwner", fields: [ownerUserId], references: [id], onDelete: SetNull)
+  /// Cascade (M1-F03a): a custom design is the customer's personal data and goes with a hard-deleted account.
+  owner      User?             @relation("CustomDesignOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
   sourceJob  ConversionJob?    @relation(fields: [sourceJobId], references: [id], onDelete: SetNull)
   reviews    Review[]
   wishlisted WishlistItem[]
@@ -386,6 +396,8 @@ model Design {
   cartItems  CartItem[]
   orderItems OrderItem[]
   merchViews MerchViewDesign[]
+  designReviews DesignReview[]
+  generation    DesignGeneration?
 
   @@unique([storefront, slug])
   @@index([storefront, status, audience])
@@ -478,7 +490,11 @@ model SizeOption {
   aspectRatio        String  @map("aspect_ratio")
   basePriceCents     Int     @map("base_price_cents")
   downloadPriceCents Int     @map("download_price_cents")
-  isDefault          Boolean @default(false) @map("is_default")
+  /// docs/pricing.md: price of each additional copy at this size (ADM-6 editable).
+  additionalCopyCents Int    @default(0) @map("additional_copy_cents")
+  /// Legacy Duet-era column, back-filled into additional_copy_cents and unused (drop in a cleanup migration).
+  secondCopyCents     Int    @default(0) @map("second_copy_cents")
+  isDefault         Boolean @default(false) @map("is_default")
   sortOrder          Int     @default(0) @map("sort_order")
   active             Boolean @default(true)
 
@@ -574,8 +590,27 @@ model Upload {
   deletedAt         DateTime?    @map("deleted_at")
   createdAt         DateTime     @default(now()) @map("created_at")
   updatedAt         DateTime     @updatedAt @map("updated_at")
+  // custom-outline-engineer (migration 20261213260000_custom_outlines). Trigger uploads_legal_hold_locked keeps a
+  // frozen row's status, owner, storage key and deletion locked (MOD-10).
+  /// MOD-12: which consent statement was accepted, and from where.
+  consentVersion       String?   @map("consent_version")
+  consentIp            String?   @map("consent_ip")
+  /// Orientation-corrected, metadata-free working copy written by the imaging worker (CUS-1, NFR-7).
+  normalizedKey        String?   @map("normalized_key")
+  widthPx              Int?      @map("width_px")
+  heightPx             Int?      @map("height_px")
+  /// Photo-quality metrics from the worker (blur, brightness, faces). Never image data.
+  quality              Json?
+  warnings             String[]  @default([])
+  regenerationsUsed    Int       @default(0) @map("regenerations_used")
+  /// MOD-13: the one-business-day promise for an upload in review.
+  reviewReplyBy        DateTime? @map("review_reply_by")
+  outcomeEmailedAt     DateTime? @map("outcome_emailed_at")
+  deletionRequestedAt  DateTime? @map("deletion_requested_at")
 
-  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Restrict (M1-F02, MOD-10): deleting a user never silently removes uploads; AccountService handles them and
+  /// trigger uploads_frozen_no_delete refuses to delete a frozen (legal-hold) upload at all.
+  user           User            @relation(fields: [userId], references: [id], onDelete: Restrict)
   conversionJobs ConversionJob[]
 
   @@index([userId])
@@ -593,6 +628,23 @@ model ConversionJob {
   error       String?
   createdAt   DateTime    @default(now()) @map("created_at")
   updatedAt   DateTime    @updatedAt @map("updated_at")
+  // custom-outline-engineer (migration 20261213260000_custom_outlines)
+  /// Crop rectangle as fractions of the working copy.
+  crop             Json?
+  orientation      String    @default("portrait")
+  seed             Int       @default(0)
+  isRegeneration   Boolean   @default(false) @map("is_regeneration")
+  /// Worker result per variant + the MOD-11 rescan verdict. Keys only, never image data.
+  variants         Json?
+  withheldCount    Int       @default(0) @map("withheld_count")
+  /// retryable | service_down | policy | in_review
+  failure          String?
+  startedAt        DateTime? @map("started_at")
+  finishedAt       DateTime? @map("finished_at")
+  durationMs       Int?      @map("duration_ms")
+  /// EC-CUS-09: email the customer when the conversion service is back.
+  notifyOnRecovery Boolean   @default(false) @map("notify_on_recovery")
+  notifiedAt       DateTime? @map("notified_at")
 
   upload  Upload  @relation(fields: [uploadId], references: [id], onDelete: Cascade)
   designs Design[]
@@ -608,6 +660,10 @@ model Cart {
   storefront Storefront @default(main)
   userId     String?    @map("user_id")
   guestToken String?    @unique @map("guest_token")
+  /// CHK-5: promo code entered on this cart (re-validated on every read).
+  promoCode  String?    @map("promo_code")
+  /// CFG-5: per-medium de-dup answers `{ [mediumId]: { choice: 'share' | 'each', lineCount } }`.
+  supplyChoices Json    @default("{}") @map("supply_choices")
   expiresAt  DateTime?  @map("expires_at")
   createdAt  DateTime   @default(now()) @map("created_at")
   updatedAt  DateTime   @updatedAt @map("updated_at")
@@ -632,11 +688,16 @@ model CartItem {
   sizeId         String    @map("size_id")
   mediumId       String?   @map("medium_id")
   kitType        KitType   @map("kit_type")
-  format         KitFormat
+  /// Legacy (DECISIONS "Copies replace the Duet/Shared formats"): always null for new lines; `quantity` = copies.
+  format         KitFormat?
   quantity       Int       @default(1)
   addOnIds       String[]  @default([]) @map("add_on_ids")
   unitPriceCents Int       @map("unit_price_cents")
   createdAt      DateTime  @default(now()) @map("created_at")
+  /// Full kit only: 12 or 24 colours.
+  supplySet      Int?      @map("supply_set")
+  /// EC-CART-07: last write wins per item.
+  updatedAt      DateTime  @default(now()) @updatedAt @map("updated_at")
 
   cart     Cart       @relation(fields: [cartId], references: [id], onDelete: Cascade)
   parent   CartItem?  @relation("CartGroupPack", fields: [parentItemId], references: [id], onDelete: Cascade)
@@ -674,6 +735,10 @@ model Order {
   notes           String?
   createdAt       DateTime    @default(now()) @map("created_at")
   updatedAt       DateTime    @updatedAt @map("updated_at")
+  /// CHK-7: the checkout session whose verified webhook created this order (one order per session).
+  checkoutSessionId String?   @unique @map("checkout_session_id")
+  /// sha256 of the guest order-view token (`/order/:number?t=`), ACC-3.
+  accessTokenHash   String?   @map("access_token_hash")
 
   user      User?              @relation(fields: [userId], references: [id], onDelete: SetNull)
   promoCode PromoCode?         @relation(fields: [promoCodeId], references: [id], onDelete: SetNull)
@@ -681,6 +746,8 @@ model Order {
   payments  Payment[]
   shipments Shipment[]
   events    OrderStatusEvent[]
+  adminNotes OrderNote[]
+  problems  OrderProblem[]
 
   @@index([storefront, status])
   @@index([email])
@@ -700,7 +767,8 @@ model OrderItem {
   sizeLabel      String       @map("size_label")
   mediumName     String?      @map("medium_name")
   kitType        KitType      @map("kit_type")
-  format         KitFormat
+  /// Legacy: null for new orders; `quantity` = copies.
+  format         KitFormat?
   quantity       Int
   unitPriceCents Int          @map("unit_price_cents")
   lineTotalCents Int          @map("line_total_cents")
@@ -708,6 +776,16 @@ model OrderItem {
   /// DIG-5: per-item download limit (admin can reset) and count.
   downloadLimit  Int?         @map("download_limit")
   downloadCount  Int          @default(0) @map("download_count")
+  /// FUL-1 / DIG-2 rendered files in the `print-files` container (vector PDF + 300 DPI PNG).
+  printFileKey   String?      @map("print_file_key")
+  pngFileKey     String?      @map("png_file_key")
+  /// pending | rendering | ready | failed
+  fileStatus     String       @default("pending") @map("file_status")
+  filesReadyAt   DateTime?    @map("files_ready_at")
+  /// DIG-9: the first successful file request makes a download non-refundable.
+  firstDownloadedAt DateTime? @map("first_downloaded_at")
+  /// EC-FUL-01: a rejected print file is regenerated once automatically.
+  printRegenerations Int      @default(0) @map("print_regenerations")
 
   order         Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
   parent        OrderItem?     @relation("OrderGroupPack", fields: [parentItemId], references: [id], onDelete: Cascade)
@@ -715,6 +793,7 @@ model OrderItem {
   design        Design?        @relation(fields: [designId], references: [id], onDelete: SetNull)
   shipmentItems ShipmentItem[]
   reviews       Review[]
+  downloadEvents DownloadEvent[]
 
   @@index([orderId])
   @@map("order_items")
@@ -769,6 +848,15 @@ model Shipment {
   isGift          Boolean        @default(false) @map("is_gift")
   giftMessage     String?        @map("gift_message")
   hidePrices      Boolean        @default(false) @map("hide_prices")
+  /// CFG-8: which cart destination (0 or 1) this shipment serves.
+  destination     Int            @default(0)
+  methodCode      String?        @map("method_code")
+  shippingCents   Int            @default(0) @map("shipping_cents")
+  /// FUL-2: submission attempts; dead-lettered after the limit.
+  submitAttempts  Int            @default(0) @map("submit_attempts")
+  lastError       String?        @map("last_error")
+  deadLetteredAt  DateTime?      @map("dead_lettered_at")
+  problemReason   String?        @map("problem_reason")
   createdAt       DateTime       @default(now()) @map("created_at")
   updatedAt       DateTime       @updatedAt @map("updated_at")
 
@@ -867,10 +955,136 @@ model PromoCode {
   active                Boolean    @default(true)
   createdAt             DateTime   @default(now()) @map("created_at")
 
-  orders Order[]
+  orders      Order[]
+  redemptions PromoRedemption[]
 
   @@unique([storefront, code])
   @@map("promo_codes")
+}
+
+// ─── Commerce lane additions (commerce-engineer: M3, M4, M8) ───────────────────
+
+/// CHK-7: what the customer agreed to pay. Only the verified payment webhook turns it into an order.
+model CheckoutSession {
+  id                String     @id @default(cuid())
+  storefront        Storefront @default(main)
+  cartId            String?    @map("cart_id")
+  userId            String?    @map("user_id")
+  email             String
+  provider          String
+  providerSessionId String?    @unique @map("provider_session_id")
+  /// EC-CHK-02: same cart + same totals => same key => same provider session => one charge.
+  idempotencyKey    String     @unique @map("idempotency_key")
+  /// sha256 of the browser's checkout cookie: only that browser (or the signed-in owner) polls for the order.
+  accessTokenHash   String     @map("access_token_hash")
+  /// open | completed | failed | expired
+  status            String     @default("open")
+  snapshot          Json
+  subtotalCents     Int        @map("subtotal_cents")
+  discountCents     Int        @map("discount_cents")
+  shippingCents     Int        @map("shipping_cents")
+  taxCents          Int        @map("tax_cents")
+  totalCents        Int        @map("total_cents")
+  orderId           String?    @unique @map("order_id")
+  failureReason     String?    @map("failure_reason")
+  createdAt         DateTime   @default(now()) @map("created_at")
+  updatedAt         DateTime   @updatedAt @map("updated_at")
+
+  @@index([cartId])
+  @@map("checkout_sessions")
+}
+
+/// NFR-10 / CHK-7: every verified webhook event, processed at most once per (source, event id).
+model WebhookEvent {
+  id          String    @id @default(cuid())
+  source      String
+  eventId     String    @map("event_id")
+  type        String
+  receivedAt  DateTime  @default(now()) @map("received_at")
+  processedAt DateTime? @map("processed_at")
+
+  @@unique([source, eventId])
+  @@map("webhook_events")
+}
+
+/// FUL-2: jobs that exhausted their retries. Support resolves them.
+model DeadLetterJob {
+  id         String    @id @default(cuid())
+  queue      String
+  payload    Json
+  error      String
+  attempts   Int
+  createdAt  DateTime  @default(now()) @map("created_at")
+  resolvedAt DateTime? @map("resolved_at")
+
+  @@index([queue, resolvedAt])
+  @@map("dead_letter_jobs")
+}
+
+/// CHK-5: single use per customer.
+model PromoRedemption {
+  id          String   @id @default(cuid())
+  promoCodeId String   @map("promo_code_id")
+  orderId     String   @map("order_id")
+  email       String
+  userId      String?  @map("user_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  promoCode PromoCode @relation(fields: [promoCodeId], references: [id], onDelete: Cascade)
+
+  @@unique([promoCodeId, email])
+  @@map("promo_redemptions")
+}
+
+/// DIG-5 / DIG-9 / EC-DIG-07: download log (time, device) kept as evidence.
+model DownloadEvent {
+  id          String   @id @default(cuid())
+  orderItemId String   @map("order_item_id")
+  file        String
+  ip          String?
+  userAgent   String?  @map("user_agent")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  orderItem OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+
+  @@index([orderItemId])
+  @@map("download_events")
+}
+
+/// ORD-4: report a problem with photos. Outcome is a reprint or a refund.
+model OrderProblem {
+  id           String    @id @default(cuid())
+  orderId      String    @map("order_id")
+  /// damaged | misprinted | missing_items | faulty_file
+  kind         String
+  description  String    @default("")
+  photoKeys    String[]  @default([]) @map("photo_keys")
+  /// open | resolved
+  status       String    @default("open")
+  /// reprint | refund
+  outcome      String?
+  resolvedById String?   @map("resolved_by_id")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  resolvedAt   DateTime? @map("resolved_at")
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@map("order_problems")
+}
+
+/// CFG-7 / EC-CART-06: quantities over the group-pack limit go to a "contact us for events" form.
+model EventEnquiry {
+  id        String    @id @default(cuid())
+  name      String
+  email     String
+  headCount Int       @map("head_count")
+  eventDate DateTime? @map("event_date")
+  designId  String?   @map("design_id")
+  message   String    @default("")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("event_enquiries")
 }
 
 // ─── Moderation, settings, audit ───────────────────────────────────────────────
@@ -922,7 +1136,8 @@ model AuditLog {
   ip          String?
   createdAt   DateTime @default(now()) @map("created_at")
 
-  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  /// Restrict (M1-F03b): audit rows are append-only, so their actor is tombstoned (users.deleted_at), never deleted.
+  actor User? @relation(fields: [actorId], references: [id], onDelete: Restrict)
 
   @@index([subjectType, subjectId])
   @@index([createdAt])
@@ -941,3 +1156,110 @@ model AuditLog {
 //  order_items_no_adult_rating_mvp  same rule on order snapshots
 //  *_cents_nonneg                   money columns are non-negative
 //  audit_logs_append_only           trigger: UPDATE / DELETE on audit_logs raise
+//  uploads_frozen_no_delete         trigger: DELETE of a frozen upload raises (MOD-10 legal hold, M1-F02)
+
+// ─── Admin console + seeding pipeline (admin-pipeline-engineer, M6/M7) ─────────
+
+enum DesignReviewDecision {
+  approve
+  reject
+  send_back
+}
+
+/// MOD-6: kids designs need a `first` and a `second` approval from two different reviewers.
+enum DesignReviewStage {
+  first
+  second
+}
+
+enum SeedRunStatus {
+  running
+  completed
+  stopped
+  failed
+}
+
+/// MOD-1 / MOD-3 / MOD-6 / SEED-7: every reviewer decision on a catalog design, with the rating the
+/// reviewer confirmed. Bulk approvals are marked; for kids they only ever count as the first approval (G-15).
+model DesignReview {
+  id              String               @id @default(cuid())
+  designId        String               @map("design_id")
+  reviewerId      String?              @map("reviewer_id")
+  decision        DesignReviewDecision
+  stage           DesignReviewStage?
+  bulk            Boolean              @default(false)
+  ratingConfirmed DesignRating         @map("rating_confirmed")
+  note            String?
+  createdAt       DateTime             @default(now()) @map("created_at")
+
+  design   Design @relation(fields: [designId], references: [id], onDelete: Cascade)
+  reviewer User?  @relation("DesignReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+
+  @@index([designId, createdAt])
+  @@map("design_reviews")
+}
+
+/// MOD-5 / ADM-2 / SEED-9: how a seeded design was made (brief, versioned prompt template, the exact
+/// prompt, generator and model version, LLM output, automated check results, perceptual hash).
+model DesignGeneration {
+  id              String       @id @default(cuid())
+  designId        String       @unique @map("design_id")
+  runId           String?      @map("run_id")
+  rowKey          String       @map("row_key")
+  scene           String
+  templateId      String       @map("template_id")
+  templateVersion Int          @map("template_version")
+  prompt          String
+  negativePrompt  String       @default("") @map("negative_prompt")
+  generator       String
+  modelVersion    String       @map("model_version")
+  seed            Int?
+  llmModel        String?      @map("llm_model")
+  llmOutput       Json?        @map("llm_output")
+  checks          Json?
+  checksPassed    Boolean      @default(false) @map("checks_passed")
+  perceptualHash  String?      @map("perceptual_hash")
+  proposedRating  DesignRating @map("proposed_rating")
+  createdAt       DateTime     @default(now()) @map("created_at")
+
+  design Design   @relation(fields: [designId], references: [id], onDelete: Cascade)
+  run    SeedRun? @relation(fields: [runId], references: [id], onDelete: SetNull)
+
+  @@index([runId])
+  @@map("design_generations")
+}
+
+/// SEED-1/4/5: one pipeline run. Progress for resume lives in the run's state file; the report and
+/// coverage report are copied here so the admin console can show them.
+model SeedRun {
+  id           String        @id
+  scope        String
+  status       SeedRunStatus @default(running)
+  options      Json          @default("{}")
+  report       Json?
+  coverage     Json?
+  costCents    Int           @default(0) @map("cost_cents")
+  costCapCents Int           @map("cost_cap_cents")
+  startedAt    DateTime      @default(now()) @map("started_at")
+  finishedAt   DateTime?     @map("finished_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  generations DesignGeneration[]
+
+  @@map("seed_runs")
+}
+
+/// ADM-7: staff notes on an order (every add is audit-logged too).
+model OrderNote {
+  id        String   @id @default(cuid())
+  orderId   String   @map("order_id")
+  authorId  String?  @map("author_id")
+  body      String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  order  Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  author User? @relation("OrderNoteAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@map("order_notes")
+}

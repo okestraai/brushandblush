@@ -3,7 +3,7 @@ import { createReadStream } from 'node:fs';
 import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { STORAGE_CONTAINERS, type StorageContainer } from '@bb/contracts';
-import { assertSafeKey, type PutObjectInput, type SignedUrlOptions, type StorageService } from './storage-service';
+import { assertSafeKey, assertSignedUrlTtl, type PutObjectInput, type SignedUrlOptions, type StorageService } from './storage-service';
 
 const CONTENT_TYPES: Record<string, string> = { svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', pdf: 'application/pdf', json: 'application/json' };
 
@@ -76,6 +76,7 @@ export class LocalStorageService implements StorageService {
 
   async signedUrl(container: StorageContainer, key: string, options: SignedUrlOptions): Promise<string> {
     assertSafeKey(key);
+    assertSignedUrlTtl(options.ttlSeconds);
     const exp = Math.floor(Date.now() / 1000) + options.ttlSeconds;
     const name = options.downloadName ?? '';
     const qs = new URLSearchParams({ exp: String(exp), sig: this.sign(container, key, exp, name), ...(name ? { name } : {}) });

@@ -33,6 +33,18 @@ export interface StorageService {
   signedUrl(container: StorageContainer, key: string, options: SignedUrlOptions): Promise<string>;
 }
 
+/**
+ * M1-F08 (DIG-5): no signed URL outlives the largest lifetime any setting allows (DOWNLOAD_LINK_TTL_HOURS max 168 h).
+ * Enforced in every driver, so a caller bug can't mint a year-long link.
+ */
+export const MAX_SIGNED_URL_TTL_SECONDS = 168 * 3600;
+
+export function assertSignedUrlTtl(ttlSeconds: number): void {
+  if (!Number.isInteger(ttlSeconds) || ttlSeconds <= 0 || ttlSeconds > MAX_SIGNED_URL_TTL_SECONDS) {
+    throw new Error(`storage: signed URL lifetime must be 1..${MAX_SIGNED_URL_TTL_SECONDS} whole seconds (got ${ttlSeconds})`);
+  }
+}
+
 /** Keys are relative, slash-separated and never escape their container. */
 export function assertSafeKey(key: string): void {
   if (!key || key.length > 1024 || key.startsWith('/') || key.includes('\\') || key.split('/').some((p) => p === '..' || p === '' || p === '.')) {

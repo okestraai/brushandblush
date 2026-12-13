@@ -5,6 +5,7 @@ import { ApiException } from '../common/api-exception';
 import type { AuthedRequest } from './auth.types';
 import { AUTHENTICATED_KEY, ROLES_KEY } from './decorators';
 import { TokenService } from './token.service';
+import { PrismaService } from '../prisma/prisma.service';
 
 /**
  * Global guard #1: if a valid access cookie is present, attach `req.auth`. Never rejects by itself,
@@ -26,12 +27,21 @@ export class SessionGuard implements CanActivate {
   }
 }
 
-/** Global guard #2: enforces `@Authenticated()` and `@Roles(...)` metadata (ADM-1, ADM-11). */
+/**
+ * Global guard #2: enforces `@Authenticated()` and `@Roles(...)` metadata (ADM-1, ADM-11).
+ *
+ * Staff routes trust nothing in the token beyond the user id: the user's role, disabled flag and TOTP
+ * enrolment are re-read from the database on every staff request. Every staff role, the owner included,
+ * needs a TOTP-verified session AND an enrolled TOTP secret; the owner only skips the role list.
+ */
 @Injectable()
 export class AccessGuard implements CanActivate {
-  constructor(private readonly reflector: Reflector) {}
+  constructor(
+    private readonly reflector: Reflector,
+    private readonly prisma: PrismaService,
+  ) {}
 
-  canActivate(context: ExecutionContext): boolean {
+  async canActivate(context: ExecutionContext): Promise<boolean> {
     if (context.getType() !== 'http') return true;
     const targets = [context.getHandler(), context.getClass()];
     const roles = this.reflector.getAllAndOverride<StaffRole[] | undefined>(ROLES_KEY, targets);
@@ -44,6 +54,11 @@ export class AccessGuard implements CanActivate {
 
     if (!isStaffRole(auth.role)) throw new ApiException(HttpStatus.FORBIDDEN, 'forbidden', 'Staff only');
     if (!auth.mfa) throw new ApiException(HttpStatus.FORBIDDEN, 'mfa_required', 'Two-factor verification is required');
+    const user = await this.prisma.user.findUnique({ where: { id: auth.userId }, select: { role: true, disabledAt: true, totpEnabledAt: true, totpSecretEnc: true } });
+    if (!user || user.disabledAt) throw new ApiException(HttpStatus.UNAUTHORIZED, 'unauthenticated', 'Please sign in');
+    // A token minted before a role change, or for an account without enrolled TOTP, never opens staff routes.
+    if (user.role !== auth.role || !isStaffRole(user.role)) throw new ApiException(HttpStatus.FORBIDDEN, 'forbidden', 'Your role changed. Sign in again.');
+    if (!user.totpEnabledAt || !user.totpSecretEnc) throw new ApiException(HttpStatus.FORBIDDEN, 'mfa_enrollment_required', 'Set up two-factor authentication first');
     if (auth.role !== 'owner' && roles.length > 0 && !roles.includes(auth.role)) {
       throw new ApiException(HttpStatus.FORBIDDEN, 'forbidden', 'Your role cannot use this area');
     }

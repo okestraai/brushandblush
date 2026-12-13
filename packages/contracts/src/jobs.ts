@@ -17,7 +17,8 @@ export const EmailJob = z.object({
 export type EmailJob = z.infer<typeof EmailJob>;
 
 export const ImagingJob = z.object({
-  task: z.enum(['clean_lineart', 'quality_check', 'watermark_preview', 'render_master', 'vector_trace']),
+  /** commerce adds `render_print_file`: params = RenderFileParams (commerce.ts); output PDF + PNG in `print-files`. */
+  task: z.enum(['clean_lineart', 'quality_check', 'watermark_preview', 'render_master', 'vector_trace', 'coloured_example', 'render_print_file']),
   designId: z.string().optional(),
   sourceKey: z.string(),
   container: z.string(),
@@ -30,13 +31,23 @@ export const CustomOutlineJob = z.object({
   step: z.enum(['scan', 'convert']),
   uploadId: z.string(),
   conversionJobId: z.string().optional(),
+  /**
+   * custom-outline-engineer (2026-12-13): storage keys and conversion settings. IDs and keys only: never photo
+   * bytes, signed URLs or personal data (QA review-custom C-09). Keys always sit under `custom/{uploadId}/`.
+   */
+  params: z.record(z.unknown()).default({}),
 });
 export type CustomOutlineJob = z.infer<typeof CustomOutlineJob>;
 
-export const FulfilmentJob = z.object({ orderId: z.string(), action: z.enum(['submit', 'sync_status', 'cancel']) });
+/** commerce: `shipmentId` targets one shipment of a two-address order (CFG-8, FUL-11); omitted = every shipment. */
+export const FulfilmentJob = z.object({ orderId: z.string(), action: z.enum(['submit', 'sync_status', 'cancel']), shipmentId: z.string().optional() });
 export type FulfilmentJob = z.infer<typeof FulfilmentJob>;
 
-export const PrintFileJob = z.object({ orderId: z.string(), orderItemId: z.string() });
+/**
+ * commerce (FUL-1, DIG-2): `render` asks apps/imaging to render the vector master at the ordered size
+ * (ImagingJob task `render_master`, params = RenderFileParams in commerce.ts); `collect` checks the outputs exist.
+ */
+export const PrintFileJob = z.object({ orderId: z.string(), orderItemId: z.string(), step: z.enum(['render', 'collect']).default('render') });
 export type PrintFileJob = z.infer<typeof PrintFileJob>;
 
 export const JOB_SCHEMAS = {

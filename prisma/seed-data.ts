@@ -1,14 +1,14 @@
 /**
- * Seed reference data (PRD §4, §5). Prices are PLACEHOLDERS pending the owner's pricing decision
- * (PRD §15 open question); every amount is integer cents.
+ * Seed reference data (PRD §4, §5). Prices follow the provisional launch price list in docs/pricing.md
+ * (DECISIONS 2026-12-13 "Provisional launch prices"); every amount is integer cents and admin-editable (ADM-6).
  */
 import type { CollectionAudience, DetailLevel, InkProfile, Pairing, AgeBand, Orientation, KitFormat, KitType } from '@prisma/client';
 
 export const SIZES = [
-  { code: '5x7', label: '5 x 7 in', widthIn: 5, heightIn: 7, aspectRatio: '5:7', basePriceCents: 1200, downloadPriceCents: 500, isDefault: false, sortOrder: 1 },
-  { code: '8x10', label: '8 x 10 in', widthIn: 8, heightIn: 10, aspectRatio: '4:5', basePriceCents: 1800, downloadPriceCents: 600, isDefault: true, sortOrder: 2 },
-  { code: '11x14', label: '11 x 14 in', widthIn: 11, heightIn: 14, aspectRatio: '11:14', basePriceCents: 2600, downloadPriceCents: 700, isDefault: false, sortOrder: 3 },
-  { code: '16x20', label: '16 x 20 in', widthIn: 16, heightIn: 20, aspectRatio: '4:5', basePriceCents: 3800, downloadPriceCents: 900, isDefault: false, sortOrder: 4 },
+  { code: '5x7', label: '5 x 7 in', widthIn: 5, heightIn: 7, aspectRatio: '5:7', basePriceCents: 1200, downloadPriceCents: 500, additionalCopyCents: 700, isDefault: false, sortOrder: 1 },
+  { code: '8x10', label: '8 x 10 in', widthIn: 8, heightIn: 10, aspectRatio: '4:5', basePriceCents: 1800, downloadPriceCents: 600, additionalCopyCents: 1000, isDefault: true, sortOrder: 2 },
+  { code: '11x14', label: '11 x 14 in', widthIn: 11, heightIn: 14, aspectRatio: '11:14', basePriceCents: 2600, downloadPriceCents: 700, additionalCopyCents: 1500, isDefault: false, sortOrder: 3 },
+  { code: '16x20', label: '16 x 20 in', widthIn: 16, heightIn: 20, aspectRatio: '4:5', basePriceCents: 3800, downloadPriceCents: 900, additionalCopyCents: 2200, isDefault: false, sortOrder: 4 },
 ] as const;
 
 export const MEDIUMS: Array<{ code: string; name: string; surface: string; inkProfile: InkProfile; kidsSafe: boolean; surchargeCents: number; sortOrder: number }> = [
@@ -34,6 +34,7 @@ export const SUPPLIES: Array<{ sku: string; medium: string | null; kind: 'supply
   { sku: 'ADD-BRUSH', medium: null, kind: 'add_on', name: 'Extra brush set', setSize: null, priceCents: 600, kidsSafe: true, stock: 800 },
   { sku: 'ADD-FRAME-8X10', medium: null, kind: 'add_on', name: 'Frame, 8 x 10', setSize: null, priceCents: 1800, kidsSafe: true, stock: 200 },
   { sku: 'ADD-FRAME-11X14', medium: null, kind: 'add_on', name: 'Frame, 11 x 14', setSize: null, priceCents: 2600, kidsSafe: true, stock: 200 },
+  { sku: 'ADD-FRAME-16X20', medium: null, kind: 'add_on', name: 'Frame, 16 x 20', setSize: null, priceCents: 3800, kidsSafe: true, stock: 100 },
   { sku: 'ADD-APRON', medium: null, kind: 'add_on', name: 'Apron', setSize: null, priceCents: 1200, kidsSafe: true, stock: 300 },
   { sku: 'ADD-TABLE', medium: null, kind: 'add_on', name: 'Table cover', setSize: null, priceCents: 800, kidsSafe: true, stock: 300 },
 ];
@@ -60,8 +61,6 @@ export const COMPATIBILITY_RULES: SeedRule[] = [
   rule({ size: '5x7', detailLevel: 'intricate', reasonCode: 'intricate_min_8x10', reason: 'Intricate designs start at 8 x 10' }),
   rule({ size: '16x20', medium: 'markers', reasonCode: 'large_needs_heavy_surface', reason: '16 x 20 is canvas or heavy paper only' }),
   rule({ medium: 'acrylic', audience: 'kids', reasonCode: 'kids_washable_only', reason: 'Kids kits use washable, non-toxic supplies' }),
-  rule({ size: '5x7', format: 'shared', reasonCode: 'shared_min_11x14', reason: 'Shared needs 11 x 14 or larger' }),
-  rule({ size: '8x10', format: 'shared', reasonCode: 'shared_min_11x14', reason: 'Shared needs 11 x 14 or larger' }),
 ];
 
 interface CollectionScenes {

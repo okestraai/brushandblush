@@ -60,6 +60,31 @@ export function assertNoAdultLines(lines: CheckoutLine[]): void {
   }
 }
 
+/**
+ * Money rule (M1-F12, PAY-1): what goes to a provider is whole cents. Every line has a positive integer unit amount
+ * and a positive integer quantity; shipping, tax and discount are non-negative integers; there is at least one line
+ * and the total is positive. Every provider calls this before anything else (next to assertNoAdultLines).
+ */
+export function assertValidAmounts(input: Pick<CreateCheckoutInput, 'lines' | 'shippingCents' | 'taxCents' | 'discountCents'>): void {
+  const isPosInt = (n: unknown): boolean => typeof n === 'number' && Number.isSafeInteger(n) && n > 0;
+  const isNonNegInt = (n: unknown): boolean => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0;
+  const bad = (field: string) => new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, 'invalid_amount', `Invalid amount: ${field}`);
+  if (!Array.isArray(input.lines) || input.lines.length === 0) throw bad('lines');
+  input.lines.forEach((l, i) => {
+    if (!isPosInt(l.unitAmountCents)) throw bad(`lines[${i}].unitAmountCents`);
+    if (!isPosInt(l.quantity)) throw bad(`lines[${i}].quantity`);
+  });
+  for (const f of ['shippingCents', 'taxCents', 'discountCents'] as const) if (!isNonNegInt(input[f])) throw bad(f);
+  if (!isPosInt(checkoutTotal(input))) throw bad('total');
+}
+
+/** Refund amounts follow the same rule: positive whole cents. */
+export function assertValidRefundAmount(amountCents: number): void {
+  if (!Number.isSafeInteger(amountCents) || amountCents <= 0) {
+    throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, 'invalid_amount', 'Invalid amount: refund');
+  }
+}
+
 export function checkoutTotal(input: Pick<CreateCheckoutInput, 'lines' | 'shippingCents' | 'taxCents' | 'discountCents'>): number {
   const subtotal = input.lines.reduce((sum, l) => sum + l.unitAmountCents * l.quantity, 0);
   return Math.max(0, subtotal - input.discountCents) + input.shippingCents + input.taxCents;
@@ -80,6 +105,7 @@ export class MockPaymentProvider implements PaymentProvider {
 
   async createCheckout(input: CreateCheckoutInput): Promise<CheckoutSession> {
     assertNoAdultLines(input.lines);
+    assertValidAmounts(input);
     const existing = this.byIdempotencyKey.get(input.idempotencyKey);
     if (existing) return this.sessions.get(existing)!;
     const sessionId = `mock_cs_${this.sessions.size + 1}_${Date.now()}`;
@@ -105,6 +131,7 @@ export class MockPaymentProvider implements PaymentProvider {
   }
 
   async refund(paymentRef: string, amountCents: number, idempotencyKey: string): Promise<{ refundId: string }> {
+    assertValidRefundAmount(amountCents);
     this.refunds.push({ paymentRef, amountCents });
     return { refundId: `mock_re_${idempotencyKey}` };
   }

@@ -13,9 +13,18 @@ import { AccessGuard, SessionGuard } from './auth/guards';
 import { HealthController } from './health/health.controller';
 import { AdminController } from './admin/admin.controller';
 import { HttpExceptionFilter } from './common/http-exception.filter';
+import { AssetModule } from './assets/assets.module';
+import { CatalogModule } from './catalog/catalog.module';
+import { ReviewsModule } from './reviews/reviews.module';
+import { WishlistsModule } from './wishlists/wishlists.module';
+import { AccountModule } from './account/account.module';
+import { CommerceModule } from './commerce/commerce.module';
+import { CustomModule } from './custom/custom.module';
+import { AdminModule } from './admin/admin.module';
+import { LlmModule } from './llm/llm.module';
 
 @Module({
-  imports: [EnvModule, PrismaModule, RedisModule, AuditModule, SettingsModule, QueueModule, ProvidersModule, IntegrityModule, AuthModule],
+  imports: [EnvModule, PrismaModule, RedisModule, AuditModule, SettingsModule, QueueModule, ProvidersModule, IntegrityModule, AuthModule, AssetModule, CatalogModule, ReviewsModule, WishlistsModule, AccountModule, CommerceModule, CustomModule, AdminModule, LlmModule],
   controllers: [HealthController, AdminController],
   providers: [
     // Order matters: SessionGuard attaches req.auth, AccessGuard enforces @Authenticated/@Roles.

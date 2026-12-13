@@ -76,13 +76,15 @@ describe('Phase 2 foundation (CUS, MOD-8/9, CFG-7, CFG-8, CHK-10, CAT-9, CAT-10)
     });
 
     it('owner-only read rule: owner and moderators, nobody else', () => {
-      const custom = { isCustom: true, ownerUserId: 'u1' };
+      const custom = { isCustom: true, ownerUserId: 'u1', status: 'approved' as const };
       expect(canReadDesign(custom, { userId: 'u1', role: 'customer' })).toBe(true);
       expect(canReadDesign(custom, { userId: 'm1', role: 'moderator' })).toBe(true);
       expect(canReadDesign(custom, { userId: 'u2', role: 'customer' })).toBe(false);
       expect(canReadDesign(custom, { userId: 's1', role: 'support' })).toBe(false);
       expect(canReadDesign(custom, null)).toBe(false);
-      expect(canReadDesign({ isCustom: false, ownerUserId: null }, null)).toBe(true);
+      expect(canReadDesign({ isCustom: false, ownerUserId: null, status: 'published' }, null)).toBe(true);
+      // M1-F10 / G-36: the store-owner role gets no special access to customers' custom designs.
+      expect(canReadDesign(custom, { userId: 'o1', role: 'owner' })).toBe(false);
     });
   });
 

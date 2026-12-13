@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "description": "PRD §18 step 1 brief matrix, MVP scope (Couples 10 x 150 + Kids 9 x 100 = 2,400; Intimate removed). Each category lists seed scene ideas; the LLM expands them to `sceneTarget` (30-50) distinct scenes, which are crossed with pairing, detail level and orientation (couples) or detail level, age band and orientation (kids). No square designs until the owner picks a square size (DECISIONS).",
+  "defaults": {
+    "overGenerate": 0.5,
+    "candidatesPerRow": 2,
+    "sceneTarget": 40,
+    "template": { "id": "lineart", "version": 1 },
+    "strictTemplate": { "id": "lineart", "version": 2 },
+    "colouredTemplate": { "id": "coloured", "version": 1 }
+  },
+  "collections": [
+    {
+      "slug": "couples",
+      "audience": "couples",
+      "rating": "general",
+      "targetPerCategory": 150,
+      "pairings": ["woman_man", "two_women", "two_men"],
+      "detailLevels": ["simple", "medium", "intricate"],
+      "orientations": ["portrait", "landscape"],
+      "requiredTerms": { "commercialUse": true },
+      "categories": [
+        { "slug": "nature-and-sunsets", "scenes": ["watching the sun set over a lake", "sitting under a blossoming cherry tree", "hiking to a mountain viewpoint", "lying in a meadow looking at clouds", "sharing a blanket by a waterfall", "walking through autumn woods", "watching fireflies at dusk", "picking wildflowers on a hillside", "canoeing on a calm river", "stargazing beside a tent", "resting on a rock by the sea cliffs", "watching birds from a wooden bench"] },
+        { "slug": "love-stories", "scenes": ["writing love letters at a cafe table", "slow dancing in the kitchen", "the first meeting at a bookshop", "a picnic proposal in a park", "reading the same book together", "planting a tree together", "sharing an umbrella in the rain", "laughing on a porch swing", "cooking a first dinner together", "holding hands on a train journey", "making pancakes on a sunday morning"] },
+        { "slug": "kisses", "scenes": ["a gentle kiss on a city bridge", "a forehead kiss under fairy lights", "a kiss under an umbrella", "a kiss beside a lighthouse", "a kiss at a train platform", "a kiss in a field of sunflowers", "a kiss under falling leaves", "a kiss on a balcony at night", "a cheek kiss at a market stall", "a kiss under mistletoe", "a kiss at the top of a ferris wheel"] },
+        { "slug": "walks-and-strolls", "scenes": ["strolling along a tree-lined avenue", "walking a dog in the park", "a stroll through a flower market", "walking along a beach boardwalk", "a walk through a snowy village", "strolling past old shopfronts", "walking across a wooden footbridge", "a stroll through a botanical garden", "walking in the rain with boots", "an evening walk along a canal", "walking through a vineyard"] },
+        { "slug": "at-the-beach", "scenes": ["building a sandcastle together", "sharing ice cream on the sand", "watching waves from beach chairs", "collecting shells at low tide", "flying a kite on the shore", "relaxing under a striped umbrella", "paddleboarding on calm water", "a bonfire on the beach at night", "walking barefoot along the waterline", "reading in a hammock between palms", "snorkelling in a clear lagoon"] },
+        { "slug": "cuddling-at-home", "scenes": ["cuddling on the sofa under a blanket", "watching a film with popcorn", "napping with a cat on their laps", "reading by a fireplace", "breakfast in bed", "a lazy morning with coffee", "building a blanket fort", "playing a board game on the rug", "watching rain from a window seat", "doing a jigsaw puzzle together", "sharing headphones on the bed"] },
+        { "slug": "date-night", "scenes": ["a candlelit dinner for two", "dancing at a jazz club", "a rooftop dinner with city lights", "bowling night", "a pottery class together", "an open-air cinema", "sharing dessert at a bistro", "an evening at a night market", "a cooking class date", "karaoke night", "a picnic at an outdoor concert"] },
+        { "slug": "travel-and-cities", "scenes": ["riding a scooter through old streets", "a gondola ride on a canal", "a cafe terrace in a busy square", "exploring a lantern-lit alley", "a cable car above the hills", "a train window with mountain views", "reading a map at a crossroads", "a hot air balloon ride", "browsing a street bookstall", "a ferry ride past a harbour", "a road trip in a camper van"] },
+        { "slug": "milestones", "scenes": ["a wedding day first dance", "moving into a first home with boxes", "an anniversary picnic", "an engagement ring surprise", "decorating a nursery", "a graduation celebration", "planting a garden at a new house", "renewing vows on a beach", "a surprise birthday party", "unpacking in a new kitchen", "cutting a wedding cake"] },
+        { "slug": "seasonal", "scenes": ["decorating a winter tree", "carving pumpkins on a porch", "ice skating on a frozen pond", "a spring picnic among tulips", "building a snowman", "a summer fair with bunting", "a cosy autumn cafe with scarves", "watching fireworks at new year", "an easter egg hunt in a garden", "apple picking in an orchard", "making paper lanterns"] }
+      ]
+    },
+    {
+      "slug": "kids",
+      "audience": "kids",
+      "rating": "kids",
+      "targetPerCategory": 100,
+      "pairings": ["not_applicable"],
+      "detailLevels": ["simple", "medium"],
+      "ageBands": ["age_3_5", "age_6_8", "age_9_12"],
+      "orientations": ["portrait", "landscape"],
+      "requiredTerms": { "commercialUse": true, "kidsContent": true },
+      "categories": [
+        { "slug": "animals", "scenes": ["a lion cub napping in tall grass", "a family of ducks crossing a pond", "a giraffe eating leaves", "puppies playing with a ball", "an elephant spraying water", "a cat in a basket of yarn", "a panda eating bamboo", "a rabbit in a vegetable patch", "an owl on a branch at night", "a horse in a field", "a hedgehog among autumn leaves", "a penguin family on the ice"] },
+        { "slug": "vehicles", "scenes": ["a fire engine with a ladder", "a big red bus in town", "a tractor on a farm", "a rocket-shaped ice cream van", "a steam train crossing a bridge", "a digger at a building site", "a sailboat on the waves", "a helicopter above the hills", "a racing car at the finish line", "a hot air balloon", "a submarine with portholes"] },
+        { "slug": "dinosaurs", "scenes": ["a friendly t-rex waving", "a stegosaurus among ferns", "a triceratops family", "baby dinosaurs hatching from eggs", "a long-necked dinosaur by a lake", "a pterodactyl flying over volcanoes", "dinosaurs playing in the mud", "a dinosaur picnic", "a dinosaur skeleton in a museum", "a dinosaur with a birthday hat"] },
+        { "slug": "fantasy-and-fairy-tales", "scenes": ["a castle on a hill with flags", "a friendly dragon reading a book", "a unicorn in a rainbow meadow", "a fairy house in a mushroom", "a wizard's tower with stars", "a mermaid lagoon", "a knight and a pony", "a treehouse village in the clouds", "a gnome garden", "a magic carpet over a desert town", "a giant's boots beside a beanstalk"] },
+        { "slug": "space", "scenes": ["an astronaut planting a flag on the moon", "a rocket blasting off", "planets with rings and moons", "an alien waving from a spaceship", "a space station with solar panels", "a rover on mars", "a telescope under the stars", "a comet over a sleepy town", "astronauts floating in a capsule", "a constellation map"] },
+        { "slug": "under-the-sea", "scenes": ["a coral reef with fish", "an octopus playing with shells", "a sea turtle swimming", "a sunken ship with treasure", "a whale and her calf", "seahorses among seaweed", "a crab on the sand", "jellyfish floating", "a diver with a friendly dolphin", "a starfish in a rock pool"] },
+        { "slug": "food", "scenes": ["a giant ice cream sundae", "a picnic basket with sandwiches", "a pizza with smiling toppings", "cupcakes on a stand", "a fruit bowl with funny faces", "a pancake stack with syrup", "a lemonade stand", "a birthday cake with candles", "a vegetable garden harvest", "a bakery shop window"] },
+        { "slug": "alphabet-and-numbers", "scenes": ["a is for apple with a worm", "b is for bear with a balloon", "c is for cat in a hat", "number one with a single sun", "number two with two ducks", "number three with three kites", "d is for dog digging", "number five with five stars", "e is for elephant with an egg", "number ten with ten balloons"] },
+        { "slug": "seasonal-and-holidays", "scenes": ["building a snowman with a scarf", "jumping in autumn leaf piles", "a spring garden with chicks", "a summer beach day with buckets", "decorating cookies for the holidays", "a lantern parade", "a pumpkin patch", "flying kites on a windy day", "a snowy sledging hill", "planting seeds in spring"] }
+      ]
+    }
+  ]
+}

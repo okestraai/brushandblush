@@ -65,6 +65,13 @@ services:
       <<: *node-env
       API_PORT: "4000"
       API_PUBLIC_URL: http://localhost:4100
+      # Signed blob URLs must be reachable from the browser, not only from inside the compose network.
+      AZURE_STORAGE_PUBLIC_ENDPOINT: http://localhost:10010/devstoreaccount1
+      # M1-F06: X-Forwarded-For is believed only from loopback (the default), so requests to the published port 4100
+      # and through the web/admin dev proxies are keyed on the peer address. All proxied dev traffic therefore shares
+      # one address bucket; the sign-up cap is raised so the Playwright suite can create accounts.
+      TRUST_PROXY: loopback
+      SIGNUP_MAX_PER_ADDRESS: "1000"
     ports: ["4100:4000"]
     depends_on:
       postgres: { condition: service_healthy }
@@ -79,6 +86,10 @@ services:
   worker:
     <<: *node-app
     command: ["node", "apps/worker/dist/main.js"]
+    environment:
+      <<: *node-env
+      # commerce: the worker relays email / fulfilment / print-file jobs to the API's internal job runner.
+      API_INTERNAL_URL: http://api:4000
 
   web:
     <<: *node-app
@@ -105,8 +116,12 @@ services:
       context: apps/imaging
     environment:
       REDIS_URL: redis://redis:6379/0
+      # Custom outlines read the private `uploads` container directly (photos never travel through Redis).
+      STORAGE_DRIVER: azure
+      AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;
     depends_on:
       redis: { condition: service_healthy }
+      azurite: { condition: service_started }
     restart: unless-stopped
 
 volumes:

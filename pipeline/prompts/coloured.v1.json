@@ -1,0 +1,9 @@
+{
+  "id": "coloured",
+  "version": 1,
+  "job": "coloured",
+  "description": "Coloured example from the outline as a reference image (PRD §18 step 7). Preview only.",
+  "template": "Colour this colouring page neatly inside the lines with soft, friendly colours: {{palette}}. Keep every black outline exactly where it is. No new lines, no text.",
+  "negative": "new lines, text, watermark, changed composition",
+  "strictSuffix": ""
+}

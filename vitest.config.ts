@@ -28,7 +28,7 @@ export default defineConfig({
           name: 'node',
     globals: true,
     environment: 'node',
-    include: ['packages/*/src/**/*.test.ts', 'apps/*/test/**/*.test.ts', 'apps/*/src/**/*.test.ts'],
+    include: ['packages/*/src/**/*.test.ts', 'apps/*/test/**/*.test.ts', 'apps/*/src/**/*.test.ts', 'pipeline/test/**/*.test.ts'],
     exclude: ['**/node_modules/**', '**/dist/**', 'packages/ui/**'],
     globalSetup: ['./test/global-setup.ts'],
     testTimeout: 30_000,
@@ -48,6 +48,10 @@ export default defineConfig({
       OAUTH_STUB_VERIFIER: 'true',
       COOKIE_SECURE: 'true',
       API_PUBLIC_URL: 'http://127.0.0.1:4999',
+      // Suites sign up many accounts from loopback; the sign-up limiter (M1-F11) and the refresh grace window
+      // (M1-F13) are exercised with their own values in apps/api/test/m1-review-fixes.e2e.test.ts.
+      SIGNUP_MAX_PER_ADDRESS: '100000',
+      REFRESH_REUSE_GRACE_SECONDS: '0',
     },
         },
       },

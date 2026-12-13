@@ -9,7 +9,8 @@ export const ROLES_KEY = 'bb:roles';
 export const Authenticated = (): MethodDecorator & ClassDecorator => SetMetadata(AUTHENTICATED_KEY, true);
 
 /**
- * Staff roles allowed on a route (ADM-1). Owner always passes. Every staff route also requires
+ * Staff roles allowed on a route (ADM-1). The owner passes every role list but, like every staff role,
+ * still needs an enrolled TOTP secret and a TOTP-verified session (ADM-11). Every staff route requires
  * that the session passed TOTP (ADM-11). `@Roles()` with no arguments = any staff role.
  */
 export const Roles = (...roles: StaffRole[]): MethodDecorator & ClassDecorator => SetMetadata(ROLES_KEY, roles);

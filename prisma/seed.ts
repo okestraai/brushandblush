@@ -7,7 +7,7 @@
  */
 import bcrypt from 'bcryptjs';
 import { PrismaClient, type DetailLevel, type Prisma } from '@prisma/client';
-import { loadEnv, type Env } from '@bb/config';
+import { DEFAULT_SEED_OWNER_PASSWORD, loadEnv, type Env } from '@bb/config';
 import { LAUNCH_MERCH_VIEWS, LAUNCH_TAXONOMY, type StorageContainer } from '@bb/contracts';
 import { placeholderSvg } from '../apps/api/src/providers/image/placeholder';
 import { LocalStorageService } from '../apps/api/src/providers/storage/local-storage.service';
@@ -48,6 +48,13 @@ function storageFor(env: Env): StorageService {
   return env.STORAGE_DRIVER === 'azure'
     ? new AzureStorageService(env.AZURE_STORAGE_CONNECTION_STRING)
     : new LocalStorageService(env.STORAGE_LOCAL_DIR, env.STORAGE_SIGNING_SECRET, env.API_PUBLIC_URL);
+}
+
+/** M1-F01b: refuse the dev default owner password in production (loadEnv refuses it too; runSeed takes any Env). */
+export function assertSeedOwnerPasswordAllowed(env: Pick<Env, 'NODE_ENV' | 'SEED_OWNER_PASSWORD'>): void {
+  if (env.NODE_ENV === 'production' && env.SEED_OWNER_PASSWORD === DEFAULT_SEED_OWNER_PASSWORD) {
+    throw new Error('Refusing to seed: SEED_OWNER_PASSWORD is the dev default. Set a unique owner password for production.');
+  }
 }
 
 export async function runSeed(prisma: PrismaClient, env: Env, opts: SeedOptions = {}): Promise<SeedSummary> {
@@ -112,6 +119,9 @@ export async function runSeed(prisma: PrismaClient, env: Env, opts: SeedOptions 
   }
 
   // ── owner admin (TOTP enrolment happens on first sign-in, ADM-11) ────────
+  // M1-F01b: never create a production owner with the public dev password; whoever signed in first would
+  // enrol their own authenticator and own the store.
+  assertSeedOwnerPasswordAllowed(env);
   const ownerHash = await bcrypt.hash(env.SEED_OWNER_PASSWORD, env.BCRYPT_ROUNDS);
   await prisma.user.upsert({
     where: { email: env.SEED_OWNER_EMAIL },

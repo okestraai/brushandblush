@@ -1,0 +1,565 @@
+import { randomBytes } from 'node:crypto';
+import { HttpStatus, Inject, Injectable } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
+import type Redis from 'ioredis';
+import {
+  formatCents,
+  type AddCartItemRequest,
+  type CartDto,
+  type CartLine,
+  type CartPromo,
+  type GroupPackRequest,
+  type SupplyChoice,
+  type SupplyPrompt,
+  type UpdateCartItemRequest,
+} from '@bb/contracts';
+import { PrismaService } from '../prisma/prisma.service';
+import { SettingsService } from '../settings/settings.service';
+import { REDIS } from '../redis/redis.module';
+import { ApiException } from '../common/api-exception';
+import { PricingService, type LoadedDesign, type Viewer } from '../pricing/pricing.service';
+import { AssetService } from '../assets/asset.service';
+import { blocksFor, GroupPackError, linePrice, priceGroupPack, supplyFor, supplySavingCents, supplySetsFor, type PricingCatalog, type Selection } from '../pricing/pricing-engine';
+
+export const CART_COOKIE = 'bb_cart';
+
+type CartRow = Prisma.CartGetPayload<{ include: { items: true } }>;
+type ItemRow = CartRow['items'][number];
+
+export interface CartIdentity {
+  userId: string | null;
+  guestToken: string | null;
+}
+
+interface ComputedCart {
+  dto: CartDto;
+  /** Line ids with their current price, for accepting prices. */
+  currentPrices: Map<string, number>;
+  catalog: PricingCatalog;
+  designs: Map<string, LoadedDesign & { retiredAt: Date | null }>;
+  cart: CartRow | null;
+  promoId: string | null;
+}
+
+const EMPTY_TOTALS = { subtotalCents: 0, discountCents: 0, supplySavingCents: 0, totalBeforeShippingCents: 0, shippedSubtotalCents: 0, downloadSubtotalCents: 0 };
+const PROMO_ATTEMPTS_PER_MINUTE = 10;
+
+/**
+ * CHK-1 cart: signed-in carts by user; guests by an opaque 30-day cookie. Every read recomputes prices and line
+ * statuses on the server (CHK-8, EC-CART-07: last write wins per line, totals always fresh), applies the promo
+ * (CHK-5) and the per-medium supply de-dup answer (CFG-5).
+ */
+@Injectable()
+export class CartService {
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly pricing: PricingService,
+    private readonly settings: SettingsService,
+    @Inject(REDIS) private readonly redis: Redis,
+    private readonly assets: AssetService,
+  ) {}
+
+  // ── identity and persistence ────────────────────────────────────────────────
+
+  async guestTtlDays(): Promise<number> {
+    return this.settings.get('CART_GUEST_TTL_DAYS');
+  }
+
+  private async findCart(id: CartIdentity): Promise<CartRow | null> {
+    if (id.userId) return this.prisma.cart.findFirst({ where: { storefront: 'main', userId: id.userId }, include: { items: true }, orderBy: { createdAt: 'asc' } });
+    if (id.guestToken) {
+      return this.prisma.cart.findFirst({
+        where: { storefront: 'main', guestToken: id.guestToken, userId: null, OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }] },
+        include: { items: true },
+      });
+    }
+    return null;
+  }
+
+  /** Returns the cart, creating it on first write. `newGuestToken` is set when the caller must set the cookie. */
+  async ensureCart(id: CartIdentity): Promise<{ cart: CartRow; newGuestToken: string | null }> {
+    const found = await this.findCart(id);
+    if (found) {
+      if (!id.userId) await this.touchGuest(found.id);
+      return { cart: found, newGuestToken: null };
+    }
+    const token = id.userId ? null : randomBytes(24).toString('base64url');
+    const cart = await this.prisma.cart.create({
+      data: { storefront: 'main', userId: id.userId, guestToken: token, expiresAt: id.userId ? null : new Date(Date.now() + (await this.guestTtlDays()) * 86_400_000) },
+      include: { items: true },
+    });
+    return { cart, newGuestToken: token };
+  }
+
+  private async touchGuest(cartId: string): Promise<void> {
+    await this.prisma.cart.update({ where: { id: cartId }, data: { expiresAt: new Date(Date.now() + (await this.guestTtlDays()) * 86_400_000) } });
+  }
+
+  /**
+   * EC-SS-06 / CHK-1: on a signed-in request that still carries a guest cookie, fold the guest cart into the
+   * account cart (same configuration -> copies added) and drop the guest cart. Never crosses storefronts.
+   */
+  async mergeGuestIntoUser(userId: string, guestToken: string | null): Promise<boolean> {
+    if (!guestToken) return false;
+    const guest = await this.prisma.cart.findFirst({ where: { storefront: 'main', guestToken, userId: null }, include: { items: true } });
+    if (!guest) return false;
+    if (guest.items.length === 0) {
+      await this.prisma.cart.delete({ where: { id: guest.id } });
+      return false;
+    }
+    const { cart } = await this.ensureCart({ userId, guestToken: null });
+    const max = await this.settings.get('MAX_COPIES');
+    await this.prisma.$transaction(async (tx) => {
+      for (const item of guest.items.filter((i) => i.lineType === 'single')) {
+        const same = cart.items.find((c) => c.lineType === 'single' && sameConfig(c, item));
+        if (same) await tx.cartItem.update({ where: { id: same.id }, data: { quantity: Math.min(max, same.quantity + item.quantity) } });
+        else await tx.cartItem.update({ where: { id: item.id }, data: { cartId: cart.id } });
+      }
+      // Group packs move whole (parent + children).
+      await tx.cartItem.updateMany({ where: { cartId: guest.id, lineType: { in: ['group_pack', 'group_pack_child'] } }, data: { cartId: cart.id } });
+      await tx.cart.delete({ where: { id: guest.id } });
+    });
+    return true;
+  }
+
+  // ── reads ───────────────────────────────────────────────────────────────────
+
+  async get(id: CartIdentity, opts: { email?: string; viewer: Viewer | null }): Promise<ComputedCart> {
+    return this.compute(await this.findCart(id), opts);
+  }
+
+  async compute(cart: CartRow | null, opts: { email?: string; viewer: Viewer | null }): Promise<ComputedCart> {
+    const catalog = await this.pricing.catalog();
+    const maxCopies = catalog.settings.maxCopies;
+    if (!cart || cart.items.length === 0) {
+      return {
+        dto: { id: cart?.id ?? null, lines: [], supplyPrompts: [], promo: null, totals: { ...EMPTY_TOTALS }, itemCount: 0, hasShipped: false, hasDownload: false, checkoutBlocked: false, blockers: [], maxCopies, merged: false, updatedAt: cart?.updatedAt.toISOString() ?? null },
+        currentPrices: new Map(),
+        catalog,
+        designs: new Map(),
+        cart,
+        promoId: null,
+      };
+    }
+    const designRows = await this.prisma.design.findMany({ where: { id: { in: [...new Set(cart.items.map((i) => i.designId))] } }, include: { sizes: true, mediums: true, assets: { where: { kind: 'preview' }, orderBy: { createdAt: 'asc' }, take: 1 } } });
+    const designs = new Map(designRows.map((d) => [d.id, { ...this.pricing.toPricingDesign(d), retiredAt: d.retiredAt }]));
+    const purchasable = new Map(designRows.map((d) => [d.id, this.pricing.isPurchasable(d, opts.viewer ?? (d.ownerUserId ? { userId: cart.userId ?? '', role: 'customer' } : null))]));
+    // Thumbnails: catalog previews are public; a custom design's preview is private, so only its owner's cart gets a
+    // short-lived signed URL (never the public preview path).
+    const thumbs = new Map<string, string | null>();
+    for (const d of designRows) {
+      const a = d.assets[0];
+      if (!a) thumbs.set(d.id, null);
+      else if (!d.isCustom) thumbs.set(d.id, a.container === 'previews' ? this.assets.publicPreviewPath(a.id) : null);
+      else thumbs.set(d.id, purchasable.get(d.id) ? (await this.assets.signPrivate(a.container as Parameters<AssetService['signPrivate']>[0], a.storageKey, { ttlSeconds: 3600 })).url : null);
+    }
+    const currentPrices = new Map<string, number>();
+
+    const toLine = (item: ItemRow, price: number, status: CartLine['status'], statusMessage: string | null, alternatives: CartLine['alternatives']): CartLine => {
+      const design = designs.get(item.designId);
+      const size = catalog.sizes.find((s) => s.id === item.sizeId);
+      const medium = catalog.mediums.find((m) => m.id === item.mediumId);
+      currentPrices.set(item.id, price);
+      return {
+        id: item.id,
+        lineType: item.lineType,
+        parentId: item.parentItemId,
+        headCount: item.headCount,
+        destination: item.destination,
+        designId: item.designId,
+        designSlug: design?.slug ?? '',
+        designTitle: design?.title ?? 'Unavailable design',
+        thumbnailUrl: thumbs.get(item.designId) ?? null,
+        audience: design?.audience ?? 'couples',
+        isCustom: design?.isCustom ?? false,
+        sizeId: item.sizeId,
+        sizeCode: size?.code ?? '',
+        sizeLabel: size?.label ?? '',
+        mediumId: item.mediumId,
+        mediumName: medium?.name ?? null,
+        kitType: item.kitType,
+        supplySet: (item.supplySet as 12 | 24 | null) ?? null,
+        copies: item.quantity,
+        addOnIds: item.addOnIds,
+        lineTotalCents: price,
+        previousLineTotalCents: status === 'price_changed' ? item.unitPriceCents : null,
+        status,
+        statusMessage,
+        alternatives,
+        promoEligible: null,
+        sharesSupplySet: false,
+        children: [],
+      };
+    };
+
+    const statusFor = (item: ItemRow, price: number, blocks: ReturnType<typeof blocksFor>, design: (LoadedDesign & { retiredAt: Date | null }) | undefined) => {
+      if (!design || !purchasable.get(item.designId)) {
+        const retired = !design || design.status === 'retired' || !!design.retiredAt;
+        return { status: retired ? ('retired' as const) : ('unavailable' as const), message: 'This design is no longer available.', alternatives: null };
+      }
+      const soldOut = blocks.find((b) => b.reasonCode === 'supply_sold_out' || b.reasonCode === 'supply_set_sold_out');
+      if (soldOut) {
+        const needed = Math.ceil(item.quantity / catalog.settings.copiesPerSupplySet);
+        const sets = supplySetsFor(catalog, design, item.mediumId).filter((s) => s.stock >= needed && s.setSize !== item.supplySet);
+        const label = item.supplySet ? `The ${item.supplySet}-colour set` : 'This supply set';
+        return {
+          status: 'supply_sold_out' as const,
+          message: `${label} sold out. ${sets.length ? `Switch to ${sets[0].setSize} colours or Outline only.` : 'Switch to Outline only.'}`,
+          alternatives: { supplySets: sets.map((s) => s.setSize as 12 | 24), outlineOnly: true },
+        };
+      }
+      if (blocks.length) return { status: 'unavailable' as const, message: blocks[0].reason, alternatives: null };
+      if (price !== item.unitPriceCents) return { status: 'price_changed' as const, message: 'Price updated since you added it.', alternatives: null };
+      return { status: 'ok' as const, message: null, alternatives: null };
+    };
+
+    const lines: CartLine[] = [];
+    const singles = cart.items.filter((i) => i.lineType === 'single').sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+    for (const item of singles) {
+      const design = designs.get(item.designId);
+      let price = item.unitPriceCents;
+      let blocks: ReturnType<typeof blocksFor> = [];
+      if (design) {
+        const sel = selectionOf(item);
+        blocks = blocksFor(catalog, design, sel);
+        if (catalog.sizes.some((s) => s.id === item.sizeId)) price = linePrice(catalog, design, sel).cents;
+      }
+      const st = statusFor(item, price, blocks, design);
+      lines.push(toLine(item, price, st.status, st.message, st.alternatives));
+    }
+    // Group packs (CFG-7): parent carries the shared supplies, children the prints.
+    for (const parent of cart.items.filter((i) => i.lineType === 'group_pack')) {
+      const children = cart.items.filter((i) => i.parentItemId === parent.id);
+      const childDesigns = children.map((c) => ({ c, design: designs.get(c.designId) }));
+      let parentLine: CartLine;
+      const ok = !childDesigns.some((x) => !x.design || !purchasable.get(x.c.designId)) && catalog.mediums.some((m) => m.id === parent.mediumId);
+      let gp: ReturnType<typeof priceGroupPack> | null = null;
+      let reason = 'A design in this pack is no longer available.';
+      if (ok) {
+        try {
+          gp = priceGroupPack(catalog, {
+            headCount: parent.headCount ?? 2,
+            sizeId: parent.sizeId,
+            mediumId: parent.mediumId!,
+            kitType: parent.kitType === 'full_kit' ? 'full_kit' : 'outline_only',
+            supplySet: (parent.supplySet as 12 | 24 | null) ?? null,
+            designs: childDesigns.map((x) => ({ design: x.design!, copies: x.c.quantity })),
+          });
+        } catch (e) {
+          if (!(e instanceof GroupPackError)) throw e;
+          reason = e.reason;
+        }
+      }
+      if (!gp) {
+        parentLine = toLine(parent, parent.unitPriceCents, 'unavailable', reason, null);
+        parentLine.children = children.map((c) => toLine(c, c.unitPriceCents, 'unavailable', null, null));
+      } else {
+        const changed = gp.parentCents !== parent.unitPriceCents || children.some((c, i) => gp.children[i].lineCents !== c.unitPriceCents);
+        parentLine = toLine(parent, gp.parentCents, changed ? 'price_changed' : 'ok', changed ? 'Price updated since you added it.' : null, null);
+        parentLine.children = children.map((c, i) => toLine(c, gp.children[i].lineCents, changed ? 'price_changed' : 'ok', null, null));
+        parentLine.lineTotalCents = gp.totalCents;
+        if (changed) parentLine.previousLineTotalCents = parent.unitPriceCents + children.reduce((n, c) => n + c.unitPriceCents, 0);
+      }
+      lines.push(parentLine);
+    }
+
+    // CFG-5 supply de-dup across Full-kit lines of one medium.
+    const choices = (cart.supplyChoices ?? {}) as Record<string, { choice: SupplyChoice; lineCount: number }>;
+    const supplyPrompts: SupplyPrompt[] = [];
+    const kitLines = lines.filter((l) => l.lineType === 'single' && l.kitType === 'full_kit' && l.mediumId && l.status !== 'retired' && l.status !== 'unavailable');
+    let supplySaving = 0;
+    for (const mediumId of [...new Set(kitLines.map((l) => l.mediumId!))]) {
+      const group = kitLines.filter((l) => l.mediumId === mediumId);
+      if (group.length < 2) continue;
+      const setPrices = group.flatMap((l) => {
+        const supply = supplyFor(catalog, designs.get(l.designId)!, mediumId, l.supplySet);
+        return Array.from({ length: Math.ceil(l.copies / catalog.settings.copiesPerSupplySet) }, () => supply?.priceCents ?? 0);
+      });
+      const saving = supplySavingCents(setPrices);
+      const stored = choices[mediumId];
+      // Adding another kit of the same medium re-asks.
+      const choice = stored && stored.lineCount >= group.length ? stored.choice : null;
+      if (choice === 'share') {
+        supplySaving += saving;
+        group.forEach((l) => (l.sharesSupplySet = true));
+      }
+      supplyPrompts.push({ mediumId, mediumName: catalog.mediums.find((m) => m.id === mediumId)?.name ?? '', kitCount: group.length, choice, savingCents: saving });
+    }
+
+    const subtotal = lines.reduce((n, l) => n + l.lineTotalCents, 0);
+    const promoResult = cart.promoCode ? await this.evaluatePromo(cart.promoCode, lines, designs, { email: opts.email ?? null, userId: opts.viewer?.userId ?? cart.userId }) : null;
+    const discount = promoResult?.promo.discountCents ?? 0;
+    const blockers = lines
+      .filter((l) => l.status === 'retired' || l.status === 'unavailable' || l.status === 'supply_sold_out')
+      .map((l) => `${l.designTitle}: ${l.statusMessage ?? 'unavailable'}`);
+    const shippedSubtotal = lines.filter((l) => l.kitType !== 'download').reduce((n, l) => n + l.lineTotalCents, 0);
+    const dto: CartDto = {
+      id: cart.id,
+      lines,
+      supplyPrompts,
+      promo: promoResult?.promo ?? null,
+      totals: {
+        subtotalCents: subtotal,
+        discountCents: discount,
+        supplySavingCents: supplySaving,
+        totalBeforeShippingCents: Math.max(0, subtotal - discount - supplySaving),
+        shippedSubtotalCents: shippedSubtotal,
+        downloadSubtotalCents: subtotal - shippedSubtotal,
+      },
+      itemCount: lines.reduce((n, l) => n + (l.lineType === 'group_pack' ? l.children.reduce((m, c) => m + c.copies, 0) : l.copies), 0),
+      hasShipped: lines.some((l) => l.kitType !== 'download'),
+      hasDownload: lines.some((l) => l.kitType === 'download'),
+      checkoutBlocked: blockers.length > 0,
+      blockers,
+      maxCopies,
+      merged: false,
+      updatedAt: cart.updatedAt.toISOString(),
+    };
+    return { dto, currentPrices, catalog, designs, cart, promoId: promoResult?.promoId ?? null };
+  }
+
+  // ── promo codes (CHK-5, EC-CART-05, EC-GRO-02, EC-SS-07) ─────────────────────
+
+  async evaluatePromo(
+    code: string,
+    lines: CartLine[],
+    designs: Map<string, LoadedDesign>,
+    customer: { email: string | null; userId: string | null },
+  ): Promise<{ promo: CartPromo; promoId: string | null }> {
+    const invalid = (message: string) => ({ promo: { code, status: 'invalid' as const, message, discountCents: 0, freeShipping: false }, promoId: null });
+    const unknown = "We don't recognise that code.";
+    // EC-SS-07: scoped to this storefront; a code from elsewhere gets the same message as an unknown one.
+    const promo = await this.prisma.promoCode.findFirst({ where: { storefront: 'main', code: { equals: code, mode: 'insensitive' } } });
+    if (!promo || !promo.active) return invalid(unknown);
+    if (promo.expiresAt && promo.expiresAt <= new Date()) return invalid('That code has expired.');
+    if (promo.maxUses !== null && promo.usesCount >= promo.maxUses) return invalid('That code has already been used.');
+    // M34-F03: the per-customer cap keys on the account, or on the normalised email.
+    const email = customer.email ? normaliseEmail(customer.email) : null;
+    if (promo.singleUsePerCustomer && (email || customer.userId)) {
+      const or: Prisma.PromoRedemptionWhereInput[] = [];
+      if (email) or.push({ email });
+      if (customer.userId) or.push({ userId: customer.userId });
+      const used = await this.prisma.promoRedemption.findFirst({ where: { promoCodeId: promo.id, OR: or } });
+      if (used) return invalid('That code has already been used.');
+    }
+    const top = lines.filter((l) => l.status !== 'retired' && l.status !== 'unavailable');
+    const eligible = top.filter((l) => !promo.excludedCollectionIds.includes(designs.get(l.designId)?.collectionId ?? ''));
+    for (const l of lines) {
+      l.promoEligible = eligible.includes(l);
+      l.children.forEach((c) => (c.promoEligible = l.promoEligible));
+    }
+    const eligibleSubtotal = eligible.reduce((n, l) => n + l.lineTotalCents, 0);
+    if (eligible.length === 0) return invalid("That code doesn't cover anything in your cart.");
+    if (eligibleSubtotal < promo.minimumCents) return invalid(`That code's minimum is ${formatCents(promo.minimumCents)}.`);
+    const discount = promo.type === 'percent' ? Math.round((eligibleSubtotal * Math.min(100, promo.value)) / 100) : promo.type === 'fixed_amount' ? Math.min(promo.value, eligibleSubtotal) : 0;
+    const partial = eligible.length < top.length;
+    let message = `${promo.code} applied.`;
+    if (partial) {
+      const excluded = await this.prisma.collection.findMany({ where: { id: { in: promo.excludedCollectionIds } }, select: { name: true } });
+      message = `${promo.code} applied to ${eligible.length} of ${top.length} items. It doesn't cover ${excluded.map((c) => `${c.name} designs`).join(' or ') || 'some items'}.`;
+    }
+    return { promo: { code: promo.code, status: partial ? 'partial' : 'applied', message, discountCents: discount, freeShipping: promo.type === 'free_shipping' }, promoId: promo.id };
+  }
+
+  /** NFR-6: promo guessing is rate limited per cart and per address. */
+  async assertPromoRate(key: string): Promise<void> {
+    const k = `bb:promo:${key}`;
+    const n = await this.redis.incr(k);
+    if (n === 1) await this.redis.expire(k, 60);
+    if (n > PROMO_ATTEMPTS_PER_MINUTE) throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, 'promo_rate_limited', 'Too many tries. Wait a minute and try again.');
+  }
+
+  // ── writes ──────────────────────────────────────────────────────────────────
+
+  async addItem(cart: CartRow, req: AddCartItemRequest, viewer: Viewer | null): Promise<void> {
+    const [design, catalog] = await Promise.all([this.pricing.loadDesign(req.designId, viewer), this.pricing.catalog()]);
+    const sel = this.pricing.resolveSelection(catalog, design, { ...req, touched: undefined });
+    sel.kitType = req.kitType;
+    sel.copies = req.kitType === 'download' ? 1 : req.copies;
+    sel.supplySet = req.kitType === 'full_kit' ? (req.supplySet ?? sel.supplySet ?? 12) : null;
+    if (req.kitType === 'download') sel.addOnIds = [];
+    const destination = req.kitType === 'download' ? 0 : await this.destinationFor(req.destination);
+    const same = cart.items.find(
+      (i) =>
+        i.lineType === 'single' &&
+        sameConfig(i, { designId: design.id, sizeId: sel.sizeId, mediumId: sel.mediumId, kitType: sel.kitType, supplySet: sel.supplySet, addOnIds: sel.addOnIds, destination }),
+    );
+    if (same) {
+      // Same configuration: one line with more copies. A download stays one file.
+      if (sel.kitType !== 'download') sel.copies = same.quantity + sel.copies;
+      else sel.copies = 1;
+    }
+    this.assertBuyable(catalog, design, sel);
+    const price = linePrice(catalog, design, sel).cents;
+    if (same) await this.prisma.cartItem.update({ where: { id: same.id }, data: { quantity: sel.copies, unitPriceCents: price } });
+    else
+      await this.prisma.cartItem.create({
+        data: { cartId: cart.id, designId: design.id, sizeId: sel.sizeId, mediumId: sel.mediumId, kitType: sel.kitType, supplySet: sel.supplySet, quantity: sel.copies, addOnIds: sel.addOnIds, unitPriceCents: price, destination },
+      });
+    await this.prisma.cart.update({ where: { id: cart.id }, data: { updatedAt: new Date() } });
+  }
+
+  private async destinationFor(requested: number): Promise<number> {
+    if (requested === 0) return 0;
+    return (await this.settings.get('TWO_ADDRESS_SHIPPING_ENABLED')) ? 1 : 0;
+  }
+
+  private assertBuyable(catalog: PricingCatalog, design: LoadedDesign, sel: Selection): void {
+    if (sel.copies > catalog.settings.maxCopies) {
+      throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, 'events_form_required', `For more than ${catalog.settings.maxCopies} copies, tell us about your event`, {
+        maxCopies: catalog.settings.maxCopies,
+        eventsForm: '/events',
+      });
+    }
+    const blocks = blocksFor(catalog, design, sel);
+    if (blocks.length) throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, 'option_unavailable', blocks[0].reason, { reasonCode: blocks[0].reasonCode, field: blocks[0].field });
+  }
+
+  async updateItem(cart: CartRow, itemId: string, patch: UpdateCartItemRequest, viewer: Viewer | null): Promise<void> {
+    const item = cart.items.find((i) => i.id === itemId);
+    if (!item) throw new ApiException(HttpStatus.NOT_FOUND, 'not_found', 'That item is not in your cart');
+    if (item.lineType !== 'single') {
+      if (item.lineType === 'group_pack' && patch.destination !== undefined && Object.keys(patch).length === 1) {
+        const destination = await this.destinationFor(patch.destination);
+        await this.prisma.cartItem.updateMany({ where: { OR: [{ id: item.id }, { parentItemId: item.id }] }, data: { destination } });
+        return;
+      }
+      throw new ApiException(HttpStatus.CONFLICT, 'group_pack_line', 'Change a group pack by removing it and building it again');
+    }
+    const [design, catalog] = await Promise.all([this.pricing.loadDesign(item.designId, viewer), this.pricing.catalog()]);
+    const sel = selectionOf(item);
+    if (patch.kitType) sel.kitType = patch.kitType;
+    if (patch.copies !== undefined) sel.copies = patch.copies;
+    if (patch.supplySet !== undefined) sel.supplySet = patch.supplySet;
+    if (sel.kitType !== 'full_kit') sel.supplySet = null;
+    else if (sel.supplySet === null) sel.supplySet = (supplySetsFor(catalog, design, sel.mediumId).find((s) => s.stock > 0)?.setSize ?? 12) as 12 | 24;
+    if (sel.kitType === 'download') {
+      sel.copies = 1;
+      sel.addOnIds = [];
+    }
+    this.assertBuyable(catalog, design, sel);
+    // Editing a line accepts its current price.
+    await this.prisma.cartItem.update({
+      where: { id: item.id },
+      data: {
+        kitType: sel.kitType,
+        quantity: sel.copies,
+        supplySet: sel.supplySet,
+        addOnIds: sel.addOnIds,
+        destination: patch.destination !== undefined ? await this.destinationFor(patch.destination) : item.destination,
+        unitPriceCents: linePrice(catalog, design, sel).cents,
+      },
+    });
+  }
+
+  async removeItem(cart: CartRow, itemId: string): Promise<void> {
+    const item = cart.items.find((i) => i.id === itemId);
+    if (!item) throw new ApiException(HttpStatus.NOT_FOUND, 'not_found', 'That item is not in your cart');
+    if (item.lineType === 'group_pack_child') throw new ApiException(HttpStatus.CONFLICT, 'group_pack_line', 'Remove the whole group pack instead');
+    await this.prisma.cartItem.delete({ where: { id: item.id } });
+  }
+
+  async setPromo(cart: CartRow, code: string | null): Promise<void> {
+    await this.prisma.cart.update({ where: { id: cart.id }, data: { promoCode: code ? code.trim().toUpperCase() : null } });
+  }
+
+  async setSupplyChoice(cart: CartRow, mediumId: string, choice: SupplyChoice | null, kitCount: number): Promise<void> {
+    const choices = { ...((cart.supplyChoices ?? {}) as Record<string, unknown>) };
+    if (choice) choices[mediumId] = { choice, lineCount: kitCount };
+    else delete choices[mediumId];
+    await this.prisma.cart.update({ where: { id: cart.id }, data: { supplyChoices: choices as Prisma.InputJsonValue } });
+  }
+
+  /** CHK-8: the customer saw the new prices; store them as accepted. */
+  async acceptPrices(computed: ComputedCart): Promise<void> {
+    const cart = computed.cart;
+    if (!cart) return;
+    await this.prisma.$transaction(
+      cart.items.filter((i) => computed.currentPrices.has(i.id) && computed.currentPrices.get(i.id) !== i.unitPriceCents).map((i) => this.prisma.cartItem.update({ where: { id: i.id }, data: { unitPriceCents: computed.currentPrices.get(i.id)! } })),
+    );
+  }
+
+  /** CFG-7 group pack: head count, one design or a mix, shared supplies sized to the head count. */
+  async addGroupPack(cart: CartRow, req: GroupPackRequest, viewer: Viewer | null): Promise<void> {
+    if (!(await this.settings.get('GROUP_PACKS_ENABLED'))) throw new ApiException(HttpStatus.FORBIDDEN, 'group_packs_disabled', 'Group packs are not available right now');
+    const catalog = await this.pricing.catalog();
+    const copies = req.designs.reduce((n, d) => n + d.copies, 0);
+    if (req.headCount > catalog.settings.maxCopies || copies > catalog.settings.maxCopies) {
+      throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, 'events_form_required', `For more than ${catalog.settings.maxCopies} people, tell us about your event`, {
+        maxCopies: catalog.settings.maxCopies,
+        eventsForm: '/events',
+      });
+    }
+    if (copies !== req.headCount) throw new ApiException(HttpStatus.BAD_REQUEST, 'validation_failed', 'Copies must add up to the head count', { headCount: req.headCount, copies });
+    const designs = await Promise.all(req.designs.map(async (d) => ({ design: await this.pricing.loadDesign(d.designId, viewer), copies: d.copies })));
+    const size = catalog.sizes.find((s) => s.id === req.sizeId || s.code === req.sizeId);
+    const medium = catalog.mediums.find((m) => m.id === req.mediumId || m.code === req.mediumId);
+    if (!size || !medium) throw new ApiException(HttpStatus.BAD_REQUEST, 'validation_failed', 'Unknown size or medium');
+    const supplySet = req.kitType === 'full_kit' ? (req.supplySet ?? 12) : null;
+    for (const { design } of designs) {
+      const blocks = blocksFor(catalog, design, { designId: design.id, sizeId: size.id, mediumId: medium.id, kitType: 'outline_only', supplySet: null, copies: 1, addOnIds: [] });
+      if (blocks.length) throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, 'option_unavailable', `${design.title}: ${blocks[0].reason}`, { reasonCode: blocks[0].reasonCode });
+    }
+    let gp: ReturnType<typeof priceGroupPack>;
+    try {
+      gp = priceGroupPack(catalog, { headCount: req.headCount, sizeId: size.id, mediumId: medium.id, kitType: req.kitType, supplySet, designs });
+    } catch (e) {
+      if (e instanceof GroupPackError) throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, 'option_unavailable', e.reason, { reasonCode: e.reasonCode });
+      throw e;
+    }
+    if (req.kitType === 'full_kit') {
+      const strictest = designs.find((d) => d.design.audience === 'kids')?.design ?? designs[0].design;
+      const set = supplyFor(catalog, strictest, medium.id, supplySet);
+      if (!set || set.stock < gp.supplySets) throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, 'option_unavailable', 'Sold out right now. Try Outline only', { reasonCode: 'supply_sold_out' });
+    }
+    const destination = await this.destinationFor(req.destination);
+    await this.prisma.$transaction(async (tx) => {
+      const parent = await tx.cartItem.create({
+        data: { cartId: cart.id, lineType: 'group_pack', headCount: req.headCount, designId: designs[0].design.id, sizeId: size.id, mediumId: medium.id, kitType: req.kitType, supplySet, quantity: 1, unitPriceCents: gp.parentCents, destination },
+      });
+      for (const [i, d] of designs.entries()) {
+        await tx.cartItem.create({
+          data: { cartId: cart.id, lineType: 'group_pack_child', parentItemId: parent.id, designId: d.design.id, sizeId: size.id, mediumId: medium.id, kitType: 'outline_only', quantity: d.copies, unitPriceCents: gp.children[i].lineCents, destination },
+        });
+      }
+    });
+  }
+
+  /** After a paid order: remove the lines that were bought (CHK-7), keep anything added since. */
+  async removePurchased(cartId: string, itemIds: string[], tx: Prisma.TransactionClient): Promise<void> {
+    await tx.cartItem.deleteMany({ where: { cartId, id: { in: itemIds } } });
+    await tx.cart.updateMany({ where: { id: cartId }, data: { promoCode: null, supplyChoices: {} } });
+  }
+}
+
+export function selectionOf(item: Pick<ItemRow, 'designId' | 'sizeId' | 'mediumId' | 'kitType' | 'supplySet' | 'quantity' | 'addOnIds'>): Selection {
+  return {
+    designId: item.designId,
+    sizeId: item.sizeId,
+    mediumId: item.mediumId,
+    kitType: item.kitType,
+    supplySet: (item.supplySet as 12 | 24 | null) ?? null,
+    copies: item.quantity,
+    addOnIds: [...item.addOnIds],
+  };
+}
+
+function sameConfig(
+  a: Pick<ItemRow, 'designId' | 'sizeId' | 'mediumId' | 'kitType' | 'supplySet' | 'addOnIds' | 'destination'>,
+  b: Pick<ItemRow, 'designId' | 'sizeId' | 'mediumId' | 'kitType' | 'supplySet' | 'addOnIds' | 'destination'>,
+): boolean {
+  return (
+    a.designId === b.designId &&
+    a.sizeId === b.sizeId &&
+    a.mediumId === b.mediumId &&
+    a.kitType === b.kitType &&
+    (a.supplySet ?? null) === (b.supplySet ?? null) &&
+    a.destination === b.destination &&
+    [...a.addOnIds].sort().join(',') === [...b.addOnIds].sort().join(',')
+  );
+}
+
+/** Lower-case and trim; promo caps and order lookups compare emails in this form. */
+export function normaliseEmail(email: string): string {
+  return email.trim().toLowerCase();
+}

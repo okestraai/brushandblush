@@ -16,7 +16,8 @@ CUSTOM_QUEUE = "custom-outlines"
 
 async def process(job, job_token):  # noqa: ANN001 - signature defined by bullmq
     try:
-        result = handle(job.data)
+        # CPU-bound: run off the event loop so BullMQ can keep renewing the job lock.
+        result = await asyncio.to_thread(handle, job.data)
     except InvalidJob as exc:
         # Bad payloads are a producer bug; fail the job without retry noise.
         print(f"[imaging] job {job.id} invalid: {exc}", flush=True)
@@ -26,7 +27,17 @@ async def process(job, job_token):  # noqa: ANN001 - signature defined by bullmq
 
 
 async def process_custom(job, job_token):  # noqa: ANN001
-    result = handle_custom(job.data)
+    # CPU-bound conversion runs in a thread; progress (CUS-6) is posted back onto the event loop.
+    loop = asyncio.get_running_loop()
+
+    def progress(pct: int) -> None:
+        asyncio.run_coroutine_threadsafe(job.updateProgress(pct), loop)
+
+    try:
+        result = await asyncio.to_thread(handle_custom, job.data, progress)
+    except InvalidJob as exc:
+        print(f"[imaging] custom job {job.id} invalid: {exc}", flush=True)
+        raise
     print(f"[imaging] custom job {job.id} {result['step']} -> {result['status']}", flush=True)
     return result
 

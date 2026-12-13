@@ -236,6 +236,23 @@ describe('Auth e2e (ACC-1, ADM-1, ADM-11, NFR-6)', () => {
       expect(settings.body.map((s: { key: string }) => s.key)).toContain('PAYMENTS_ENABLED');
     });
 
+    // Moved from test/e2e/api/m1-review.qa.test.ts (QA M1-F04a/b): the guard re-reads role, disabled flag and
+    // TOTP enrolment from the database on every staff request, so these take effect before the token expires.
+    it('M1-F04a EC-ACC-05 ADM-11 disabling a staff account cuts off admin access at once (not after the 15-min access token)', async () => {
+      const owner = await makeStaff('owner');
+      const { cookies } = await enrol(owner.email, owner.password);
+      await t.http().get('/api/admin/whoami').set('Cookie', cookieHeader(cookies, AT)).expect(200);
+      await t.prisma.user.update({ where: { email: owner.email }, data: { disabledAt: new Date() } });
+      await t.http().get('/api/admin/whoami').set('Cookie', cookieHeader(cookies, AT)).expect(401);
+    });
+
+    it('M1-F04b ADM-1 demoting a staff member removes their role at once', async () => {
+      const owner = await makeStaff('owner');
+      const { cookies } = await enrol(owner.email, owner.password);
+      await t.prisma.user.update({ where: { email: owner.email }, data: { role: 'customer' } });
+      await t.http().get('/api/admin/settings').set('Cookie', cookieHeader(cookies, AT)).expect(403);
+    });
+
     it('owner can change a setting; it is validated and audit-logged', async () => {
       const owner = await makeStaff('owner');
       const { cookies } = await enrol(owner.email, owner.password);

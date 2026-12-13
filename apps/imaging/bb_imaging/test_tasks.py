@@ -5,10 +5,10 @@ from .tasks import InvalidJob, handle, handle_custom
 
 
 class TasksTest(unittest.TestCase):
-    def test_valid_job_returns_stub(self):
-        out = handle({"task": "quality_check", "sourceKey": "designs/x/master.svg", "container": "masters"})
-        self.assertEqual(out["status"], "stub")
-        self.assertEqual(out["task"], "quality_check")
+    def test_catalog_task_without_image_is_invalid(self):
+        # M7: catalog tasks are real now; a payload without the inline image is a producer bug.
+        with self.assertRaises(InvalidJob):
+            handle({"task": "quality_check", "sourceKey": "inline", "container": "masters"})
 
     def test_rejects_unknown_task(self):
         with self.assertRaises(InvalidJob):
@@ -19,8 +19,10 @@ class TasksTest(unittest.TestCase):
             handle({"task": "quality_check", "container": "masters"})
 
 
-    def test_custom_scan_stub(self):
-        self.assertEqual(handle_custom({"step": "scan", "uploadId": "u1"})["status"], "stub")
+    def test_custom_rejects_bad_payloads(self):
+        # Real behaviour is covered in bb_imaging.custom.test_custom.
+        with self.assertRaises(InvalidJob):
+            handle_custom({"step": "scan", "uploadId": "u1"})  # no params
         with self.assertRaises(InvalidJob):
             handle_custom({"step": "convert"})
 

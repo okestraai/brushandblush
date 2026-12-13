@@ -1,0 +1,9 @@
+{
+  "id": "metadata",
+  "version": 1,
+  "job": "text",
+  "description": "LLM: title, description, tags, colour guide, detail level and age band for one design (PRD §18 step 6).",
+  "template": "Write store metadata for one colouring design. Scene: {{scene}}. Category: {{category}}. Audience: {{audience}}. Detail level: {{detailLevel}}. {{ageRule}} Never name real people, artists, brands or characters. Answer as JSON: {\"title\": string (max 60 chars), \"description\": string (max 300 chars), \"tags\": string[] (3-8 lower-case), \"detailLevel\": \"simple\"|\"medium\"|\"intricate\", \"ageBand\": \"age_3_5\"|\"age_6_8\"|\"age_9_12\"|null, \"colourGuide\": {\"palette\": [{\"name\": string, \"hex\": \"#rrggbb\"}] (4-8 colours), \"notes\": string}}.",
+  "negative": "",
+  "strictSuffix": ""
+}

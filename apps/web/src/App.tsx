@@ -1,11 +1,36 @@
 import { useEffect, useState } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Palette } from 'lucide-react';
 import type { HealthResponse } from '@bb/contracts';
 import { Button } from '@bb/ui';
 import { fetchHealth } from './api';
+import { catalogRoutes } from './pages/catalog/routes';
+import { Layout } from './layout/Layout';
+import { commerceRoutes } from './pages/commerce-routes';
+import { customRoutes } from './pages/custom/routes';
+
+/**
+ * Routes. Layout / nav belong to commerce-engineer (wrap these in a layout route); other lanes append routes only.
+ * catalog-gate (2026-12-13): added the router with the catalog routes; the M1 health check moved to /status.
+ */
+export function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* commerce-engineer: storefront layout (header, menu, cart badge, footer, ToastProvider) wraps every route. */}
+        <Route element={<Layout />}>
+          {catalogRoutes()}
+          {commerceRoutes()}
+          {customRoutes()}
+          <Route path="status" element={<HealthCheck />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
 
 /** M1 skeleton: proves the SPA builds, styles with Tailwind and reaches the API. UX owns the real screens. */
-export function App() {
+export function HealthCheck() {
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 

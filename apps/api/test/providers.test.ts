@@ -58,7 +58,11 @@ describe('Provider mocks', () => {
       expect(ok.headers['content-type']).toContain('image/svg+xml');
       await t.http().get(path.replace(/sig=[^&]+/, 'sig=AAAA')).expect(404);
       await t.http().get(url.pathname).expect(404);
-      const expired = new URL(await storage.signedUrl('previews', 'test/hello.svg', { ttlSeconds: -10 }));
+      // Signed two minutes ago with a 60 s lifetime (negative lifetimes are refused since M1-F08b).
+      const realNow = Date.now();
+      const clock = vi.spyOn(Date, 'now').mockReturnValue(realNow - 120_000);
+      const expired = new URL(await storage.signedUrl('previews', 'test/hello.svg', { ttlSeconds: 60 }));
+      clock.mockRestore();
       await t.http().get(expired.pathname + expired.search).expect(404);
       // The masters container is private: a signature for previews does not open masters.
       await t.http().get(path.replace('/previews/', '/masters/')).expect(404);

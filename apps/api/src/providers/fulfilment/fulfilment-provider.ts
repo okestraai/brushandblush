@@ -35,6 +35,14 @@ export interface FulfilmentOrder {
   address: ShipToAddress;
   methodCode: ShippingRate['methodCode'];
   lines: Array<ShippableLine & { printFileKey: string }>;
+  /** commerce (CHK-10, CFG-8): packing slip per shipment; gifts carry a message card and no prices. Optional. */
+  packingSlip?: {
+    shipmentRef: string;
+    gift: boolean;
+    giftMessage: string | null;
+    showPrices: boolean;
+    lines: Array<{ title: string; detail: string; quantity: number; lineTotalCents?: number }>;
+  };
 }
 
 export type PartnerStatus = 'submitted' | 'in_production' | 'shipped' | 'delivered' | 'problem' | 'cancelled';

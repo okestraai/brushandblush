@@ -1,0 +1,9 @@
+{
+  "id": "lineart",
+  "version": 1,
+  "job": "outline",
+  "description": "Couples and kids outline. Enforces PRD §18 step 2: clean black outlines on white, closed shapes, no shading, no text, no grey.",
+  "template": "Colouring page line art of {{subject}}, {{scene}}. {{audiencePhrase}} {{detailPhrase}} {{orientationPhrase}} Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+  "negative": "shading, gradient, grey tones, colour, cross-hatching, texture, text, watermark, signature, logo, photo, realistic, sketchy lines, broken lines",
+  "strictSuffix": " STRICT: pure black lines on pure white only. Absolutely no grey, no shading, no solid black areas."
+}

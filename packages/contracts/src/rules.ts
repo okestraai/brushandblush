@@ -1,4 +1,4 @@
-import { ADULT_RATINGS, type CollectionAudience, type DesignRating, type OrderStatus, type StaffRole, STAFF_ROLES, type UserRole } from './enums';
+import { ADULT_RATINGS, type CollectionAudience, type DesignRating, type DesignStatus, type OrderStatus, type StaffRole, STAFF_ROLES, type UserRole } from './enums';
 
 export function isAdultRating(rating: DesignRating): boolean {
   return (ADULT_RATINGS as readonly string[]).includes(rating);
@@ -19,17 +19,39 @@ export function ratingMatchesAudience(rating: DesignRating, audience: Collection
   return (rating === 'kids') === (audience === 'kids');
 }
 
+/** Fields `canReadDesign` looks at. Select the timestamps too: an unselected one counts as "not set". */
+export interface DesignReadSubject {
+  isCustom: boolean;
+  ownerUserId: string | null;
+  /** A DesignStatus value (typed loosely so Prisma rows and DTOs both fit). */
+  status: DesignStatus | (string & {});
+  storefront?: string;
+  rating?: DesignRating;
+  publishedAt?: Date | string | null;
+  scheduledAt?: Date | string | null;
+  retiredAt?: Date | string | null;
+}
+
+const isPast = (t: Date | string | null | undefined, now: Date): boolean => t == null || new Date(t).getTime() <= now.getTime();
+
 /**
- * PRD §12: a custom design (is_custom) is readable only by its owner and by moderators.
- * Catalog queries must also filter `isCustom = false`; this is the check for direct reads.
+ * The shopper read rule for one design (CAT-1, MOD-3, CUS-7; M1-F10). Same rule as the catalog's
+ * `publicDesignWhere` (apps/api/src/catalog/visibility.ts), for direct reads by id:
+ *  - catalog design: storefront main, status `published`, published_at / scheduled_at not in the future, not retired,
+ *    no adult rating. Draft, in-review, approved-unpublished, scheduled and retired designs are unreadable to everyone
+ *    here; staff see them only through `@Roles` admin routes.
+ *  - custom design (PRD §12): its owner and moderators only, any status except retired for the owner. The store-owner
+ *    role gets no special access to customers' photos (QA M2-F04, prd-gaps G-36). Callers check TOTP for moderators.
  */
-export function canReadDesign(
-  design: { isCustom: boolean; ownerUserId: string | null },
-  viewer: { userId: string; role: UserRole } | null,
-): boolean {
-  if (!design.isCustom) return true;
-  if (!viewer) return false;
-  return viewer.userId === design.ownerUserId || viewer.role === 'moderator' || viewer.role === 'owner';
+export function canReadDesign(design: DesignReadSubject, viewer: { userId: string; role: UserRole } | null, now: Date = new Date()): boolean {
+  if (design.isCustom) {
+    if (!viewer) return false;
+    if (viewer.role === 'moderator') return true;
+    return viewer.userId === design.ownerUserId && design.ownerUserId !== null && design.status !== 'retired';
+  }
+  if (design.storefront !== undefined && design.storefront !== 'main') return false;
+  if (design.rating !== undefined && isAdultRating(design.rating)) return false;
+  return design.status === 'published' && design.retiredAt == null && isPast(design.publishedAt, now) && isPast(design.scheduledAt, now);
 }
 
 export function isStaffRole(role: UserRole): role is StaffRole {

@@ -92,22 +92,53 @@ export class TokenService {
     return raw;
   }
 
-  /** Rotate: revoke the presented token and issue a new one in the same family. Reuse revokes the family. */
+  /**
+   * Rotate: revoke the presented token and issue a new one in the same family. Reuse revokes the family.
+   *
+   * M1-F13: two tabs refreshing at once present the same token; the loser would look like a thief and sign the user
+   * out everywhere. A token that was ROTATED (not signed out or revoked) less than REFRESH_REUSE_GRACE_SECONDS ago may
+   * be presented exactly once more, from the same user agent, while its family is still live; it gets a sibling
+   * token. Everything else (second replay, after the window, other user agent, signed-out or revoked family) is still
+   * treated as reuse and revokes the whole family.
+   */
   async rotateRefresh(raw: string, meta: SessionMeta): Promise<{ user: User; refresh: string; mfa: boolean }> {
     const invalid = new ApiException(HttpStatus.UNAUTHORIZED, 'invalid_token', 'Your session has ended. Please sign in again.');
-    const row = await this.prisma.refreshToken.findUnique({ where: { tokenHash: sha256(raw) }, include: { user: true } });
+    const tokenHash = sha256(raw);
+    const row = await this.prisma.refreshToken.findUnique({ where: { tokenHash }, include: { user: true } });
     if (!row) throw invalid;
-    if (row.revokedAt) {
-      await this.prisma.refreshToken.updateMany({ where: { familyId: row.familyId, revokedAt: null }, data: { revokedAt: new Date() } });
-      throw invalid;
-    }
     if (row.expiresAt < new Date() || row.user.disabledAt) throw invalid;
-    // Conditional revoke closes the race where two refreshes present the same token.
-    const { count } = await this.prisma.refreshToken.updateMany({ where: { id: row.id, revokedAt: null }, data: { revokedAt: new Date() } });
-    if (count === 0) throw invalid;
     const mfa = row.mfaVerified && isStaffRole(row.user.role);
-    const refresh = await this.issueRefresh(row.user, mfa, meta, row.familyId);
-    return { user: row.user, refresh, mfa };
+    if (!row.revokedAt) {
+      const now = new Date();
+      // Conditional revoke closes the race where two refreshes present the same token.
+      const { count } = await this.prisma.refreshToken.updateMany({ where: { id: row.id, revokedAt: null }, data: { revokedAt: now, rotatedAt: now } });
+      if (count === 1) return { user: row.user, refresh: await this.issueRefresh(row.user, mfa, meta, row.familyId), mfa };
+    }
+    // Already rotated or revoked: a concurrent tab inside the grace window, or reuse.
+    if (await this.claimGrace(tokenHash, meta)) return { user: row.user, refresh: await this.issueRefresh(row.user, mfa, meta, row.familyId), mfa };
+    await this.prisma.refreshToken.updateMany({ where: { familyId: row.familyId, revokedAt: null }, data: { revokedAt: new Date() } });
+    throw invalid;
+  }
+
+  private async claimGrace(tokenHash: string, meta: SessionMeta): Promise<boolean> {
+    const graceMs = this.env.REFRESH_REUSE_GRACE_SECONDS * 1000;
+    if (graceMs <= 0) return false;
+    const row = await this.prisma.refreshToken.findUnique({ where: { tokenHash } });
+    if (!row?.rotatedAt || row.graceUsedAt) return false;
+    if (Date.now() - row.rotatedAt.getTime() > graceMs) return false;
+    if ((row.userAgent ?? '') !== (meta.userAgent?.slice(0, 300) ?? '')) return false;
+    // Sign-out and reuse revocation revoke without `rotatedAt`; any such token means the family is over.
+    // (Counting live tokens instead would race with the winner, whose successor may not be inserted yet.)
+    const ended = await this.prisma.refreshToken.count({ where: { familyId: row.familyId, revokedAt: { not: null }, rotatedAt: null } });
+    if (ended > 0) return false;
+    // Single use: only one sibling per rotated token.
+    const { count } = await this.prisma.refreshToken.updateMany({ where: { id: row.id, graceUsedAt: null }, data: { graceUsedAt: new Date() } });
+    return count === 1;
+  }
+
+  /** Support / account deletion: end every session of a user (all refresh families). */
+  async revokeAllForUser(userId: string): Promise<void> {
+    await this.prisma.refreshToken.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: new Date() } });
   }
 
   async revokeRefresh(raw: string): Promise<void> {

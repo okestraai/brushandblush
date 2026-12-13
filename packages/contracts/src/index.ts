@@ -7,3 +7,8 @@ export * from './jobs';
 export * from './common';
 export * from './taxonomy';
 export * from './analytics';
+export * from './catalog-gate';
+export * from './admin';
+export * from './commerce';
+export * from './custom';
+export * from './account';

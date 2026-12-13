@@ -81,14 +81,14 @@ describe('Seed integrity (PRD §4, §5)', () => {
     expect(has((r) => r.audience === 'kids' && r.medium?.code === 'acrylic' && r.size === null)).toBe(true);
   });
 
-  it('every rule has a stable reason code and short UI copy; Shared needs 11 x 14+', async () => {
+  it('every rule has a stable reason code and short UI copy; no format rules (copies replace formats)', async () => {
     const rules = await prisma.compatibilityRule.findMany({ include: { size: true } });
     for (const r of rules) {
       expect(r.reasonCode).toMatch(/^[a-z0-9_]+$/);
       expect(r.reason.length).toBeLessThanOrEqual(60);
     }
-    const sharedBlocked = rules.filter((r) => r.format === 'shared').map((r) => r.size?.code).sort();
-    expect(sharedBlocked).toEqual(['5x7', '8x10']);
+    // DECISIONS 2026-12-13 "Copies replace the Duet/Shared formats": Shared is a hint on 11 x 14 / 16 x 20, not a rule.
+    expect(rules.filter((r) => r.format !== null)).toEqual([]);
   });
 
   it('never offers 5 x 7 for intricate designs', async () => {

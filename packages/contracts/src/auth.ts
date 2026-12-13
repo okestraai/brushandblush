@@ -22,10 +22,33 @@ export type SignUpRequest = z.infer<typeof SignUpRequest>;
 export const SignInRequest = z.object({ email: Email, password: z.string().min(1).max(200) });
 export type SignInRequest = z.infer<typeof SignInRequest>;
 
+/**
+ * M1-F09 (ACC-1): a same-site path, never something a browser could treat as another origin. Refuses `//host`,
+ * `/\\host` (browsers normalise backslashes to slashes), percent-encoded slashes/backslashes, control characters
+ * and anything that resolves to a different origin than the site.
+ */
+export function isSafeRedirectPath(value: string): boolean {
+  if (!value.startsWith('/') || value.length > 500) return false;
+  if (value.startsWith('//')) return false;
+  if (/[\\\s]/.test(value)) return false;
+  for (let i = 0; i < value.length; i++) {
+    const c = value.charCodeAt(i);
+    if (c < 0x20 || c === 0x7f) return false;
+  }
+  if (/%(2f|5c|09|0a|0d|00)/i.test(value)) return false;
+  try {
+    const base = 'https://site.invalid';
+    return new URL(value, base).origin === base;
+  } catch {
+    return false;
+  }
+}
+export const SafeRedirectPath = z.string().max(500).refine(isSafeRedirectPath, 'Must be a path on this site');
+
 export const MagicLinkRequest = z.object({
   email: Email,
-  /** Path on the storefront to land on after sign-in. Must be a relative path. */
-  redirectTo: z.string().regex(/^\/(?!\/)[^\s]*$/).max(500).optional(),
+  /** Path on the storefront to land on after sign-in. Must be a same-site path (isSafeRedirectPath). */
+  redirectTo: SafeRedirectPath.optional(),
 });
 export type MagicLinkRequest = z.infer<typeof MagicLinkRequest>;
 

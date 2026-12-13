@@ -23,7 +23,7 @@ describe('Catalog integrity: no adult ratings in the MVP, kids separation (CAT-7
     kids = await prisma.collection.findFirstOrThrow({ where: { slug: 'kids' } });
     couplesCat = await prisma.category.findFirstOrThrow({ where: { collectionId: couples.id } });
     kidsCat = await prisma.category.findFirstOrThrow({ where: { collectionId: kids.id } });
-    sample = await prisma.design.findFirstOrThrow({ where: { audience: 'couples' } });
+    sample = await prisma.design.findFirstOrThrow({ where: { audience: 'couples', isCustom: false } });
   });
   afterAll(async () => {
     // Remove only the rows this suite created (slug prefix t-).

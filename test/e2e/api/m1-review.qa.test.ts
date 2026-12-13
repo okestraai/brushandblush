@@ -8,14 +8,13 @@
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import { authenticator } from 'otplib';
-import { AUTH_COOKIES, MagicLinkRequest, canReadDesign } from '@bb/contracts';
+import { MagicLinkRequest, canReadDesign } from '@bb/contracts';
 import { parseEnv } from '@bb/config';
-import { createTestApp, cookieHeader, parseSetCookies, uniqueEmail, uniqueIp, type TestApp } from '../../../apps/api/test/helpers';
+import { createTestApp, parseSetCookies, uniqueEmail, uniqueIp, type TestApp } from '../../../apps/api/test/helpers';
 import { SettingsService } from '../../../apps/api/src/settings/settings.service';
 import { AzureStorageService } from '../../../apps/api/src/providers/storage/azure-storage.service';
 import { MockPaymentProvider } from '../../../apps/api/src/providers/payment/payment-provider';
 
-const { access: AT } = AUTH_COOKIES;
 const totpAt = (secret: string, stepsAhead = 0) => authenticator.clone({ epoch: Date.now() + stepsAhead * 30_000 }).generate(secret);
 
 // A production config that should be accepted. Each M1-F01 case breaks exactly one key.

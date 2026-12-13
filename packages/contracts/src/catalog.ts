@@ -108,9 +108,15 @@ export const DesignSummary = z.object({
   orientation: Orientation,
   pairing: Pairing,
   ageBand: AgeBand.nullable(),
+  /** Lowest price across supported sizes (the Download price), integer cents. */
   fromPriceCents: z.number().int(),
-  /** Short-lived signed URL for the watermarked, low-res preview (CAT-5). */
+  /**
+   * Public, cacheable URL of the watermarked low-res preview (CAT-5), served by AssetModule
+   * (`/api/assets/previews/:assetId`). Previews are public by design; private assets get short-lived signed URLs.
+   */
   previewUrl: z.string().nullable(),
+  /** Published within the last 30 days ("New" badge). */
+  isNew: z.boolean().default(false),
 });
 export type DesignSummary = z.infer<typeof DesignSummary>;
 
@@ -121,38 +127,70 @@ export const DesignDetail = DesignSummary.extend({
   sizeIds: z.array(z.string()),
   recommendedMediumIds: z.array(z.string()),
   colouredExampleUrl: z.string().nullable(),
+  /** catalog-gate M2 additions (CAT-4): what the configurator slot needs without a second request. */
+  collectionName: z.string(),
+  categoryName: z.string(),
+  representation: z.array(z.string()).default([]),
+  sizes: z.array(SizeOptionDto).default([]),
+  recommendedMediums: z.array(MediumDto).default([]),
+  reviewSummary: z.object({ average: z.number().nullable(), count: z.number().int() }).default({ average: null, count: 0 }),
 });
 export type DesignDetail = z.infer<typeof DesignDetail>;
 
 export const DesignSort = z.enum(['popular', 'newest', 'price_asc', 'price_desc']);
+export type DesignSort = z.infer<typeof DesignSort>;
+
+/** Multi-select filter: repeated keys (`?medium=a&medium=b`) or comma-separated; at most 10 values. */
+const multi = <T extends z.ZodTypeAny>(item: T) =>
+  z.preprocess(
+    (v) => (v === undefined || v === '' ? undefined : (Array.isArray(v) ? v : [v]).flatMap((x) => String(x).split(',')).filter(Boolean)),
+    z.array(item).max(10).optional(),
+  );
+
+/**
+ * Listing / search query (CAT-1, CAT-2, CAT-3, CAT-6, STO-3). Param names are the URL names (docs/design/ia.md).
+ * Every result set is one audience only (CAT-7 kids separation): the scope comes from `collection`, `view`
+ * or, for search, `audience` (default couples).
+ */
 export const DesignListQuery = z.object({
-  collection: z.string().optional(),
-  category: z.string().optional(),
+  collection: z.string().max(80).optional(),
+  category: z.string().max(80).optional(),
+  /** Merchandising view slug, e.g. `groups`. */
+  view: z.string().max(80).optional(),
+  /** Search scope when no collection/view is given. Never both audiences in one result. */
+  audience: CollectionAudience.optional(),
   q: z.string().trim().max(100).optional(),
-  size: z.string().optional(),
-  orientation: Orientation.optional(),
-  detailLevel: DetailLevel.optional(),
-  medium: z.string().optional(),
-  pairing: Pairing.optional(),
+  /** Size codes, e.g. `8x10`. */
+  size: multi(z.string().max(20)),
+  orientation: multi(Orientation),
+  detailLevel: multi(DetailLevel),
+  /** Medium codes, e.g. `watercolour`. */
+  medium: multi(z.string().max(40)),
+  pairing: multi(Pairing),
+  /** Kids only; ignored for couples scopes. */
+  ageBand: multi(AgeBand),
   sort: DesignSort.default('popular'),
-  page: z.coerce.number().int().min(1).default(1),
-  pageSize: z.coerce.number().int().min(1).max(96).default(48),
+  page: z.coerce.number().int().min(1).max(1000).default(1),
+  pageSize: z.coerce.number().int().min(1).max(96).default(24),
 });
 export type DesignListQuery = z.infer<typeof DesignListQuery>;
 
 export const Page = <T extends z.ZodTypeAny>(item: T) =>
   z.object({ items: z.array(item), page: z.number().int(), pageSize: z.number().int(), total: z.number().int() });
 
-/** Configurator selection (PRD §5). Price is always recomputed server-side. */
+/**
+ * Configurator selection (PRD §5). Price is always recomputed server-side.
+ * DECISIONS "Copies replace the Duet/Shared formats" (commerce, 2026-12-13): no `format`; `copies` of the design
+ * (default 2 on Couples, 1 elsewhere; always 1 for downloads). Above the copies limit goes to the events form.
+ */
 export const ConfigSelection = z.object({
   designId: z.string(),
   sizeId: z.string(),
   mediumId: z.string().nullable(),
   kitType: KitType,
-  format: KitFormat,
   /** Supply set size; full_kit only (null otherwise). */
   supplySet: z.union([z.literal(12), z.literal(24)]).nullable().default(null),
-  quantity: z.number().int().min(1).max(50).default(1),
+  copies: z.number().int().min(1).max(1000).default(1),
   addOnIds: z.array(z.string()).max(20).default([]),
 });
 export type ConfigSelection = z.infer<typeof ConfigSelection>;

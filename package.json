@@ -18,7 +18,7 @@
     "postinstall": "npm run build:packages && node scripts/bin.cjs prisma generate",
     "build:packages": "npm run build -w @bb/config -w @bb/contracts",
     "build": "npm run build:packages && npm run build -w @bb/api -w @bb/worker -w @bb/web -w @bb/admin",
-    "typecheck": "npm run typecheck -w @bb/config -w @bb/contracts -w @bb/api -w @bb/worker -w @bb/web -w @bb/admin",
+    "typecheck": "npm run typecheck -w @bb/config -w @bb/contracts -w @bb/api -w @bb/worker -w @bb/web -w @bb/admin && node scripts/bin.cjs tsc -p pipeline/tsconfig.json",
     "lint": "node scripts/bin.cjs eslint .",
     "dev": "node scripts/bin.cjs concurrently -n api,web,admin,worker -c blue,magenta,cyan,yellow \"npm run dev -w @bb/api\" \"npm run dev -w @bb/web\" \"npm run dev -w @bb/admin\" \"npm run dev -w @bb/worker\"",
     "db:up": "docker compose up -d postgres redis azurite",
@@ -28,6 +28,7 @@
     "db:reset": "node scripts/bin.cjs prisma migrate reset --force",
     "db:down-migration": "node scripts/bin.cjs tsx prisma/scripts/down.ts",
     "test": "node scripts/bin.cjs vitest run",
+    "pipeline": "node scripts/bin.cjs tsx --tsconfig pipeline/tsconfig.json pipeline/src/cli.ts",
     "test:watch": "node scripts/bin.cjs vitest"
   },
   "devDependencies": {
