@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe · Confirmation · Brush &amp; Blush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bg:'#FBF6F1',surface:'#FFFFFF','surface-2':'#F4EAE3',ink:'#2A1F2D','ink-muted':'#6B5A66',line:'#E6D9D0','line-strong':'#8A7C85',primary:'#A8324A','primary-hover':'#8E2A3F','primary-soft':'#F2C7B8',accent:'#E8A33D',success:'#3E6B55',warning:'#9A5B00',danger:'#B42318',focus:'#2F5E8A'},fontFamily:{display:['Fraunces','serif'],sans:['"DM Sans"','system-ui','sans-serif']}}}}</script>
+<style>
+.n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:#E8A33D;color:#2A1F2D;font:700 11px/1 'DM Sans',sans-serif;flex:none;box-shadow:0 0 0 2px #fff}
+.img{background:repeating-linear-gradient(45deg,#EFE4DC,#EFE4DC 8px,#F4EAE3 8px,#F4EAE3 16px);display:flex;align-items:center;justify-content:center;color:#6B5A66;font-size:10px;text-align:center;padding:4px}
+.phone{width:390px;border:10px solid #2A1F2D;border-radius:40px;overflow:hidden;background:#FBF6F1}
+.screen{height:800px;overflow-y:auto;position:relative}
+.in{width:100%;height:48px;border:1px solid #8A7C85;border-radius:10px;padding:0 12px;font-size:16px;background:#fff}
+</style>
+</head>
+<body class="bg-[#EDE6E0] text-ink font-sans">
+<header class="bg-ink text-white px-6 py-3 flex items-center gap-4 text-sm">
+  <a href="index.html" class="underline">← All wireframes</a><span class="opacity-70">6 · Confirmation · <code>/order/BB-10482/confirmed</code> · guest, mixed cart</span>
+</header>
+
+<section class="p-6 flex flex-wrap gap-8 items-start">
+  <div>
+    <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Mobile · paid, guest</p>
+    <div class="phone"><div class="screen">
+      <div class="sticky top-0 z-10 bg-bg/95 border-b border-line h-14 flex items-center justify-center"><span class="font-display text-lg">Brush &amp; Blush</span></div>
+      <div class="px-5 pt-6" tabindex="-1">
+        <div class="w-14 h-14 rounded-full bg-primary-soft flex items-center justify-center text-2xl">✓</div>
+        <h1 class="font-display text-[32px] leading-tight mt-3 flex items-center gap-2">It’s a date. <span class="n">1</span></h1>
+        <p class="mt-1 text-ink-muted">We’re printing your kit now. You’ll get a tracking link when it ships.</p>
+        <p class="mt-3 text-sm">Order <b>BB-10482</b> · Receipt sent to <b>sam@example.com</b></p>
+      </div>
+
+      <!-- downloads -->
+      <div class="mx-5 mt-5 rounded-xl bg-surface border border-line p-4">
+        <h2 class="font-display text-xl flex items-center gap-2">Your download is ready <span class="n">2</span></h2>
+        <div class="mt-3 flex gap-3"><div class="img w-14 h-16 rounded">thumb</div><div class="flex-1"><p class="font-medium text-sm">Picnic at noon · 8×10</p><p class="text-xs text-ink-muted">Includes colour guide + print guide</p></div></div>
+        <div class="mt-3 grid grid-cols-2 gap-2"><a class="h-12 rounded-full bg-primary text-white text-sm font-medium flex items-center justify-center">⬇ PDF (print)</a><a class="h-12 rounded-full border border-line-strong text-sm font-medium flex items-center justify-center">⬇ PNG</a></div>
+        <p class="mt-2 text-xs text-ink-muted">Print at <b>actual size, no scaling</b> — check the 1-inch mark. Links expire in 24 hours; we’ve emailed them too, and you can get fresh ones any time from your account. 5 downloads left.</p>
+      </div>
+
+      <!-- timeline -->
+      <div class="px-5 mt-6">
+        <h2 class="font-display text-xl flex items-center gap-2">What happens next <span class="n">3</span></h2>
+        <ol class="mt-3 border-l-2 border-line ml-2 space-y-4 text-sm">
+          <li class="pl-4 relative"><span class="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full bg-success"></span><b>Paid</b> · today</li>
+          <li class="pl-4 relative"><span class="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full bg-surface border-2 border-line-strong"></span><b>In production</b> · printing and packing, about 2 days<p class="text-ink-muted">You can cancel for a full refund until then.</p></li>
+          <li class="pl-4 relative"><span class="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full bg-surface border-2 border-line-strong"></span><b>Shipped</b> · tracking link by email</li>
+          <li class="pl-4 relative"><span class="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full bg-surface border-2 border-line-strong"></span><b>Delivered</b> · Fri 18 – Tue 22 Dec</li>
+        </ol>
+        <p class="mt-3 text-sm text-ink-muted">In the box: 2 kits, one shared paint set, colour guides and a card with a QR code for your session timer and playlist.</p>
+      </div>
+
+      <!-- claim account -->
+      <div class="mx-5 mt-6 rounded-xl bg-surface-2 p-4">
+        <h2 class="font-medium flex items-center gap-2">Keep track in one place <span class="n">4</span></h2>
+        <p class="text-sm text-ink-muted">Save this order, your downloads and your address. No new password needed — we’ll email you a sign-in link.</p>
+        <label class="block mt-3 text-sm font-medium">Email<input class="in mt-1" value="sam@example.com" readonly></label>
+        <button class="mt-3 w-full h-12 rounded-full bg-ink text-white text-sm font-medium">Create my account</button>
+      </div>
+
+      <!-- share -->
+      <div class="mx-5 mt-6 mb-6 rounded-xl border border-dashed border-line-strong p-4 text-sm">
+        <p class="font-medium flex items-center gap-2">Give $10, get $10 <span class="n">5</span></p>
+        <p class="text-ink-muted">Share your link with a couple who’d love a night in. (Placeholder — referral programme GRO-2.)</p>
+        <button class="mt-2 h-11 px-4 rounded-full border border-line-strong">Copy my link</button>
+      </div>
+      <div class="px-5 pb-8"><a class="block h-12 rounded-full border border-line-strong text-center leading-[48px] font-medium">Keep browsing</a></div>
+    </div></div>
+  </div>
+
+  <aside class="w-[420px] bg-surface rounded-xl p-5 text-sm space-y-4 border border-line">
+    <h2 class="font-display text-xl">Notes</h2>
+    <div class="flex gap-3"><span class="n">1</span><p><b>Heading receives focus</b> on load so screen readers announce “It’s a date.” Order number and email shown. No prices of individual items needed above the fold; full receipt below (collapsed) and in email (ORD-2).</p></div>
+    <div class="flex gap-3"><span class="n">2</span><p><b>Downloads first</b> when the order has any (DIG-4): one block per file, PDF primary + PNG secondary. Links signed, 24 h expiry, download count shown (DIG-5). Same files in the email and in <code>/account/downloads</code>. Event <code>download_file</code> (<code>format</code>). If the link expired on a revisit: “This link has expired. <u>Get a new link</u>” → reissue (signed-in) or email resend (guest).</p></div>
+    <div class="flex gap-3"><span class="n">3</span><p><b>Timeline</b> mirrors ORD-1 statuses; delivery estimate from checkout. Cancel window copy (ORD-3). Download-only orders replace this section with “Nothing to ship — enjoy your evening.”</p></div>
+    <div class="flex gap-3"><span class="n">4</span><p><b>Guest claim</b> (ACC-3): same email, pre-filled and read-only; magic link creates the account and attaches this order. Hidden for signed-in customers (they get “View in your account”).</p></div>
+    <div class="flex gap-3"><span class="n">5</span><p><b>Referral</b> placeholder (GRO-2, P0 in PRD but not scheduled — see PRD-review).</p></div>
+    <div class="border-t border-line pt-3 text-ink-muted"><b>Analytics:</b> <code>pay</code> fires once when this page first resolves a paid order (dedupe by order number; no re-fire on refresh). Advertising pixels (main, non-kids) may fire here; never on kids-only orders’ pages (ANA-4).</div>
+  </aside>
+</section>
+
+<!-- DESKTOP -->
+<section class="px-6 pb-6">
+  <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Desktop · 1200 px</p>
+  <div class="overflow-x-auto"><div class="w-[1200px] bg-bg rounded-xl border border-line overflow-hidden">
+    <div class="h-16 border-b border-line flex items-center px-8"><span class="font-display text-xl">Brush &amp; Blush</span></div>
+    <div class="px-8 py-10 grid grid-cols-[1fr_400px] gap-10">
+      <div>
+        <h1 class="font-display text-5xl">It’s a date.</h1>
+        <p class="mt-2 text-lg text-ink-muted">We’re printing your kit now. Order <b class="text-ink">BB-10482</b> · receipt sent to sam@example.com</p>
+        <div class="mt-6 rounded-xl bg-surface border border-line p-5 flex items-center gap-4"><div class="img w-16 h-20 rounded">thumb</div><div class="flex-1"><p class="font-display text-xl">Your download is ready</p><p class="text-sm text-ink-muted">Picnic at noon · 8×10 · expires in 24 h · 5 downloads left</p></div><a class="h-12 px-5 rounded-full bg-primary text-white text-sm font-medium flex items-center">⬇ PDF</a><a class="h-12 px-5 rounded-full border border-line-strong text-sm font-medium flex items-center">⬇ PNG</a></div>
+        <div class="mt-8 grid grid-cols-4 gap-4 text-sm"><div class="border-t-4 border-success pt-2"><b>Paid</b><p class="text-ink-muted">Today</p></div><div class="border-t-4 border-line pt-2"><b>In production</b><p class="text-ink-muted">~2 days</p></div><div class="border-t-4 border-line pt-2"><b>Shipped</b><p class="text-ink-muted">Tracking by email</p></div><div class="border-t-4 border-line pt-2"><b>Delivered</b><p class="text-ink-muted">Fri 18 – Tue 22 Dec</p></div></div>
+      </div>
+      <aside class="space-y-4"><div class="rounded-xl bg-surface-2 p-5 text-sm"><p class="font-medium">Keep track in one place</p><p class="text-ink-muted">We’ll email you a sign-in link.</p><button class="mt-3 w-full h-12 rounded-full bg-ink text-white">Create my account</button></div><div class="rounded-xl bg-surface border border-line p-5 text-sm"><p class="font-medium">Receipt</p><p class="text-ink-muted">3 items · Total $93.41</p></div></aside>
+    </div>
+  </div></div>
+</section>
+
+<!-- STATES -->
+<section class="px-6 pb-12">
+  <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">States (STO-5)</p>
+  <div class="grid md:grid-cols-3 gap-4 max-w-5xl">
+    <div class="bg-surface rounded-xl border border-line p-5" aria-busy="true"><p class="text-xs font-bold text-ink-muted mb-2">Loading · webhook not landed yet</p><div class="w-10 h-10 rounded-full border-4 border-primary-soft border-t-primary animate-spin"></div><p class="font-display text-lg mt-2">Confirming your payment…</p><p class="text-sm text-ink-muted">This usually takes a few seconds. Please don’t pay again.</p><p class="text-xs text-ink-muted mt-2">Polls order status every 2 s for up to 30 s (CHK-7: webhook is the source of truth). Then: “Your payment went through and your order is being set up. We’ll email you within a few minutes.”</p></div>
+    <div class="bg-surface rounded-xl border border-line p-5"><p class="text-xs font-bold text-ink-muted mb-2">Error · order can’t be loaded</p><p class="font-medium">We can’t show this order right now.</p><p class="text-sm text-ink-muted">If you paid, your order is safe and the receipt is on its way to your email.</p><button class="mt-3 h-11 px-5 rounded-full border border-line-strong text-sm">Try again</button><a class="block mt-2 text-sm underline text-primary">Find my order</a></div>
+    <div class="bg-surface rounded-xl border border-line p-5"><p class="text-xs font-bold text-ink-muted mb-2">Empty · no downloads / not your order</p><p class="text-sm">No downloads: download block is omitted. Opening someone else’s order URL without the token shows the generic 404; guests use <code>/orders/lookup</code>.</p></div>
+  </div>
+</section>
+</body>
+</html>

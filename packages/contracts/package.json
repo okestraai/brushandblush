@@ -1,0 +1,19 @@
+{
+  "name": "@bb/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "zod schemas + shared types: the API contract every Brush & Blush agent codes against",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/bin.cjs tsc -p tsconfig.json",
+    "typecheck": "node ../../scripts/bin.cjs tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  }
+}

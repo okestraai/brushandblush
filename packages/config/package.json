@@ -1,0 +1,19 @@
+{
+  "name": "@bb/config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One zod-validated environment module for every Brush & Blush Node service",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/bin.cjs tsc -p tsconfig.json",
+    "typecheck": "node ../../scripts/bin.cjs tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "zod": "^3.25.76"
+  }
+}

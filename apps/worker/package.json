@@ -1,0 +1,19 @@
+{
+  "name": "@bb/worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Node BullMQ worker: emails, partner submission, print-file jobs",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "node ../../scripts/bin.cjs tsc -p tsconfig.json",
+    "dev": "node ../../scripts/bin.cjs tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "typecheck": "node ../../scripts/bin.cjs tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@bb/config": "*",
+    "@bb/contracts": "*",
+    "bullmq": "^5.34.0",
+    "ioredis": "^5.4.2"
+  }
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe · Collection listing · Brush &amp; Blush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bg:'#FBF6F1',surface:'#FFFFFF','surface-2':'#F4EAE3',ink:'#2A1F2D','ink-muted':'#6B5A66',line:'#E6D9D0','line-strong':'#8A7C85',primary:'#A8324A','primary-hover':'#8E2A3F','primary-soft':'#F2C7B8',accent:'#E8A33D',success:'#3E6B55',warning:'#9A5B00',danger:'#B42318',focus:'#2F5E8A'},fontFamily:{display:['Fraunces','serif'],sans:['"DM Sans"','system-ui','sans-serif']}}}}</script>
+<style>
+.n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:#E8A33D;color:#2A1F2D;font:700 11px/1 'DM Sans',sans-serif;flex:none;box-shadow:0 0 0 2px #fff}
+.img{background:repeating-linear-gradient(45deg,#EFE4DC,#EFE4DC 8px,#F4EAE3 8px,#F4EAE3 16px);display:flex;align-items:center;justify-content:center;color:#6B5A66;font-size:11px;text-align:center;padding:4px}
+.phone{width:390px;border:10px solid #2A1F2D;border-radius:40px;overflow:hidden;background:#FBF6F1}
+.screen{height:800px;overflow-y:auto;position:relative}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid #8A7C85;display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;background:#fff}
+.chip.on{background:#F2C7B8;border-color:#A8324A}
+</style>
+</head>
+<body class="bg-[#EDE6E0] text-ink font-sans">
+<header class="bg-ink text-white px-6 py-3 flex items-center gap-4 text-sm">
+  <a href="index.html" class="underline">← All wireframes</a><span class="opacity-70">2 · Collection listing · <code>/couples/at-the-beach?pairing=two_women&amp;sort=popular</code> · placeholder pricing</span>
+</header>
+
+<section class="p-6 flex flex-wrap gap-8 items-start">
+  <!-- MOBILE LIST -->
+  <div>
+    <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Mobile · listing</p>
+    <div class="phone"><div class="screen">
+      <div class="sticky top-0 z-10 bg-bg/95 border-b border-line h-14 flex items-center justify-between px-2"><button class="w-11 h-11">☰</button><span class="font-display text-lg">Brush &amp; Blush</span><div class="flex"><button class="w-11 h-11">⌕</button><button class="w-11 h-11">👜</button></div></div>
+      <div class="px-5 pt-4">
+        <a class="text-sm text-ink-muted">‹ Couples</a>
+        <h1 class="font-display text-[28px] leading-tight mt-1 flex items-center gap-2">At the beach <span class="n">1</span></h1>
+        <p class="text-sm text-ink-muted">Salt air, long walks, one towel for two.</p>
+      </div>
+      <!-- chip row -->
+      <div class="sticky top-14 z-10 bg-bg/95 mt-3 py-2 px-5 flex gap-2 overflow-x-auto border-b border-line">
+        <span class="chip font-medium">⚙ Filters · 1</span><span class="chip">Size ▾</span><span class="chip">Orientation ▾</span><span class="chip">Detail ▾</span><span class="chip">Medium ▾</span><span class="chip on">Pairing: Two women ▾</span>
+      </div>
+      <div class="px-5 flex items-center justify-between py-3"><span class="text-sm text-ink-muted flex items-center gap-2">142 designs <span class="n">2</span></span>
+        <label class="text-sm flex items-center gap-1">Sort <select class="h-10 rounded-lg border border-line-strong bg-surface px-2"><option>Popular</option><option>Newest</option><option>Price: low to high</option><option>Price: high to low</option></select><span class="n">3</span></label></div>
+      <div class="px-5 flex gap-2 flex-wrap pb-3"><span class="chip on text-sm">Two women <span aria-label="Remove filter Two women">✕</span></span><button class="text-sm text-primary underline">Clear all</button><span class="n">4</span></div>
+      <!-- grid -->
+      <div class="px-5 grid grid-cols-2 gap-x-3 gap-y-5">
+        <a><div class="img aspect-[4/5] rounded-xl relative">outline preview, watermarked<span class="absolute top-2 left-2 text-[11px] bg-surface rounded-full px-2 py-0.5 text-ink">New</span></div><p class="mt-2 text-sm font-medium leading-snug">Sunset pier walk</p><p class="text-sm text-ink-muted">from <b class="text-ink">$9</b></p></a>
+        <a><div class="img aspect-[4/5] rounded-xl">outline preview</div><p class="mt-2 text-sm font-medium leading-snug">Shell hunting</p><p class="text-sm text-ink-muted">from <b class="text-ink">$9</b></p></a>
+        <a><div class="img aspect-square rounded-xl">square design</div><p class="mt-2 text-sm font-medium leading-snug">One umbrella</p><p class="text-sm text-ink-muted">from <b class="text-ink">$9</b></p></a>
+        <a><div class="img aspect-square rounded-xl">outline preview</div><p class="mt-2 text-sm font-medium leading-snug flex items-center gap-1">Low tide picnic <span class="n">5</span></p><p class="text-sm text-ink-muted">from <b class="text-ink">$9</b></p></a>
+        <a><div class="img aspect-[4/5] rounded-xl">outline preview</div><p class="mt-2 text-sm font-medium">Kite day</p><p class="text-sm text-ink-muted">from <b class="text-ink">$9</b></p></a>
+        <a><div class="img aspect-[4/5] rounded-xl">outline preview</div><p class="mt-2 text-sm font-medium">Boardwalk lights</p><p class="text-sm text-ink-muted">from <b class="text-ink">$9</b></p></a>
+      </div>
+      <div class="px-5 py-6 text-center"><p class="text-sm text-ink-muted">Showing 24 of 142</p><button class="mt-2 h-12 w-full rounded-full border border-line-strong font-medium flex items-center justify-center gap-2">Show more <span class="n">6</span></button></div>
+    </div></div>
+  </div>
+
+  <!-- MOBILE FILTER SHEET -->
+  <div>
+    <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Mobile · filter Sheet (bottom)</p>
+    <div class="phone"><div class="screen bg-ink/40">
+      <div class="absolute inset-x-0 bottom-0 top-16 bg-surface rounded-t-[20px] flex flex-col">
+        <div class="mx-auto mt-2 w-10 h-1 rounded-full bg-line-strong"></div>
+        <div class="flex items-center justify-between px-5 py-3 border-b border-line"><h2 class="font-display text-xl flex items-center gap-2">Filters <span class="n">7</span></h2><button class="w-11 h-11" aria-label="Close filters">✕</button></div>
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5 text-sm">
+          <fieldset><legend class="font-medium mb-2">Size</legend><div class="flex flex-wrap gap-2"><span class="chip">5×7</span><span class="chip">8×10</span><span class="chip">11×14</span><span class="chip">16×20</span></div></fieldset>
+          <fieldset><legend class="font-medium mb-2">Orientation</legend><div class="flex flex-wrap gap-2"><span class="chip">Portrait</span><span class="chip">Landscape</span><span class="chip">Square</span></div></fieldset>
+          <fieldset><legend class="font-medium mb-2">Detail</legend><div class="flex flex-wrap gap-2"><span class="chip">Simple</span><span class="chip">Medium</span><span class="chip">Intricate</span></div><p class="text-xs text-ink-muted mt-1">Simple = big open shapes, good for a first go.</p></fieldset>
+          <fieldset><legend class="font-medium mb-2">Medium</legend><div class="flex flex-wrap gap-2"><span class="chip">Coloured pencils</span><span class="chip">Crayons</span><span class="chip">Markers</span><span class="chip">Watercolour</span><span class="chip">Acrylic</span></div></fieldset>
+          <fieldset><legend class="font-medium mb-2">Who’s in it</legend><div class="flex flex-wrap gap-2"><span class="chip">Woman &amp; man</span><span class="chip on">Two women</span><span class="chip">Two men</span></div><p class="text-xs text-ink-muted mt-1">Find couples that look like you (CAT-6).</p></fieldset>
+        </div>
+        <div class="border-t border-line p-4 flex gap-3"><button class="h-12 px-5 rounded-full text-primary font-medium">Clear all</button><button class="flex-1 h-12 rounded-full bg-primary text-white font-medium">Show 142 designs</button></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- NOTES -->
+  <aside class="w-[400px] bg-surface rounded-xl p-5 text-sm space-y-4 border border-line">
+    <h2 class="font-display text-xl">Notes</h2>
+    <div class="flex gap-3"><span class="n">1</span><p><b>Header</b>: breadcrumb collapses to “‹ Couples” on mobile. Category intro is one line. Prerendered on publish (DECISIONS D2). <b>Analytics</b>: <code>view_collection</code> on render and after every filter/sort change.</p></div>
+    <div class="flex gap-3"><span class="n">2</span><p><b>Result count</b> in an <code>aria-live="polite"</code> region so screen readers hear “142 designs” after filtering.</p></div>
+    <div class="flex gap-3"><span class="n">3</span><p><b>Sort</b>: native <code>Select</code> (popular · newest · price low/high, CAT-3). Writes <code>?sort=</code>.</p></div>
+    <div class="flex gap-3"><span class="n">4</span><p><b>Applied filters</b> as removable <code>Chip onRemove</code>; remove button label “Remove filter Two women”. “Clear all” resets to the bare category URL. Event <code>filter_change</code>.</p></div>
+    <div class="flex gap-3"><span class="n">5</span><p><b>Grid</b>: <code>DesignTile blur="none"</code>, 2 columns mobile / 4 desktop, aspect follows orientation. <code>PriceTag from</code> shows the lowest price (Download). Optional <code>Badge</code> “New”. Images lazy-load below the fold, responsive srcset (NFR-2). Tap → design page, <code>view_design</code>.</p></div>
+    <div class="flex gap-3"><span class="n">6</span><p><b>Pagination</b>: “Show more” button (24 per page) that also updates <code>?page=</code> so Back restores position. Chosen over infinite scroll: keyboard-reachable footer and predictable scroll restore (STO-3).</p></div>
+    <div class="flex gap-3"><span class="n">7</span><p><b>Filter Sheet</b>: <code>Sheet side="bottom"</code>, focus trapped, Esc / ✕ / backdrop close. Chips here are toggles (<code>Chip pressed</code>). Changes apply on “Show N designs”; the count updates live (debounced 300 ms). Every filter combination returns results at launch thanks to seeding spread (PRD §18), but empty is still designed below. Top chips in the row open the Sheet scrolled to that group.</p></div>
+    <div class="border-t border-line pt-3 text-ink-muted">Kids listings add “Age 3–5 / 6–8 / 9–12” and drop “Who’s in it”. Kids listings never show couples-only merchandising (CAT-7).</div>
+  </aside>
+</section>
+
+<!-- DESKTOP -->
+<section class="px-6 pb-6">
+  <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Desktop · 1200 px · left filter rail</p>
+  <div class="overflow-x-auto"><div class="w-[1200px] bg-bg rounded-xl border border-line overflow-hidden">
+    <div class="h-16 border-b border-line flex items-center px-8 gap-8"><span class="font-display text-xl">Brush &amp; Blush</span><nav class="flex gap-6 text-sm font-medium"><a class="text-primary">Couples</a><a>Groups</a><a>Kids</a><a>Custom</a></nav><div class="ml-auto flex gap-4 text-sm"><div class="w-64 h-10 rounded-full border border-line-strong px-4 flex items-center text-ink-muted">Search scenes</div><a>Account</a><a>Cart (0)</a></div></div>
+    <div class="px-8 pt-6 text-sm text-ink-muted">Couples / At the beach</div>
+    <div class="px-8 flex items-end justify-between"><h1 class="font-display text-4xl">At the beach</h1><div class="flex items-center gap-3 text-sm"><span class="text-ink-muted">142 designs</span><label>Sort <select class="h-10 rounded-lg border border-line-strong bg-surface px-2"><option>Popular</option></select></label></div></div>
+    <div class="px-8 py-6 grid grid-cols-[240px_1fr] gap-8">
+      <aside class="space-y-5 text-sm">
+        <div><p class="font-medium mb-2">Size</p><label class="flex gap-2 py-1"><input type="checkbox"> 5×7</label><label class="flex gap-2 py-1"><input type="checkbox"> 8×10</label><label class="flex gap-2 py-1"><input type="checkbox"> 11×14</label><label class="flex gap-2 py-1"><input type="checkbox"> 16×20</label></div>
+        <div><p class="font-medium mb-2">Orientation</p><label class="flex gap-2 py-1"><input type="checkbox"> Portrait</label><label class="flex gap-2 py-1"><input type="checkbox"> Landscape</label><label class="flex gap-2 py-1"><input type="checkbox"> Square</label></div>
+        <div><p class="font-medium mb-2">Detail</p><label class="flex gap-2 py-1"><input type="checkbox"> Simple</label><label class="flex gap-2 py-1"><input type="checkbox"> Medium</label><label class="flex gap-2 py-1"><input type="checkbox"> Intricate</label></div>
+        <div><p class="font-medium mb-2">Medium</p><label class="flex gap-2 py-1"><input type="checkbox"> Coloured pencils</label><label class="flex gap-2 py-1"><input type="checkbox"> Watercolour</label><label class="flex gap-2 py-1"><input type="checkbox"> Acrylic</label><p class="text-ink-muted">+2 more</p></div>
+        <div><p class="font-medium mb-2">Who’s in it</p><label class="flex gap-2 py-1"><input type="checkbox"> Woman &amp; man</label><label class="flex gap-2 py-1"><input type="checkbox" checked> Two women</label><label class="flex gap-2 py-1"><input type="checkbox"> Two men</label></div>
+      </aside>
+      <div>
+        <div class="flex gap-2 mb-4"><span class="chip on">Two women ✕</span><button class="text-sm text-primary underline">Clear all</button></div>
+        <div class="grid grid-cols-4 gap-5">
+          <div><div class="img aspect-[4/5] rounded-xl">tile</div><p class="mt-2 text-sm font-medium">Sunset pier walk</p><p class="text-sm text-ink-muted">from $9</p></div>
+          <div><div class="img aspect-[4/5] rounded-xl">tile</div><p class="mt-2 text-sm font-medium">Shell hunting</p><p class="text-sm text-ink-muted">from $9</p></div>
+          <div><div class="img aspect-[4/5] rounded-xl">tile</div><p class="mt-2 text-sm font-medium">One umbrella</p><p class="text-sm text-ink-muted">from $9</p></div>
+          <div><div class="img aspect-[4/5] rounded-xl">tile</div><p class="mt-2 text-sm font-medium">Low tide picnic</p><p class="text-sm text-ink-muted">from $9</p></div>
+          <div><div class="img aspect-[4/5] rounded-xl">tile</div><p class="mt-2 text-sm font-medium">Kite day</p><p class="text-sm text-ink-muted">from $9</p></div>
+          <div><div class="img aspect-[4/5] rounded-xl">tile</div><p class="mt-2 text-sm font-medium">Boardwalk lights</p><p class="text-sm text-ink-muted">from $9</p></div>
+          <div><div class="img aspect-[4/5] rounded-xl">tile</div><p class="mt-2 text-sm font-medium">Sandcastle</p><p class="text-sm text-ink-muted">from $9</p></div>
+          <div><div class="img aspect-[4/5] rounded-xl">tile</div><p class="mt-2 text-sm font-medium">Surf lesson</p><p class="text-sm text-ink-muted">from $9</p></div>
+        </div>
+        <div class="text-center mt-8"><p class="text-sm text-ink-muted">Showing 24 of 142</p><button class="mt-2 h-12 px-10 rounded-full border border-line-strong font-medium">Show more</button></div>
+      </div>
+    </div>
+    <p class="px-8 pb-6 text-sm text-ink-muted">Desktop rail applies instantly (no “Show N” button); each change fires <code>filter_change</code> + <code>view_collection</code>.</p>
+  </div></div>
+</section>
+
+<!-- STATES -->
+<section class="px-6 pb-12">
+  <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">States (STO-5)</p>
+  <div class="grid md:grid-cols-3 gap-4 max-w-5xl">
+    <div class="bg-surface rounded-xl border border-line p-5 text-center"><p class="text-xs font-bold text-ink-muted mb-3 text-left">Empty · no results for filters · <code>EmptyState</code></p><div class="w-12 h-12 mx-auto rounded-full bg-surface-2 flex items-center justify-center">◌</div><p class="font-display text-lg mt-2">No scenes match all of those.</p><p class="text-sm text-ink-muted">Try removing a filter. “Two women” + “16×20” + “Crayons” is a tight combination.</p><button class="mt-3 h-11 px-5 rounded-full bg-primary text-white text-sm">Clear filters</button><p class="text-xs text-ink-muted mt-2">Search with no results also logs <code>search_no_results</code> (ANA-6).</p></div>
+    <div class="bg-surface rounded-xl border border-line p-5"><p class="text-xs font-bold text-ink-muted mb-3">Loading · <code>Skeleton</code> tiles</p><div class="grid grid-cols-2 gap-3" aria-busy="true"><div><div class="aspect-[4/5] rounded-xl bg-surface-2 animate-pulse"></div><div class="h-3 mt-2 w-3/4 rounded bg-surface-2"></div><div class="h-3 mt-1 w-1/3 rounded bg-surface-2"></div></div><div><div class="aspect-[4/5] rounded-xl bg-surface-2 animate-pulse"></div><div class="h-3 mt-2 w-3/4 rounded bg-surface-2"></div><div class="h-3 mt-1 w-1/3 rounded bg-surface-2"></div></div></div><p class="text-xs text-ink-muted mt-2">On filter change, keep old tiles at 50% opacity instead of flashing skeletons.</p></div>
+    <div class="bg-surface rounded-xl border border-line p-5 text-center"><p class="text-xs font-bold text-ink-muted mb-3 text-left">Error · <code>EmptyState</code> tone error</p><p class="font-display text-lg">That didn’t load.</p><p class="text-sm text-ink-muted">It’s us, not you. Your filters are saved.</p><button class="mt-3 h-11 px-5 rounded-full border border-line-strong text-sm">Try again</button><p class="text-xs text-ink-muted mt-3 text-left">“Show more” failure: inline message under the grid + retry; loaded tiles stay.</p></div>
+  </div>
+</section>
+</body>
+</html>

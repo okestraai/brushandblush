@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe · Cart · Brush &amp; Blush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Cormorant+Garamond:wght@500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bg:'#FBF6F1',surface:'#FFFFFF','surface-2':'#F4EAE3',ink:'#2A1F2D','ink-muted':'#6B5A66',line:'#E6D9D0','line-strong':'#8A7C85',primary:'#A8324A','primary-hover':'#8E2A3F','primary-soft':'#F2C7B8',accent:'#E8A33D',success:'#3E6B55',warning:'#9A5B00',danger:'#B42318',focus:'#2F5E8A'},fontFamily:{display:['Fraunces','serif'],sans:['"DM Sans"','system-ui','sans-serif']}}}}</script>
+<style>
+.n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:#E8A33D;color:#2A1F2D;font:700 11px/1 'DM Sans',sans-serif;flex:none;box-shadow:0 0 0 2px #fff}
+.img{background:repeating-linear-gradient(45deg,#EFE4DC,#EFE4DC 8px,#F4EAE3 8px,#F4EAE3 16px);display:flex;align-items:center;justify-content:center;color:#6B5A66;font-size:10px;text-align:center;padding:4px}
+.phone{width:390px;border:10px solid #2A1F2D;border-radius:40px;overflow:hidden;background:#FBF6F1}
+.screen{height:800px;overflow-y:auto;position:relative}
+.opt{border:1px solid #8A7C85;border-radius:12px;background:#fff;padding:10px 12px}
+.opt.sel{border:2px solid #A8324A;background:#FDF0EC}
+.step{display:inline-flex;align-items:center;border:1px solid #8A7C85;border-radius:999px;height:36px}
+.step button{width:36px;height:36px}
+</style>
+</head>
+<body class="bg-[#EDE6E0] text-ink font-sans">
+<header class="bg-ink text-white px-6 py-3 flex items-center gap-4 text-sm">
+  <a href="index.html" class="underline">← All wireframes</a><span class="opacity-70">4 · Cart · <code>/cart</code> · placeholder pricing</span>
+</header>
+
+<section class="p-6 flex flex-wrap gap-8 items-start">
+  <div>
+    <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Mobile · two watercolour kits + one download</p>
+    <div class="phone"><div class="screen">
+      <div class="sticky top-0 z-10 bg-bg/95 border-b border-line h-14 flex items-center justify-between px-2"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Your cart (3)</span><span class="w-11"></span></div>
+
+      <!-- dedup prompt -->
+      <div class="mx-4 mt-4 rounded-xl border-2 border-accent bg-surface p-4">
+        <p class="font-medium flex items-center gap-2">You have two watercolour kits. One paint set or two? <span class="n">1</span></p>
+        <p class="text-sm text-ink-muted mt-1">If you’ll paint on the same evening, one set is plenty for both.</p>
+        <div class="mt-3 grid grid-cols-2 gap-2">
+          <label class="opt"><span class="block text-sm font-medium">One set</span><span class="block text-xs text-success">Save $12</span></label>
+          <label class="opt"><span class="block text-sm font-medium">Two sets</span><span class="block text-xs text-ink-muted">One per kit</span></label>
+        </div>
+        <button class="mt-3 w-full h-11 rounded-full bg-ink text-white text-sm font-medium">Use one paint set</button>
+      </div>
+
+      <!-- items -->
+      <ul class="mt-4 px-4 divide-y divide-line">
+        <li class="py-4 flex gap-3">
+          <div class="img w-20 h-24 rounded-lg flex-none">outline thumb</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between gap-2"><p class="font-medium">Sunset pier walk</p><p class="font-medium">$48</p></div>
+            <p class="text-sm text-ink-muted">Full kit · 8×10 · Watercolour · Duet</p>
+            <p class="text-xs text-ink-muted">Paper: cold-press 140 lb</p>
+            <div class="mt-2 flex items-center gap-3"><span class="step"><button aria-label="Decrease quantity">−</button><span class="w-6 text-center text-sm">1</span><button aria-label="Increase quantity">+</button></span><a class="text-sm text-primary underline">Edit</a><button class="text-sm text-ink-muted underline">Remove</button><span class="n">2</span></div>
+          </div>
+        </li>
+        <li class="py-4 flex gap-3">
+          <div class="img w-20 h-24 rounded-lg flex-none">outline thumb</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between gap-2"><p class="font-medium">Kitchen slow dance</p><p class="font-medium">$36 <s class="text-xs text-ink-muted">$48</s></p></div>
+            <p class="text-sm text-ink-muted">Full kit · 8×10 · Watercolour · Duet</p>
+            <p class="text-xs text-success">Sharing the paint set from Sunset pier walk</p>
+            <div class="mt-2 flex items-center gap-3"><span class="step"><button>−</button><span class="w-6 text-center text-sm">1</span><button>+</button></span><a class="text-sm text-primary underline">Edit</a><button class="text-sm text-ink-muted underline">Remove</button></div>
+          </div>
+        </li>
+        <li class="py-4 flex gap-3">
+          <div class="img w-20 h-24 rounded-lg flex-none">outline thumb</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between gap-2"><p class="font-medium">Picnic at noon</p><p class="font-medium">$9</p></div>
+            <p class="text-sm text-ink-muted flex items-center gap-1"><span class="text-[11px] rounded-full bg-surface-2 px-2">Download</span> 8×10 · PDF + PNG</p>
+            <div class="mt-2 flex items-center gap-3"><a class="text-sm text-primary underline">Edit</a><button class="text-sm text-ink-muted underline">Remove</button><span class="n">3</span></div>
+          </div>
+        </li>
+      </ul>
+      <p class="mx-4 rounded-lg bg-surface-2 p-3 text-sm">📦 2 items ship to you · ⬇ 1 download arrives right after you pay.</p>
+
+      <!-- promo + totals -->
+      <div class="px-4 mt-4">
+        <details class="border-y border-line py-1"><summary class="min-h-[44px] flex items-center text-sm font-medium gap-2">Have a promo code? <span class="n">4</span></summary>
+          <div class="flex gap-2 pb-3"><label class="flex-1"><span class="sr-only">Promo code</span><input class="w-full h-12 rounded-lg border border-line-strong px-3 text-base" placeholder="Promo code"></label><button class="h-12 px-4 rounded-full border border-line-strong text-sm font-medium">Apply</button></div>
+        </details>
+        <dl class="py-3 text-sm space-y-1"><div class="flex justify-between"><dt>Subtotal</dt><dd>$93.00</dd></div><div class="flex justify-between text-success"><dt>Shared paint set</dt><dd>−$12.00</dd></div><div class="flex justify-between text-ink-muted"><dt>Shipping &amp; tax</dt><dd>Calculated at checkout</dd></div></dl>
+      </div>
+      <div class="h-24"></div>
+      <div class="sticky bottom-0 bg-surface border-t border-line px-4 py-3 flex items-center gap-3">
+        <div><p class="font-display text-2xl leading-none">$81</p><p class="text-[11px] text-ink-muted">before shipping &amp; tax</p></div>
+        <button class="flex-1 h-14 rounded-full bg-primary text-white font-medium flex items-center justify-center gap-2">Checkout <span class="n">5</span></button>
+      </div>
+    </div></div>
+  </div>
+
+  <aside class="w-[420px] bg-surface rounded-xl p-5 text-sm space-y-4 border border-line">
+    <h2 class="font-display text-xl">Notes</h2>
+    <div class="flex gap-3"><span class="n">1</span><p><b>Supply de-dup prompt</b> (CFG-5). Shown when ≥2 Full-kit lines share a medium. Inline <code>Card</code> with a marigold border (not an error) and an <code>OptionGroup</code> of two <code>OptionCard</code>s showing the saving. Nothing pre-selected (we never silently remove a set they added). Choosing is optional — unanswered, the cart keeps one set per kit; the first Checkout tap scrolls to the prompt once, the second proceeds and the prompt collapses to a one-line summary after a choice (“Sharing one paint set · Change”). Server owns the maths (price re-computed). Events: <code>cart_dedup_prompt</code> on show, <code>cart_dedup_choice</code> (<code>share</code>|<code>each</code>).</p></div>
+    <div class="flex gap-3"><span class="n">2</span><p><b>Line item</b>: thumbnail (<code>DesignTile</code> compact), options summary, paper line, qty stepper (min 1; − at 1 becomes a remove confirm), Edit returns to the design page with the configuration in the URL, Remove shows an Undo <code>Toast</code>. Quantity above the group limit routes to “contact us for events” (PRD §13).</p></div>
+    <div class="flex gap-3"><span class="n">3</span><p><b>Mixed cart</b> (DIG-7): download lines show a “Download” <code>Badge</code>, no qty stepper. Summary line explains what ships vs. what downloads.</p></div>
+    <div class="flex gap-3"><span class="n">4</span><p><b>Promo code</b> (CHK-5), collapsed by default so it doesn’t invite coupon hunting. Errors inline: “That code has expired.” / “This code doesn’t cover Kids items — applied to 2 of 3 items.” Rate-limited (NFR-6).</p></div>
+    <div class="flex gap-3"><span class="n">5</span><p><b>Checkout</b> sticky in thumb zone. Fires <code>begin_checkout</code> on the checkout page. Cart persists 30 days by cookie for guests, across devices for signed-in users (CHK-1).</p></div>
+  </aside>
+</section>
+
+<!-- CART EDGE STATES -->
+<section class="px-6 pb-6">
+  <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Line-item edge states (PRD §13)</p>
+  <div class="grid md:grid-cols-3 gap-4 max-w-6xl">
+    <div class="bg-surface rounded-xl border border-line p-4">
+      <p class="text-xs font-bold text-ink-muted mb-2">Supply sold out (FUL-5)</p>
+      <div class="flex gap-3"><div class="img w-16 h-20 rounded">thumb</div><div class="flex-1"><p class="font-medium">Sunset pier walk</p><p class="text-sm text-ink-muted">Full kit · 8×10 · Watercolour</p><p class="mt-1 text-sm text-warning font-medium">⚠ The 24-pan paint set just sold out.</p><div class="mt-2 flex flex-wrap gap-2"><button class="h-10 px-3 rounded-full border border-line-strong text-sm">Switch to 12-pan set (−$4)</button><button class="h-10 px-3 rounded-full border border-line-strong text-sm">Outline only ($24)</button></div></div></div>
+      <p class="text-xs text-ink-muted mt-2">Checkout is blocked until resolved; the Checkout button reads “Fix 1 item to continue” and scrolls here.</p>
+    </div>
+    <div class="bg-surface rounded-xl border border-line p-4">
+      <p class="text-xs font-bold text-ink-muted mb-2">Design retired</p>
+      <div class="flex gap-3"><div class="img w-16 h-20 rounded opacity-60">thumb</div><div class="flex-1"><p class="font-medium">Shell hunting</p><p class="text-sm text-danger font-medium">No longer available</p><p class="text-sm text-ink-muted">It’s been retired from the shop. Similar scenes:</p><div class="flex gap-2 mt-2"><div class="img w-12 h-14 rounded">tile</div><div class="img w-12 h-14 rounded">tile</div><div class="img w-12 h-14 rounded">tile</div></div><button class="mt-2 text-sm underline">Remove from cart</button></div></div>
+    </div>
+    <div class="bg-surface rounded-xl border border-line p-4">
+      <p class="text-xs font-bold text-ink-muted mb-2">Price changed since you added it (CHK-8)</p>
+      <p class="text-sm"><b>Kite day</b> is now <b>$50</b> (was $48).</p>
+      <button class="mt-2 h-10 px-4 rounded-full bg-ink text-white text-sm">OK, keep it</button>
+      <p class="text-xs text-ink-muted mt-2">Must be accepted before checkout. Two-device edits: last write wins per item; totals recomputed on the server.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- DESKTOP -->
+<section class="px-6 pb-6">
+  <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Desktop · 1200 px · lines left, summary right</p>
+  <div class="overflow-x-auto"><div class="w-[1200px] bg-bg rounded-xl border border-line overflow-hidden p-8">
+    <h1 class="font-display text-4xl">Your cart</h1>
+    <div class="mt-6 grid grid-cols-[1fr_380px] gap-10">
+      <div>
+        <div class="rounded-xl border-2 border-accent bg-surface p-4 flex items-center gap-4"><p class="font-medium flex-1">You have two watercolour kits. One paint set or two?</p><label class="opt text-sm">One set · save $12</label><label class="opt text-sm">Two sets</label></div>
+        <div class="mt-4 divide-y divide-line">
+          <div class="py-4 flex gap-4"><div class="img w-24 h-28 rounded-lg">thumb</div><div class="flex-1"><p class="font-medium">Sunset pier walk</p><p class="text-sm text-ink-muted">Full kit · 8×10 · Watercolour · Duet</p></div><span class="step"><button>−</button><span class="w-6 text-center text-sm">1</span><button>+</button></span><p class="w-20 text-right font-medium">$48</p></div>
+          <div class="py-4 flex gap-4"><div class="img w-24 h-28 rounded-lg">thumb</div><div class="flex-1"><p class="font-medium">Kitchen slow dance</p><p class="text-sm text-ink-muted">Full kit · 8×10 · Watercolour · Duet</p></div><span class="step"><button>−</button><span class="w-6 text-center text-sm">1</span><button>+</button></span><p class="w-20 text-right font-medium">$36</p></div>
+          <div class="py-4 flex gap-4"><div class="img w-24 h-28 rounded-lg">thumb</div><div class="flex-1"><p class="font-medium">Picnic at noon</p><p class="text-sm text-ink-muted">Download · 8×10</p></div><p class="w-20 text-right font-medium">$9</p></div>
+        </div>
+      </div>
+      <aside class="bg-surface rounded-xl border border-line p-5 h-fit space-y-3 text-sm">
+        <div class="flex gap-2"><input class="flex-1 h-11 rounded-lg border border-line-strong px-3" placeholder="Promo code"><button class="h-11 px-4 rounded-full border border-line-strong">Apply</button></div>
+        <div class="flex justify-between"><span>Subtotal</span><span>$93.00</span></div><div class="flex justify-between text-success"><span>Shared paint set</span><span>−$12.00</span></div><div class="flex justify-between text-ink-muted"><span>Shipping &amp; tax</span><span>At checkout</span></div>
+        <div class="flex justify-between font-display text-2xl border-t border-line pt-3"><span>Total</span><span>$81</span></div>
+        <button class="w-full h-14 rounded-full bg-primary text-white font-medium">Checkout</button>
+      </aside>
+    </div>
+  </div></div>
+</section>
+
+<!-- STATES -->
+<section class="px-6 pb-12">
+  <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">States (STO-5)</p>
+  <div class="grid md:grid-cols-3 gap-4 max-w-5xl">
+    <div class="bg-surface rounded-xl border border-line p-5 text-center"><p class="text-xs font-bold text-ink-muted mb-3 text-left">Empty · <code>EmptyState</code></p><div class="w-12 h-12 mx-auto rounded-full bg-surface-2 flex items-center justify-center">👜</div><p class="font-display text-lg mt-2">Nothing here yet.</p><p class="text-sm text-ink-muted">Start with a scene you’d both hang on the fridge.</p><button class="mt-3 h-11 px-5 rounded-full bg-primary text-white text-sm">Browse couples</button></div>
+    <div class="bg-surface rounded-xl border border-line p-5"><p class="text-xs font-bold text-ink-muted mb-3">Loading · <code>Skeleton</code></p><div class="space-y-3"><div class="flex gap-3"><div class="w-16 h-20 rounded bg-surface-2 animate-pulse"></div><div class="flex-1 space-y-2"><div class="h-3 w-2/3 rounded bg-surface-2"></div><div class="h-3 w-1/2 rounded bg-surface-2"></div></div></div><div class="flex gap-3"><div class="w-16 h-20 rounded bg-surface-2 animate-pulse"></div><div class="flex-1 space-y-2"><div class="h-3 w-2/3 rounded bg-surface-2"></div><div class="h-3 w-1/2 rounded bg-surface-2"></div></div></div></div><p class="text-xs text-ink-muted mt-2">Qty change: optimistic, line total dims until server confirms.</p></div>
+    <div class="bg-surface rounded-xl border border-line p-5 text-center"><p class="text-xs font-bold text-ink-muted mb-3 text-left">Error</p><p class="font-display text-lg">We couldn’t load your cart.</p><p class="text-sm text-ink-muted">Your items are safe.</p><button class="mt-3 h-11 px-5 rounded-full border border-line-strong text-sm">Try again</button></div>
+  </div>
+</section>
+</body>
+</html>

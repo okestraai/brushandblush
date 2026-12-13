@@ -1,0 +1,53 @@
+{
+  "name": "brush-and-blush",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Brush & Blush at-home colouring kits store (monorepo)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "prisma": {
+    "schema": "prisma/schema.prisma",
+    "seed": "tsx prisma/seed.ts"
+  },
+  "scripts": {
+    "postinstall": "npm run build:packages && node scripts/bin.cjs prisma generate",
+    "build:packages": "npm run build -w @bb/config -w @bb/contracts",
+    "build": "npm run build:packages && npm run build -w @bb/api -w @bb/worker -w @bb/web -w @bb/admin",
+    "typecheck": "npm run typecheck -w @bb/config -w @bb/contracts -w @bb/api -w @bb/worker -w @bb/web -w @bb/admin",
+    "lint": "node scripts/bin.cjs eslint .",
+    "dev": "node scripts/bin.cjs concurrently -n api,web,admin,worker -c blue,magenta,cyan,yellow \"npm run dev -w @bb/api\" \"npm run dev -w @bb/web\" \"npm run dev -w @bb/admin\" \"npm run dev -w @bb/worker\"",
+    "db:up": "docker compose up -d postgres redis azurite",
+    "db:migrate": "node scripts/bin.cjs prisma migrate dev",
+    "db:deploy": "node scripts/bin.cjs prisma migrate deploy",
+    "db:seed": "node scripts/bin.cjs tsx prisma/seed.ts",
+    "db:reset": "node scripts/bin.cjs prisma migrate reset --force",
+    "db:down-migration": "node scripts/bin.cjs tsx prisma/scripts/down.ts",
+    "test": "node scripts/bin.cjs vitest run",
+    "test:watch": "node scripts/bin.cjs vitest"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@swc/core": "^1.10.0",
+    "@types/node": "^22.20.8",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.17.0",
+    "prisma": "6.19.3",
+    "tsx": "^4.19.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.18.2",
+    "unplugin-swc": "^1.6.0",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "zod": "^3.25.76"
+  }
+}

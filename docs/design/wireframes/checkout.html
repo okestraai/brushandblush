@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe · Checkout · Brush &amp; Blush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bg:'#FBF6F1',surface:'#FFFFFF','surface-2':'#F4EAE3',ink:'#2A1F2D','ink-muted':'#6B5A66',line:'#E6D9D0','line-strong':'#8A7C85',primary:'#A8324A','primary-hover':'#8E2A3F','primary-soft':'#F2C7B8',accent:'#E8A33D',success:'#3E6B55',warning:'#9A5B00',danger:'#B42318',focus:'#2F5E8A'},fontFamily:{display:['Fraunces','serif'],sans:['"DM Sans"','system-ui','sans-serif']}}}}</script>
+<style>
+.n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:#E8A33D;color:#2A1F2D;font:700 11px/1 'DM Sans',sans-serif;flex:none;box-shadow:0 0 0 2px #fff}
+.img{background:repeating-linear-gradient(45deg,#EFE4DC,#EFE4DC 8px,#F4EAE3 8px,#F4EAE3 16px);display:flex;align-items:center;justify-content:center;color:#6B5A66;font-size:10px;text-align:center;padding:4px}
+.phone{width:390px;border:10px solid #2A1F2D;border-radius:40px;overflow:hidden;background:#FBF6F1}
+.screen{height:800px;overflow-y:auto;position:relative}
+.opt{border:1px solid #8A7C85;border-radius:12px;background:#fff;padding:10px 12px}
+.opt.sel{border:2px solid #A8324A;background:#FDF0EC}
+.in{width:100%;height:48px;border:1px solid #8A7C85;border-radius:10px;padding:0 12px;font-size:16px;background:#fff}
+.lbl{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+.done{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #E6D9D0}
+</style>
+</head>
+<body class="bg-[#EDE6E0] text-ink font-sans">
+<header class="bg-ink text-white px-6 py-3 flex items-center gap-4 text-sm">
+  <a href="index.html" class="underline">← All wireframes</a><span class="opacity-70">5 · Checkout · <code>/checkout</code> · single page, stepped · placeholder pricing</span>
+</header>
+
+<section class="p-6 flex flex-wrap gap-8 items-start">
+  <!-- MOBILE A: address -->
+  <div>
+    <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Mobile · step 2 with address suggestion</p>
+    <div class="phone"><div class="screen">
+      <div class="sticky top-0 z-10 bg-bg/95 border-b border-line h-14 flex items-center justify-between px-2"><button class="w-11 h-11" aria-label="Back to cart">‹</button><span class="font-display text-lg">Checkout</span><span class="text-xs text-ink-muted w-11">🔒</span></div>
+      <details class="bg-surface border-b border-line"><summary class="px-4 min-h-[52px] flex items-center justify-between text-sm"><span class="flex items-center gap-2">Order summary (3) ▾ <span class="n">1</span></span><b>$93.41</b></summary></details>
+      <div class="done"><div><p class="text-xs text-ink-muted">1 · Contact</p><p class="text-sm">sam@example.com</p></div><button class="text-sm text-primary underline min-h-[44px]">Edit</button></div>
+      <div class="px-4 py-4 bg-surface border-b border-line">
+        <p class="text-xs text-ink-muted">2 · Delivery address</p>
+        <h2 class="font-display text-xl mb-3 flex items-center gap-2">Where should we send it? <span class="n">2</span></h2>
+        <div class="space-y-3">
+          <div><label class="lbl">Full name</label><input class="in" value="Sam Rivera" autocomplete="name"></div>
+          <div><label class="lbl">Address</label><input class="in" value="12 Bayview Ave" autocomplete="address-line1"></div>
+          <div><label class="lbl">Apartment, suite <span class="text-ink-muted font-normal">(optional)</span></label><input class="in"></div>
+          <div class="grid grid-cols-2 gap-2"><div><label class="lbl">City</label><input class="in" value="Galveston"></div><div><label class="lbl">ZIP</label><input class="in" value="77550" inputmode="numeric"></div></div>
+          <div><label class="lbl">State</label><select class="in"><option>Texas</option></select></div>
+          <div class="rounded-xl border-2 border-focus bg-[#EEF3F8] p-3 text-sm" role="status">
+            <p class="font-medium">Did you mean this address?</p>
+            <label class="opt sel mt-2 block"><input type="radio" checked> 12 Bayview <b>Avenue</b>, Galveston, TX 77550-<b>1234</b> <span class="text-xs text-ink-muted block">Suggested</span></label>
+            <label class="opt mt-2 block"><input type="radio"> Use what I typed: 12 Bayview Ave, Galveston, TX 77550</label>
+          </div>
+        </div>
+        <button class="mt-4 w-full h-12 rounded-full bg-ink text-white font-medium">Continue to shipping</button>
+      </div>
+      <div class="done text-ink-muted"><p class="text-sm">3 · Shipping method</p></div>
+      <div class="done text-ink-muted"><p class="text-sm">4 · Payment</p></div>
+      <div class="h-28"></div>
+      <div class="sticky bottom-0 bg-surface border-t border-line px-4 py-3 flex items-center gap-3">
+        <div><p class="font-display text-2xl leading-none">$81.00</p><p class="text-[11px] text-ink-muted">+ shipping &amp; tax next</p></div>
+        <button class="flex-1 h-14 rounded-full bg-line text-ink-muted font-medium" disabled aria-disabled="true">Pay</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- MOBILE B: shipping + payment -->
+  <div>
+    <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Mobile · steps 3–4, ready to pay</p>
+    <div class="phone"><div class="screen">
+      <div class="sticky top-0 z-10 bg-bg/95 border-b border-line h-14 flex items-center justify-between px-2"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Checkout</span><span class="w-11"></span></div>
+      <div class="done"><div><p class="text-xs text-ink-muted">1 · Contact</p><p class="text-sm">sam@example.com</p></div><button class="text-sm text-primary underline">Edit</button></div>
+      <div class="done"><div><p class="text-xs text-ink-muted">2 · Delivery</p><p class="text-sm">12 Bayview Avenue, Galveston TX</p></div><button class="text-sm text-primary underline">Edit</button></div>
+      <div class="px-4 py-4 bg-surface border-b border-line">
+        <p class="text-xs text-ink-muted">3 · Shipping method</p>
+        <fieldset class="mt-2 space-y-2"><legend class="sr-only">Shipping method</legend>
+          <label class="opt sel flex justify-between"><span><span class="block text-sm font-medium">Standard</span><span class="block text-xs text-ink-muted">Arrives Fri 18 – Tue 22 Dec, incl. 2 days printing</span></span><span class="text-sm">$6.95</span></label>
+          <label class="opt flex justify-between"><span><span class="block text-sm font-medium">Priority</span><span class="block text-xs text-ink-muted">Arrives Wed 16 – Thu 17 Dec</span></span><span class="text-sm">$14.95</span></label>
+        </fieldset>
+        <p class="mt-2 text-xs text-ink-muted flex gap-2"><span class="n">3</span> Overnight air isn’t available: paints can only travel by ground.</p>
+      </div>
+      <div class="px-4 py-4 bg-surface border-b border-line">
+        <p class="text-xs text-ink-muted">4 · Payment</p>
+        <div class="mt-2 grid grid-cols-2 gap-2"><button class="h-12 rounded-lg bg-ink text-white text-sm"> Pay</button><button class="h-12 rounded-lg border border-line-strong text-sm">G Pay</button></div>
+        <p class="text-center text-xs text-ink-muted my-2">or pay by card</p>
+        <div class="img h-36 rounded-lg flex-col gap-1"><b>Stripe Payment Element</b><span>card number · expiry · CVC · ZIP (hosted, NFR-4)</span><span class="n mt-1">4</span></div>
+      </div>
+      <div class="px-4 py-4 text-sm">
+        <dl class="space-y-1"><div class="flex justify-between"><dt>Subtotal</dt><dd>$81.00</dd></div><div class="flex justify-between"><dt>Shipping</dt><dd>$6.95</dd></div><div class="flex justify-between"><dt>Tax</dt><dd>$5.46</dd></div><div class="flex justify-between font-display text-xl pt-2 border-t border-line mt-2"><dt>Total</dt><dd>$93.41</dd></div></dl>
+        <div class="mt-3 rounded-lg bg-surface-2 p-3 text-xs text-ink-muted space-y-1 flex gap-2"><span class="n">5</span><div><p>Printed kits are made to order and can’t be returned unless faulty.</p><p>Your download comes with a personal-use licence (no resale or sharing) and can’t be refunded once opened, unless the file is faulty. <a class="underline text-primary">Licence</a> · <a class="underline text-primary">Refund terms</a></p></div></div>
+      </div>
+      <div class="h-6"></div>
+      <div class="sticky bottom-0 bg-surface border-t border-line px-4 py-3">
+        <button class="w-full h-14 rounded-full bg-primary text-white font-medium flex items-center justify-center gap-2">Pay $93.41 <span class="n">6</span></button>
+      </div>
+    </div></div>
+  </div>
+
+  <aside class="w-[400px] bg-surface rounded-xl p-5 text-sm space-y-4 border border-line">
+    <h2 class="font-display text-xl">Notes</h2>
+    <div class="flex gap-3"><span class="n">1</span><p><b>Order summary</b> collapsed on mobile (thumbnails, options, totals); always visible right column on desktop. Page open fires <code>begin_checkout</code>.</p></div>
+    <div class="flex gap-3"><span class="n">2</span><p><b>Stepped single page</b> (CHK-3): one step open at a time; finished steps collapse to a one-line summary with Edit. Contact: email only, guest allowed for general orders, “Have an account? Sign in” link (magic link opens in the same tab and returns here). Address autocomplete attributes for one-tap fill. <b>Validation</b>: on Continue, a suggestion block appears (“Did you mean…”) with the suggestion pre-selected; the customer may keep what they typed once (PRD §13). Each step completion fires <code>checkout_step_complete</code> (<code>step</code>). Inputs 16 px to stop iOS zoom.</p></div>
+    <div class="flex gap-3"><span class="n">3</span><p><b>Shipping options</b> include production time in the estimate (FUL-6). Options that can’t deliver are hidden <b>with a reason</b> (FUL-8; PO box + 16×20 canvas). Seasonal: real delivery date vs. cut-off is stated.</p></div>
+    <div class="flex gap-3"><span class="n">4</span><p><b>Payment</b>: Stripe Payment Element + wallets (CHK-6). Card data never touches our servers (NFR-4).</p></div>
+    <div class="flex gap-3"><span class="n">5</span><p><b>Tax and shipping are shown before Pay</b> (CHK-4). Made-to-order (ORD-5), licence (DIG-8) and download refund (DIG-9) notes appear only when the cart holds the relevant items.</p></div>
+    <div class="flex gap-3"><span class="n">6</span><p><b>Pay</b>: sticky, shows the exact total. Disabled until all steps are valid; label stays “Pay” with the reason announced (“Add a delivery address to continue”). On tap: <code>Button loading</code>, idempotency key (no double charge). Server re-checks prices/stock (CHK-8) first. Success → <code>pay</code> then confirmation. The order exists only after the webhook (CHK-7).</p></div>
+  </aside>
+</section>
+
+<!-- VARIANTS -->
+<section class="px-6 pb-6">
+  <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Variants</p>
+  <div class="grid md:grid-cols-3 gap-4 max-w-6xl">
+    <div class="bg-surface rounded-xl border border-line p-4 text-sm">
+      <p class="text-xs font-bold text-ink-muted mb-2">Download-only cart (DIG-6)</p>
+      <p>Steps become <b>1 · Contact</b> → <b>2 · Payment</b>. No address, no shipping cost, digital-goods tax.</p>
+      <div class="mt-2 rounded-lg bg-surface-2 p-3">“Your files will be ready on the next page and in your email.”</div>
+    </div>
+    <div class="bg-surface rounded-xl border border-line p-4 text-sm" role="alert">
+      <p class="text-xs font-bold text-ink-muted mb-2">Price changed at payment (CHK-8)</p>
+      <div class="rounded-lg border-2 border-warning bg-[#FFF6E5] p-3"><p class="font-medium text-warning">Something changed since you added it</p><p class="mt-1">Kite day is now $50 (was $48). New total: <b>$95.57</b>.</p><button class="mt-2 h-11 px-4 rounded-full bg-ink text-white">Accept and pay $95.57</button></div>
+      <p class="text-xs text-ink-muted mt-2">No charge is made until accepted. Sold-out item: banner links back to the cart fix.</p>
+    </div>
+    <div class="bg-surface rounded-xl border border-line p-4 text-sm" role="alert">
+      <p class="text-xs font-bold text-ink-muted mb-2">Card declined</p>
+      <div class="rounded-lg border-2 border-danger bg-[#FDECEA] p-3"><p class="font-medium text-danger">Your card was declined.</p><p class="mt-1">Nothing was charged. Try another card or a wallet. Your cart is saved.</p></div>
+      <p class="text-xs text-ink-muted mt-2">Focus moves to the message; Payment step re-opens. Event <code>payment_failed</code> (<code>reason</code>).</p>
+    </div>
+  </div>
+</section>
+
+<!-- DESKTOP -->
+<section class="px-6 pb-6">
+  <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Desktop · 1200 px · steps left, summary right (sticky)</p>
+  <div class="overflow-x-auto"><div class="w-[1200px] bg-bg rounded-xl border border-line overflow-hidden">
+    <div class="h-16 border-b border-line flex items-center px-8"><span class="font-display text-xl">Brush &amp; Blush</span><span class="ml-auto text-sm text-ink-muted">🔒 Secure checkout</span></div>
+    <div class="px-8 py-8 grid grid-cols-[1fr_400px] gap-10">
+      <div class="bg-surface rounded-xl border border-line">
+        <div class="done"><span class="text-sm">1 · Contact — sam@example.com</span><a class="text-sm text-primary underline">Edit</a></div>
+        <div class="done"><span class="text-sm">2 · Delivery — 12 Bayview Avenue, Galveston TX</span><a class="text-sm text-primary underline">Edit</a></div>
+        <div class="done"><span class="text-sm">3 · Shipping — Standard, arrives Fri 18 – Tue 22 Dec</span><a class="text-sm text-primary underline">Edit</a></div>
+        <div class="p-5"><p class="font-display text-xl">4 · Payment</p><div class="mt-3 grid grid-cols-2 gap-2 max-w-md"><button class="h-12 rounded-lg bg-ink text-white text-sm"> Pay</button><button class="h-12 rounded-lg border border-line-strong text-sm">G Pay</button></div><div class="img h-40 rounded-lg mt-3">Stripe Payment Element</div><button class="mt-4 h-14 px-10 rounded-full bg-primary text-white font-medium">Pay $93.41</button></div>
+      </div>
+      <aside class="bg-surface rounded-xl border border-line p-5 h-fit text-sm space-y-3">
+        <p class="font-medium">Order summary</p>
+        <div class="flex gap-3"><div class="img w-12 h-14 rounded">t</div><div class="flex-1">Sunset pier walk<p class="text-xs text-ink-muted">Full kit · 8×10 · Watercolour</p></div><span>$48</span></div>
+        <div class="flex gap-3"><div class="img w-12 h-14 rounded">t</div><div class="flex-1">Kitchen slow dance<p class="text-xs text-ink-muted">Shares paint set</p></div><span>$36</span></div>
+        <div class="flex gap-3"><div class="img w-12 h-14 rounded">t</div><div class="flex-1">Picnic at noon<p class="text-xs text-ink-muted">Download · 8×10</p></div><span>$9</span></div>
+        <div class="border-t border-line pt-3 space-y-1"><div class="flex justify-between"><span>Subtotal</span><span>$81.00</span></div><div class="flex justify-between"><span>Shipping</span><span>$6.95</span></div><div class="flex justify-between"><span>Tax</span><span>$5.46</span></div><div class="flex justify-between font-display text-2xl pt-2"><span>Total</span><span>$93.41</span></div></div>
+      </aside>
+    </div>
+  </div></div>
+</section>
+
+<!-- STATES -->
+<section class="px-6 pb-12">
+  <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">States (STO-5)</p>
+  <div class="grid md:grid-cols-3 gap-4 max-w-5xl">
+    <div class="bg-surface rounded-xl border border-line p-5"><p class="text-xs font-bold text-ink-muted mb-2">Empty · cart emptied in another tab</p><p class="font-display text-lg">Your cart is empty.</p><p class="text-sm text-ink-muted">Nothing to check out yet.</p><button class="mt-3 h-11 px-5 rounded-full bg-primary text-white text-sm">Browse couples</button></div>
+    <div class="bg-surface rounded-xl border border-line p-5"><p class="text-xs font-bold text-ink-muted mb-2">Loading · rates / tax</p><div class="space-y-2"><div class="h-14 rounded-xl bg-surface-2 animate-pulse"></div><div class="h-14 rounded-xl bg-surface-2 animate-pulse"></div></div><p class="text-xs text-ink-muted mt-2">Totals show “Calculating…” and Pay stays disabled until tax and shipping return.</p></div>
+    <div class="bg-surface rounded-xl border border-line p-5"><p class="text-xs font-bold text-ink-muted mb-2">Error · rates or payment service down</p><p class="font-medium">We can’t take payment right now.</p><p class="text-sm text-ink-muted">Nothing was charged. Your cart is saved — try again in a few minutes.</p><button class="mt-3 h-11 px-5 rounded-full border border-line-strong text-sm">Try again</button><p class="text-xs text-ink-muted mt-2">Viral spike: queue page instead of errors (PRD §13).</p></div>
+  </div>
+</section>
+</body>
+</html>

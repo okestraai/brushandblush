@@ -1,0 +1,15 @@
+DROP TRIGGER IF EXISTS "audit_logs_append_only" ON "audit_logs";
+DROP FUNCTION IF EXISTS "audit_logs_reject_change"();
+ALTER TABLE "promo_codes" DROP CONSTRAINT IF EXISTS "promo_codes_value_valid";
+ALTER TABLE "payments" DROP CONSTRAINT IF EXISTS "payments_cents_nonneg";
+ALTER TABLE "order_items" DROP CONSTRAINT IF EXISTS "order_items_cents_nonneg";
+ALTER TABLE "orders" DROP CONSTRAINT IF EXISTS "orders_cents_nonneg";
+ALTER TABLE "cart_items" DROP CONSTRAINT IF EXISTS "cart_items_cents_nonneg";
+ALTER TABLE "supply_items" DROP CONSTRAINT IF EXISTS "supply_items_cents_nonneg";
+ALTER TABLE "mediums" DROP CONSTRAINT IF EXISTS "mediums_cents_nonneg";
+ALTER TABLE "size_options" DROP CONSTRAINT IF EXISTS "size_options_cents_nonneg";
+ALTER TABLE "designs" DROP CONSTRAINT IF EXISTS "designs_custom_has_owner";
+ALTER TABLE "designs" DROP CONSTRAINT IF EXISTS "designs_kids_have_age_band";
+ALTER TABLE "designs" DROP CONSTRAINT IF EXISTS "designs_kids_audience_rating";
+ALTER TABLE "order_items" DROP CONSTRAINT IF EXISTS "order_items_no_adult_rating_mvp";
+ALTER TABLE "designs" DROP CONSTRAINT IF EXISTS "designs_no_adult_rating_mvp";

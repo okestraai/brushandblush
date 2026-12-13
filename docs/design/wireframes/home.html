@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe · Home · Brush &amp; Blush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bg:'#FBF6F1',surface:'#FFFFFF','surface-2':'#F4EAE3',ink:'#2A1F2D','ink-muted':'#6B5A66',line:'#E6D9D0','line-strong':'#8A7C85',primary:'#A8324A','primary-hover':'#8E2A3F','primary-soft':'#F2C7B8',accent:'#E8A33D',success:'#3E6B55',warning:'#9A5B00',danger:'#B42318',focus:'#2F5E8A'},fontFamily:{display:['Fraunces','serif'],sans:['"DM Sans"','system-ui','sans-serif']}}}}</script>
+<style>
+.n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:#E8A33D;color:#2A1F2D;font:700 11px/1 'DM Sans',sans-serif;flex:none;box-shadow:0 0 0 2px #fff}
+.img{background:repeating-linear-gradient(45deg,#EFE4DC,#EFE4DC 8px,#F4EAE3 8px,#F4EAE3 16px);display:flex;align-items:center;justify-content:center;color:#6B5A66;font-size:11px;text-align:center;padding:4px}
+.phone{width:390px;border:10px solid #2A1F2D;border-radius:40px;overflow:hidden;background:#FBF6F1}
+.screen{height:800px;overflow-y:auto;position:relative}
+</style>
+</head>
+<body class="bg-[#EDE6E0] text-ink font-sans">
+<header class="bg-ink text-white px-6 py-3 flex items-center gap-4 text-sm">
+  <a href="index.html" class="underline">← All wireframes</a><span class="opacity-70">1 · Home · <code>/</code> · Direction A “Sunday Studio” · placeholder pricing</span>
+</header>
+
+<section class="p-6 flex flex-wrap gap-8 items-start">
+  <!-- MOBILE -->
+  <div>
+    <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Mobile · 390 px</p>
+    <div class="phone"><div class="screen">
+      <!-- top bar -->
+      <div class="sticky top-0 z-10 bg-bg/95 border-b border-line h-14 flex items-center justify-between px-2">
+        <button class="w-11 h-11 flex items-center justify-center" aria-label="Menu">☰</button>
+        <span class="font-display text-lg flex items-center gap-1">Brush &amp; Blush <span class="n">1</span></span>
+        <div class="flex"><button class="w-11 h-11" aria-label="Search">⌕</button><button class="w-11 h-11 relative" aria-label="Cart, 0 items">👜<span class="absolute top-1 right-1 text-[10px] bg-primary text-white rounded-full px-1">0</span></button></div>
+      </div>
+      <!-- hero -->
+      <div class="px-5 pt-6 pb-8">
+        <div class="img h-48 rounded-xl mb-5">hero: line-art couple at a table, one marigold accent (no photo, fast LCP)</div>
+        <h1 class="font-display text-[32px] leading-tight">Your date night, delivered.</h1>
+        <p class="mt-2 text-ink-muted">Pre-drawn scenes, the right paper and paints, at your door. No art skills needed.</p>
+        <div class="mt-5 flex items-center gap-2"><a class="flex-1 h-12 rounded-full bg-primary text-white font-medium flex items-center justify-center">Find your scene</a><span class="n">2</span></div>
+      </div>
+      <!-- collections -->
+      <div class="px-5 space-y-3">
+        <div class="flex items-center gap-2"><h2 class="font-display text-[22px]">Choose your evening</h2><span class="n">3</span></div>
+        <a class="flex gap-3 bg-surface rounded-xl border border-line p-3"><div class="img w-24 h-24 rounded-lg">couples tile</div><div><p class="font-display text-lg">For two</p><p class="text-sm text-ink-muted">Sunsets, slow dances and lazy Sundays, drawn for you to colour together.</p></div></a>
+        <a class="flex gap-3 bg-surface rounded-xl border border-line p-3"><div class="img w-24 h-24 rounded-lg">groups tile</div><div><p class="font-display text-lg">For the group</p><p class="text-sm text-ink-muted">Showers, birthdays, team nights. One host, everyone paints.</p></div></a>
+        <a class="flex gap-3 bg-surface rounded-xl border border-line p-3"><div class="img w-24 h-24 rounded-lg">kids tile</div><div><p class="font-display text-lg">For little artists</p><p class="text-sm text-ink-muted">Dinosaurs, rockets and sea creatures, with washable supplies.</p></div></a>
+        <a class="flex gap-3 bg-surface rounded-xl border border-line p-3"><div class="img w-24 h-24 rounded-lg">custom tile</div><div><p class="font-display text-lg">From your photo <span class="ml-1 align-middle text-xs font-sans bg-surface-2 text-ink-muted rounded-full px-2 py-0.5">Coming soon</span></p><p class="text-sm text-ink-muted">Your first date or your dog, turned into an outline.</p></div></a>
+      </div>
+      <!-- featured -->
+      <div class="px-5 mt-8">
+        <div class="flex items-center justify-between"><h2 class="font-display text-[22px] flex items-center gap-2">Loved this week <span class="n">4</span></h2><a class="text-sm text-primary underline">See all</a></div>
+        <div class="mt-3 flex gap-3 overflow-x-auto pb-2">
+          <div class="w-40 flex-none"><div class="img aspect-[4/5] rounded-xl">outline preview, watermarked</div><p class="mt-2 text-sm font-medium">Sunset pier walk</p><p class="text-sm text-ink-muted">from $9</p></div>
+          <div class="w-40 flex-none"><div class="img aspect-[4/5] rounded-xl">outline preview</div><p class="mt-2 text-sm font-medium">Kitchen slow dance</p><p class="text-sm text-ink-muted">from $9</p></div>
+          <div class="w-40 flex-none"><div class="img aspect-[4/5] rounded-xl">outline preview</div><p class="mt-2 text-sm font-medium">Picnic at noon</p><p class="text-sm text-ink-muted">from $9</p></div>
+        </div>
+      </div>
+      <!-- how it works -->
+      <div class="px-5 mt-8">
+        <h2 class="font-display text-[22px] flex items-center gap-2">How it works <span class="n">5</span></h2>
+        <ol class="mt-3 space-y-3">
+          <li class="flex gap-3"><span class="w-8 h-8 rounded-full bg-primary-soft flex items-center justify-center font-bold">1</span><div><p class="font-medium">Pick a scene</p><p class="text-sm text-ink-muted">Thousands of outlines, made for two.</p></div></li>
+          <li class="flex gap-3"><span class="w-8 h-8 rounded-full bg-primary-soft flex items-center justify-center font-bold">2</span><div><p class="font-medium">Choose your medium</p><p class="text-sm text-ink-muted">We match the paper so nothing runs or buckles.</p></div></li>
+          <li class="flex gap-3"><span class="w-8 h-8 rounded-full bg-primary-soft flex items-center justify-center font-bold">3</span><div><p class="font-medium">Colour together</p><p class="text-sm text-ink-muted">Scan the card for a timer and a playlist. Drink of choice optional.</p></div></li>
+        </ol>
+      </div>
+      <!-- footer -->
+      <footer class="mt-6 px-5 py-6 bg-surface-2 text-sm text-ink-muted space-y-2">
+        <div class="grid grid-cols-2 gap-2"><a>Help</a><a>Shipping</a><a>Returns</a><a>Download licence</a><a>Privacy</a><a>Terms</a><a>Cookie settings</a><span class="n">6</span></div>
+        <p class="pt-2">© Brush &amp; Blush</p>
+      </footer>
+    </div></div>
+  </div>
+
+  <!-- NOTES -->
+  <aside class="w-[420px] bg-surface rounded-xl p-5 text-sm space-y-4 border border-line">
+    <h2 class="font-display text-xl">Notes</h2>
+    <div class="flex gap-3"><span class="n">1</span><p><b>Top bar</b>, sticky 56 px. Menu opens <code>Sheet side="left"</code> (Couples, Groups, Kids, Custom, Help, Account). Menu order matches the home page. Cart <code>IconButton</code> label includes count (“Cart, 2 items”). Search opens a full-screen search sheet.</p></div>
+    <div class="flex gap-3"><span class="n">2</span><p><b>Hero CTA</b> <code>Button variant="primary" size="lg" fullWidth</code> → <code>/couples</code>. Hero is line art, not photography, to keep LCP &lt; 2.5 s (NFR-1). Seasonal periods replace the subtitle with the order-by cut-off (PRD §10).</p></div>
+    <div class="flex gap-3"><span class="n">3</span><p><b>Collection order is fixed: Couples, Groups, Kids, Custom</b> (STO-1). <code>Card interactive</code>. Custom shows <code>Badge tone="neutral"</code> “Coming soon” in Phase 1 and links to a waitlist page (D5).</p></div>
+    <div class="flex gap-3"><span class="n">4</span><p><b>Featured couples</b>: horizontal scroller of <code>DesignTile</code> with <code>PriceTag from</code> (lowest price = Download). General rating only; never kids designs (CAT-7 isolation). Analytics: none on render; tile tap leads to <code>view_design</code>.</p></div>
+    <div class="flex gap-3"><span class="n">5</span><p><b>How it works</b>: static. Wording is alcohol-free by default (PRD §17).</p></div>
+        <div class="flex gap-3"><span class="n">6</span><p><b>Footer</b>: Help, Shipping, Returns, Download licence, Privacy, Terms, Cookie settings. No 18+ or adult entry anywhere in the MVP (DECISIONS 2026-12-13: Intimate removed from MVP). The same footer renders on <code>/kids/*</code>.</p></div>
+    <div class="border-t border-line pt-3 text-ink-muted"><b>Analytics:</b> home has no ANA-1 event of its own; collection tile tap → <code>view_collection</code> fires on the listing. Kids pages: first-party analytics only (ANA-4).</div>
+  </aside>
+</section>
+
+<!-- DESKTOP -->
+<section class="px-6 pb-6">
+  <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Desktop · 1200 px</p>
+  <div class="overflow-x-auto"><div class="w-[1200px] bg-bg rounded-xl border border-line overflow-hidden">
+    <div class="h-16 border-b border-line flex items-center px-8 gap-8">
+      <span class="font-display text-xl">Brush &amp; Blush</span>
+      <nav class="flex gap-6 text-sm font-medium"><a>Couples</a><a>Groups</a><a>Kids</a><a>Custom</a></nav>
+      <div class="ml-auto flex items-center gap-4 text-sm"><div class="w-64 h-10 rounded-full border border-line-strong px-4 flex items-center text-ink-muted">Search scenes</div><a>Account</a><a>Cart (0)</a></div>
+    </div>
+    <div class="grid grid-cols-2 gap-10 px-8 py-12 items-center">
+      <div><h1 class="font-display text-5xl leading-tight">Your date night, delivered.</h1><p class="mt-3 text-lg text-ink-muted">Pre-drawn scenes, the right paper and paints, at your door. No art skills needed.</p><a class="mt-6 inline-flex h-12 px-8 rounded-full bg-primary text-white font-medium items-center">Find your scene</a></div>
+      <div class="img h-72 rounded-2xl">hero line art</div>
+    </div>
+    <div class="px-8 grid grid-cols-4 gap-5">
+      <div class="bg-surface rounded-xl border border-line p-4"><div class="img h-40 rounded-lg">couples</div><p class="font-display text-xl mt-3">For two</p></div>
+      <div class="bg-surface rounded-xl border border-line p-4"><div class="img h-40 rounded-lg">groups</div><p class="font-display text-xl mt-3">For the group</p></div>
+      <div class="bg-surface rounded-xl border border-line p-4"><div class="img h-40 rounded-lg">kids</div><p class="font-display text-xl mt-3">For little artists</p></div>
+      <div class="bg-surface rounded-xl border border-line p-4"><div class="img h-40 rounded-lg">custom</div><p class="font-display text-xl mt-3">From your photo <span class="text-xs font-sans bg-surface-2 rounded-full px-2 py-0.5 align-middle">Coming soon</span></p></div>
+    </div>
+    <div class="px-8 mt-10"><h2 class="font-display text-3xl">Loved this week</h2><div class="mt-4 grid grid-cols-6 gap-4"><div class="img aspect-[4/5] rounded-xl">tile</div><div class="img aspect-[4/5] rounded-xl">tile</div><div class="img aspect-[4/5] rounded-xl">tile</div><div class="img aspect-[4/5] rounded-xl">tile</div><div class="img aspect-[4/5] rounded-xl">tile</div><div class="img aspect-[4/5] rounded-xl">tile</div></div></div>
+    <div class="px-8 mt-10 grid grid-cols-3 gap-6"><div><p class="font-medium">1 · Pick a scene</p></div><div><p class="font-medium">2 · Choose your medium</p></div><div><p class="font-medium">3 · Colour together</p></div></div>
+    <footer class="bg-surface-2 px-8 py-8 text-sm text-ink-muted flex gap-8"><a>Help</a><a>Shipping</a><a>Returns</a><a>Download licence</a><a>Privacy</a><a>Terms</a><a>Cookie settings</a></footer>
+  </div></div>
+</section>
+
+<!-- STATES -->
+<section class="px-6 pb-12">
+  <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">States (STO-5)</p>
+  <div class="grid md:grid-cols-3 gap-4 max-w-5xl">
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted mb-2">Empty · featured has no designs</p><p class="text-sm">Section is hidden entirely; collection cards still render (they are static content).</p></div>
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted mb-2">Loading · <code>Skeleton</code></p><div class="flex gap-3"><div class="w-28"><div class="h-32 rounded-xl bg-surface-2 animate-pulse"></div><div class="h-3 mt-2 w-20 rounded bg-surface-2"></div><div class="h-3 mt-1 w-12 rounded bg-surface-2"></div></div><div class="w-28"><div class="h-32 rounded-xl bg-surface-2 animate-pulse"></div><div class="h-3 mt-2 w-20 rounded bg-surface-2"></div></div></div><p class="text-xs text-ink-muted mt-2">Hero + collection cards are prerendered; only “Loved this week” skeletons.</p></div>
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted mb-2">Error · featured fetch fails</p><p class="font-medium">That didn’t load.</p><p class="text-sm text-ink-muted">It’s us, not you.</p><button class="mt-2 h-11 px-5 rounded-full border border-line-strong text-sm">Try again</button></div>
+  </div>
+</section>
+</body>
+</html>

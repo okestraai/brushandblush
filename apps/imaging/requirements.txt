@@ -1,0 +1,6 @@
+# Python imaging worker (PRD §11/§18: line-art clean-up, quality checks, watermarking, vector trace).
+# M1 skeleton: queue consumer only. admin-pipeline-engineer adds opencv/potrace in M7.
+bullmq>=2.15,<4
+redis>=5.0,<6
+pillow>=11.0,<12
+numpy>=2.1,<3
