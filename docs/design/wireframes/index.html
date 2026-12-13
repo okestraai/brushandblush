@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wireframes · Brush &amp; Blush</title>
+<title>Wireframes · Brush and Blush</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -10,16 +10,24 @@
 </head>
 <body class="bg-bg text-ink font-sans">
 <main class="max-w-3xl mx-auto p-8">
-  <p class="text-sm text-ink-muted">Brush &amp; Blush · Design · Wave 1</p>
+  <p class="text-sm text-ink-muted">Brush and Blush · Design · Waves 1–2</p>
   <h1 class="font-display text-4xl mt-1">Wireframes</h1>
-  <p class="mt-3 text-ink-muted">Mobile-first at 390 px with a desktop view on each page. Brand: Direction A “Sunday Studio” (see <code>../brand.md</code>). Numbered marigold circles map to the notes column: behaviour, requirement IDs, <code>@bb/ui</code> component and analytics event (<code>../ia.md</code> §5). All prices are <strong>placeholder pricing</strong>.</p>
+  <p class="mt-3 text-ink-muted">Mobile-first at 390 px with a desktop view on each page. Brand: Direction A “Sunday Studio” (see <code>../brand.md</code>). Numbered marigold circles map to the notes column: behaviour, requirement IDs, <code>@bb/ui</code> component and analytics event (<code>../ia.md</code> §5). Prices follow the provisional list in <code>docs/pricing.md</code>; components always render the quote API, never these numbers.</p>
   <ol class="mt-8 space-y-3">
-    <li><a class="block rounded-xl bg-surface border border-line p-4 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus" href="home.html"><span class="font-display text-xl">1. Home</span><span class="block text-sm text-ink-muted">Couples, Groups, Kids, Custom (coming soon) (STO-1; Intimate removed from MVP)</span></a></li>
+    <li><a class="block rounded-xl bg-surface border border-line p-4 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus" href="home.html"><span class="font-display text-xl">1. Home</span><span class="block text-sm text-ink-muted">Couples, Groups, Kids, Custom (live; STO-1; Intimate removed from MVP)</span></a></li>
     <li><a class="block rounded-xl bg-surface border border-line p-4 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus" href="listing.html"><span class="font-display text-xl">2. Collection listing</span><span class="block text-sm text-ink-muted">Filters sheet / rail, sort, grid, empty results (CAT-1, CAT-3, STO-3)</span></a></li>
     <li><a class="block rounded-xl bg-surface border border-line p-4 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus" href="design.html"><span class="font-display text-xl">3. Design page + configurator</span><span class="block text-sm text-ink-muted">Delivery side by side, disabled-with-reason, paper per medium, live price (CFG-1..4, DIG-1)</span></a></li>
     <li><a class="block rounded-xl bg-surface border border-line p-4 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus" href="cart.html"><span class="font-display text-xl">4. Cart</span><span class="block text-sm text-ink-muted">Supply de-dup prompt, sold-out / retired / price-changed states (CFG-5, CHK-8)</span></a></li>
     <li><a class="block rounded-xl bg-surface border border-line p-4 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus" href="checkout.html"><span class="font-display text-xl">5. Checkout</span><span class="block text-sm text-ink-muted">Stepped single page, address validation, tax &amp; shipping before pay (CHK-3..8, DIG-6)</span></a></li>
     <li><a class="block rounded-xl bg-surface border border-line p-4 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus" href="confirmation.html"><span class="font-display text-xl">6. Confirmation</span><span class="block text-sm text-ink-muted">Downloads, timeline, guest claim, webhook-pending state (DIG-4, ACC-3)</span></a></li>
+  </ol>
+  <h2 class="font-display text-2xl mt-10">Wave 2 (PRD Phase 2 in the MVP)</h2>
+  <ol start="7" class="mt-4 space-y-3">
+    <li><a class="block rounded-xl bg-surface border border-line p-4 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus" href="custom.html"><span class="font-display text-xl">7. Custom photo-to-outline</span><span class="block text-sm text-ink-muted">Guide, consent, safety check, refusals, in review, crop, detail, variants, regenerate cap, private configure (PRD §6, CUS-*, MOD-8..14)</span></a></li>
+    <li><a class="block rounded-xl bg-surface border border-line p-4 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus" href="group-pack.html"><span class="font-display text-xl">8. Group pack builder</span><span class="block text-sm text-ink-muted">Head count as copies, one design or a mix, shared supplies, events form (CFG-7)</span></a></li>
+    <li><a class="block rounded-xl bg-surface border border-line p-4 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus" href="checkout.html"><span class="font-display text-xl">5b. Checkout: gift and two addresses</span><span class="block text-sm text-ink-muted">Message card, no prices on slip, split shipment and per-parcel shipping (CHK-10, CFG-8, FUL-11)</span></a></li>
+    <li><a class="block rounded-xl bg-surface border border-line p-4 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus" href="reviews-wishlists.html"><span class="font-display text-xl">9. Reviews and wishlists</span><span class="block text-sm text-ink-muted">Reviews with photos and moderation states; wishlist and shared link (CAT-10, CAT-9)</span></a></li>
+    <li><a class="block rounded-xl bg-surface border border-line p-4 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus" href="admin-review-queue.html"><span class="font-display text-xl">10. Admin review queue + upload moderation</span><span class="block text-sm text-ink-muted">Grid, shortcuts, side-by-side zoom, bulk after sample, kids second review, upload cases (ADM-3, ADM-8, SEED-7, MOD-6)</span></a></li>
   </ol>
   <h2 class="font-display text-2xl mt-10">Conventions</h2>
   <ul class="mt-3 list-disc pl-5 text-sm space-y-1 text-ink-muted">

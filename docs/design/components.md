@@ -9,7 +9,7 @@ Behaviour specs per screen: `flows/`. Visuals: `wireframes/`.
 // main.tsx
 import '@bb/ui/theme.css';              // CSS variables for the themes + reduced-motion rule
 // index.html: <link rel="stylesheet" href={themes.main.fontHref}> with preconnect to fonts.gstatic.com
-// <html data-theme="main">  ("bright" = Direction B, for owner comparison only)
+// <html data-theme="main">; kids routes set data-theme="kids" on their page wrapper (brand.md "Kids pages")
 ```
 
 Tailwind: `presets: [require('@bb/ui/tailwind-preset')]` (CJS, generated) or `import preset from '@bb/ui/tailwind-preset'`
@@ -46,15 +46,31 @@ uses `primary-ink`; status is always words plus colour, never colour alone.
 | `Skeleton` / `DesignTileSkeleton` | Loading | `shape`, `lines` | `aria-hidden`; parent sets `aria-busy` |
 | `Badge` | "New", "Download", "Changed", "Sold out" | `tone`, `icon` | AA on `surface-2` for every tone |
 | `formatCents()` | Money display | `alwaysCents` for checkout totals | Throws on non-integer cents |
+| `QuantityStepper` | **Copies** on the design page and cart (replaces Solo/Duet/Shared), group-pack head count, two-address split | `label`, `value`, `onChange`, `min`, `max`, `decrementLabel`/`incrementLabel` ("Fewer copies"/"More copies"), `maxReason`, `minReason`, `hint`, `suffix`, `onExceedMax` (31+ → events form) | Labelled `spinbutton`; typed values clamp on blur with the reason shown; limit reason is the disabled button's description |
+| `Stepper` | Multi-step progress (custom: Photo · Check · Crop · Style · Pick; group pack) | `steps`, `current` (0-based), `label` | `<nav>` + `<ol>`, `aria-current="step"`, "(done)" for finished steps; compact "Step 2 of 5" line on mobile |
+| `ProgressBar` | Upload and conversion progress (CUS-6) | `label`, `value` (omit = indeterminate), `status` | `role="progressbar"` with value/text; polite status line; no animation with reduced motion |
+| `FileDrop` | Custom photo (1 file, 25 MB, JPEG/PNG/HEIC/WebP); review photos (4, 8 MB) | `label`, `hint`, `accept` (MIME), `extensions`, `maxBytes`, `multiple`, `maxFiles`, `currentCount`, `onFiles`, `onReject`, `messages` | One button opens the picker (library + camera); drag-and-drop; specific errors in `role="alert"` |
+| `AddressCard` | Saved-address picker, shipment headings, "Needs a new address" | `heading`, `lines`, `badge`; selectable: `name`, `value`, `selected`, `onSelect`; static: `onEdit` | Selectable = native radio card; Edit button names the address |
+| `StarRating` | Review summary (display) and review form (input) | `value`, `onChange` (input mode), `legend`, `labels`, `error`, `size` | Display `role="img"` "4.6 out of 5 stars"; input = 5 radios "4 stars: Really liked it" + visible meaning |
+| `ImageCompare` | Admin side-by-side zoom (ADM-3), upload moderation, custom version compare | `left`/`right` `{src, alt, label}`, `minZoom`, `maxZoom`, `overlay`, `heightClass` | Synced zoom/pan; buttons + keyboard (+ − 0, arrows); polite "Zoom 200%" |
 
 ## Configurator wiring (how the pieces fit)
 
 ```tsx
 <OptionGroup legend="How you want it" layout="row" value={kit} onChange={setKit}>
-  <OptionCard value="outline" title="Outline only" description="Printed, you bring supplies" price={<PriceTag cents={2400} size="sm" />} />
-  <OptionCard value="full" title="Full kit" description="Printed + supplies" price={<PriceTag cents={4800} size="sm" />} />
-  <OptionCard value="download" title="Download" description="PDF + PNG" price={<PriceTag cents={900} size="sm" />} />
+  {/* prices come from the quote API (docs/pricing.md values shown: 8×10, 2 copies, watercolour) */}
+  <OptionCard value="outline_only" title="Outline only" description="Printed, you bring supplies" price={<PriceTag cents={quote.byKit.outline_only} size="sm" />} />
+  <OptionCard value="full_kit" title="Full kit" description="Printed + supplies" price={<PriceTag cents={quote.byKit.full_kit} size="sm" />} />
+  <OptionCard value="download" title="Download" description="PDF + PNG" price={<PriceTag cents={quote.byKit.download} size="sm" />} />
 </OptionGroup>
+
+{kit !== 'download' && (
+  <QuantityStepper label="Copies" value={copies} onChange={setCopies} min={1} max={30}
+    decrementLabel="Fewer copies" incrementLabel="More copies"
+    hint={copiesHint /* "One each, so you can paint side by side." / "One large sheet can be shared by two." */}
+    maxReason="More than 30 copies? Tell us about your event."
+    onExceedMax={(n) => navigate(`/groups/events?people=${n}`)} />
+)}
 
 <OptionGroup legend="Size" layout="row" value={size} onChange={setSize}
   note={blocked?.field === 'size' ? blocked.reason : adjusted?.size}

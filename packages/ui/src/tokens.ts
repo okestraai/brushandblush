@@ -1,13 +1,14 @@
 /**
- * Brush & Blush design tokens.
+ * Brush and Blush design tokens.
  *
  * Colours are semantic roles, never raw names, so a theme swap re-skins every component.
  * Each role becomes a CSS variable `--bb-color-<role>` holding space-separated RGB channels
  * (e.g. "168 50 74"), which the Tailwind preset reads as `rgb(var(--bb-color-primary) / <alpha-value>)`.
  *
  * Themes:
- * - `main`   Direction A "Sunday Studio" (recommended, default). See docs/design/brand.md.
- * - `bright` Direction B "Bright Linework" (alternative, kept so the owner can compare live).
+ * - `main` Direction A "Sunday Studio", chosen by the owner (DECISIONS 2026-12-13). Default. See docs/design/brand.md.
+ * - `kids` The same brand with brighter accents from the A palette, for kids pages (`data-theme="kids"`).
+ * Direction B "Bright Linework" was rejected by the owner and removed from the tokens.
  *
  * `src/theme.css` must match `themeCssVars()` for every theme; a test enforces it, and a
  * second test enforces WCAG 2.1 AA contrast for every text/background pair components use.
@@ -36,7 +37,7 @@ export const colorRoles = [
 ] as const;
 
 export type ColorRole = (typeof colorRoles)[number];
-export type ThemeName = 'main' | 'bright';
+export type ThemeName = 'main' | 'kids';
 
 export interface Theme {
   name: ThemeName;
@@ -48,70 +49,62 @@ export interface Theme {
   radius: { card: string; control: string; chip: string; sheet: string };
 }
 
+const mainColors: Theme['colors'] = {
+  bg: '#FBF6F1', // Cream paper
+  surface: '#FFFFFF', // White
+  'surface-2': '#F4EAE3', // Oat
+  ink: '#2A1F2D', // Aubergine
+  'ink-muted': '#6B5A66', // Dusk
+  line: '#E6D9D0', // Linen
+  'line-strong': '#8A7C85', // Stone
+  primary: '#A8324A', // Rosewood
+  'primary-hover': '#8E2A3F', // Deep rose
+  'primary-ink': '#FFFFFF',
+  'primary-soft': '#F2C7B8', // Blush
+  accent: '#E8A33D', // Marigold
+  'accent-ink': '#2A1F2D',
+  success: '#3E6B55', // Sage
+  warning: '#9A5B00', // Ochre
+  danger: '#B42318', // Brick
+  info: '#2F5E8A', // Lake blue
+  focus: '#2F5E8A', // Lake blue: never reads as "selected"
+  overlay: '#2A1F2D',
+};
+
+const mainFonts: Theme['fonts'] = {
+  display: '"Fraunces", Georgia, "Times New Roman", serif',
+  body: '"DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+};
+
+const mainFontHref =
+  'https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght,SOFT@9..144,500..600,50&display=swap';
+
 export const themes: Record<ThemeName, Theme> = {
   main: {
     name: 'main',
     label: 'Sunday Studio',
-    colors: {
-      bg: '#FBF6F1', // Cream paper
-      surface: '#FFFFFF', // White
-      'surface-2': '#F4EAE3', // Oat
-      ink: '#2A1F2D', // Aubergine
-      'ink-muted': '#6B5A66', // Dusk
-      line: '#E6D9D0', // Linen
-      'line-strong': '#8A7C85', // Stone
-      primary: '#A8324A', // Rosewood
-      'primary-hover': '#8E2A3F', // Deep rose
-      'primary-ink': '#FFFFFF',
-      'primary-soft': '#F2C7B8', // Blush
-      accent: '#E8A33D', // Marigold
-      'accent-ink': '#2A1F2D',
-      success: '#3E6B55', // Sage
-      warning: '#9A5B00', // Ochre
-      danger: '#B42318', // Brick
-      info: '#2F5E8A', // Lake blue
-      focus: '#2F5E8A', // Lake blue: never reads as "selected"
-      overlay: '#2A1F2D',
-    },
-    fonts: {
-      display: '"Fraunces", Georgia, "Times New Roman", serif',
-      body: '"DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-    },
-    fontHref:
-      'https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght,SOFT@9..144,500..600,50&display=swap',
+    colors: mainColors,
+    fonts: mainFonts,
+    fontHref: mainFontHref,
     radius: { card: '12px', control: '9999px', chip: '9999px', sheet: '20px' },
   },
-  bright: {
-    name: 'bright',
-    label: 'Bright Linework',
+  kids: {
+    name: 'kids',
+    label: 'Sunday Studio · Kids',
+    // Same brand as main (DECISIONS 2026-12-13: Direction A), with brighter accents from the A palette.
+    // Used on /kids/*, kids design pages and kids packs. Only fills and accents change; text and actions keep
+    // the main values so components behave identically.
     colors: {
-      bg: '#FFFFFF',
-      surface: '#FFFFFF',
-      'surface-2': '#F3F5FA', // Mist
-      ink: '#14213D', // Midnight
-      'ink-muted': '#4A5570', // Slate
-      line: '#E3E7F0', // Haze
-      'line-strong': '#7D879E', // Steel
-      primary: '#2348D8', // Cobalt
-      'primary-hover': '#1A37A8',
-      'primary-ink': '#FFFFFF',
-      'primary-soft': '#DCE5FF', // Ice
-      accent: '#FF8A7A', // Coral
-      'accent-ink': '#14213D',
-      success: '#1F7A4D', // Leaf
-      warning: '#8A5A00',
-      danger: '#B42318',
-      info: '#2348D8',
-      focus: '#2348D8',
-      overlay: '#14213D',
+      ...mainColors,
+      bg: '#FFFAF2', // Morning paper (lighter cream)
+      'surface-2': '#FCEFD6', // Marigold wash
+      'primary-soft': '#FCDCA8', // Marigold soft: selected fill
+      accent: '#F2A93B', // Bright marigold
+      line: '#F0E0C8',
     },
-    fonts: {
-      display: '"Bricolage Grotesque", system-ui, sans-serif',
-      body: '"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-    },
-    fontHref:
-      'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap',
-    radius: { card: '8px', control: '10px', chip: '9999px', sheet: '16px' },
+    fonts: mainFonts,
+    fontHref: mainFontHref,
+    radius: { card: '16px', control: '9999px', chip: '9999px', sheet: '24px' },
   },
 };
 
@@ -158,7 +151,7 @@ export function hexToRgbChannels(hex: string): string {
   return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
 }
 
-/** CSS custom properties for a theme, e.g. for `style={themeCssVars(themes.bright)}` on a preview. */
+/** CSS custom properties for a theme, e.g. for `style={themeCssVars(themes.kids)}` on a preview. */
 export function themeCssVars(theme: Theme): Record<string, string> {
   const vars: Record<string, string> = {};
   for (const role of colorRoles) vars[`--bb-color-${role}`] = hexToRgbChannels(theme.colors[role]);

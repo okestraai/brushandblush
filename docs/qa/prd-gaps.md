@@ -1,6 +1,6 @@
 # PRD gaps found by QA (beyond `docs/PRD-review.md`)
 
-Owner: qa-safety-reviewer · Created 2026-12-13
+Owner: qa-safety-reviewer · Created 2026-12-13 · Status updated 2026-12-13 (Wave 2, see the end of this file)
 
 These are ambiguities, contradictions and untestable requirements that `docs/PRD-review.md` does not
 already list. Where an item extends a review point, it says so. Each item has a proposed default:
@@ -46,3 +46,45 @@ test or causes rework; **C** = clarity.
 | G-33 | B | NFR-6 | Rate limits cover sign-in, uploads, conversion and promo attempts only. Gate attempts, AV calls, catalog-by-ID lookups (enumeration), download reissue and search aren't covered | L-19, L-32 | Add limits for gate/AV attempts, catalog lookups per IP, download reissue per order | M5/M9 |
 | G-34 | B | ACC-4 | Data export of an account with intimate orders: format, neutral naming, delivery channel (email attachment?) | Export can leak by email | Export downloadable only after re-auth, from the account page; neutral names in any email about it | M9 |
 | G-35 | A | D1, §4 | D1 doesn't say what the intimate storefront **carries**: adult ratings only, or general Couples designs too (for browsing at level 0 and cross-sell)? It decides the rating × storefront constraint (K-01), what a level-0 intimate visitor sees, and whether general items on the intimate site go to Stripe (they must not: the intimate site has no Stripe) | Fixture matrix and K-01 constraint | Intimate carries `adult_*` only; a level-0 visitor sees only the neutral landing page and the gate | M1 (schema) |
+
+---
+
+## Status after the MVP decisions (2026-12-13, Wave 2)
+
+DECISIONS 2026-12-13 removed Intimate from the MVP, added PRD Phase 2 to it, made users
+storefront-agnostic, published the order transition table and set provisional prices.
+
+| ID | Status | Note |
+|----|--------|------|
+| G-01 | **deferred-intimate** | No Intimate, so no kids+intimate carts. Couples+kids carts are ordinary carts (EC-MVP-05) |
+| G-02, G-03, G-04, G-05, G-07, G-10, G-11, G-12, G-13 | **deferred-intimate** | Age gate, regions, blur, under-18, gate monitor, PIN, neutral staff views |
+| G-06 | **resolved** (TTL) | `SIGNED_PREVIEW_TTL_SECONDS` = 600 (60..3600), `DOWNLOAD_LINK_TTL_HOURS` = 24 (1..168) in the settings registry. Residual: a SAS can't be bound to a session; TTL is the control. HTTPS-only and a hard TTL ceiling are open findings (review-M1 M1-F08) |
+| G-08 | **re-scoped** | Adult re-rating is impossible. Live form: moving a design Couples↔Kids (EC-MVP-03). Open: what happens to carts, wishlists and reviews of a moved design |
+| G-09 | **resolved** | Users are storefront-agnostic, one account (DECISIONS, platform M1) |
+| G-14 | open | DIG-9 "opened" = first successful download (proposed default stands) |
+| G-15 | open | MOD-6 second reviewer for kids vs SEED-7 bulk approval; admin-pipeline (M7) must pick |
+| G-16 | **deferred-intimate** | No adult payment provider needed |
+| G-17 | open | Price change at payment; commerce added the `stripe` package, integration style still undecided |
+| G-18 | **resolved** | One storefront; promo codes keep a `storefront` column fixed to `main` |
+| G-19 | open | DIG-16/17 (download upgrade credit, download log retention) |
+| G-20 | partly open | Phase 2 rows are MVP now; group-photo warning (EC-CUS-03), chargeback handling (EC-CHK-06) still lack requirement IDs; GRO-*/EXP-6 stay unscheduled (`deferred-other`) |
+| G-21 | **resolved** (lane) / open (value) | custom-outline-engineer owns custom uploads. Claim window still undefined; QA tests 30 days after delivery |
+| G-22 | **partly resolved** | Group packs are MVP; schema allows 2..100 heads (`cart_items_group_pack_shape`). Open: what a 200-sheet request does (contact form above 100?) and the single-line cap |
+| G-23 | **deferred-intimate** | |
+| G-24 | open | ANA-4 "Kids page" definition still needed (QA default stands) |
+| G-25, G-26, G-29, G-35 | **deferred-intimate** | |
+| G-27 | open | Staging still publishes seeded designs unreviewed; needs auth + noindex |
+| G-28 | **resolved** | `ORDER_TRANSITIONS` / `canTransitionOrder` in `packages/contracts/src/rules.ts`. Partial refund / returned-to-sender states still absent; QA tests every pair of the published table |
+| G-30, G-31 | open | Partner webhook ordering; discount allocation rounding |
+| G-32 | partly open | Reissue for retired designs still undecided; the adult re-rating part is moot |
+| G-33 | partly open | Gate/AV limits moot. Still missing: sign-up, catalog lookups, download reissue, upload/convert (review-M1 M1-F11) |
+| G-34 | partly open | Neutral naming moot; export still needs re-auth and a channel |
+
+### New gaps (Wave 2)
+
+| ID | Sev | Area | Gap | Proposed default | Decide by |
+|----|-----|------|-----|------------------|-----------|
+| G-36 | A | PRD §12, `canReadDesign` | "Readable by its owner and moderators": the code lets the staff role `owner` read every customer's custom design too. Custom photos often show children | Only the design's owner and the `moderator` role; the store owner gets moderator rights only by holding that role explicitly, audited | custom-outline (now) |
+| G-37 | A | MOD-10 vs ACC-4, CUS-8 | Account deletion vs legal hold: the schema cascades uploads on user delete, which would erase a frozen (CSAM-matched) upload record | Account deletion never deletes a frozen upload or its scan record; the user row is anonymised, not deleted, while a hold exists | platform + custom-outline (now) |
+| G-38 | B | CAT-9, CAT-10, §12 | Wishlists and reviews can reference any design ID, including custom and unpublished ones | Wishlist and review writes accept published catalog designs only; shared views re-filter on read | catalog-gate (M2) |
+| G-39 | A | CAT-10, MOD-8 | Review photos (customer finished pieces) may contain children's faces or nudity; PRD sends custom uploads through MOD-8/9 but says nothing about review photos | Review photos go through the same ContentClassifier + HashMatcher pipeline as custom uploads, held until approved (EC-GRO-04) | catalog-gate + custom-outline |

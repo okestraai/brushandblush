@@ -28,32 +28,32 @@
   --bb-radius-sheet: 20px;
 }
 
-[data-theme="bright"] {
-  --bb-color-bg: 255 255 255;
+[data-theme="kids"] {
+  --bb-color-bg: 255 250 242;
   --bb-color-surface: 255 255 255;
-  --bb-color-surface-2: 243 245 250;
-  --bb-color-ink: 20 33 61;
-  --bb-color-ink-muted: 74 85 112;
-  --bb-color-line: 227 231 240;
-  --bb-color-line-strong: 125 135 158;
-  --bb-color-primary: 35 72 216;
-  --bb-color-primary-hover: 26 55 168;
+  --bb-color-surface-2: 252 239 214;
+  --bb-color-ink: 42 31 45;
+  --bb-color-ink-muted: 107 90 102;
+  --bb-color-line: 240 224 200;
+  --bb-color-line-strong: 138 124 133;
+  --bb-color-primary: 168 50 74;
+  --bb-color-primary-hover: 142 42 63;
   --bb-color-primary-ink: 255 255 255;
-  --bb-color-primary-soft: 220 229 255;
-  --bb-color-accent: 255 138 122;
-  --bb-color-accent-ink: 20 33 61;
-  --bb-color-success: 31 122 77;
-  --bb-color-warning: 138 90 0;
+  --bb-color-primary-soft: 252 220 168;
+  --bb-color-accent: 242 169 59;
+  --bb-color-accent-ink: 42 31 45;
+  --bb-color-success: 62 107 85;
+  --bb-color-warning: 154 91 0;
   --bb-color-danger: 180 35 24;
-  --bb-color-info: 35 72 216;
-  --bb-color-focus: 35 72 216;
-  --bb-color-overlay: 20 33 61;
-  --bb-font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --bb-font-body: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --bb-radius-card: 8px;
-  --bb-radius-control: 10px;
+  --bb-color-info: 47 94 138;
+  --bb-color-focus: 47 94 138;
+  --bb-color-overlay: 42 31 45;
+  --bb-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --bb-font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bb-radius-card: 16px;
+  --bb-radius-control: 9999px;
   --bb-radius-chip: 9999px;
-  --bb-radius-sheet: 16px;
+  --bb-radius-sheet: 24px;
 }
 
 html {

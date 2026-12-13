@@ -13,7 +13,7 @@ Requirements: CFG-10, DIG-1..11, DIG-13/14 (P1 hooks), ORD-2, ACC-2, ANA-1.
 
 | # | Screen | Action | Response |
 |---|---|---|---|
-| 1 | Design page | Taps *Download* card (side by side with Outline only / Full kit, DIG-1) | Format and supply fields hide; medium becomes "I'll colour with" (drives print guide); size stays: "Print size" |
+| 1 | Design page | Taps *Download* card (side by side with Outline only / Full kit, DIG-1) | Copies and supply fields hide; medium becomes "I'll colour with" (drives print guide); size stays: "Print size" |
 | 2 | Design page | Picks print size | Price updates; info line: "PDF at exact size, 300 DPI, plus a PNG. Includes colour guide and print guide." (DIG-2, DIG-3) |
 | 3 | Design page | *Add to cart* | Line in cart with `Badge` "Download" |
 | 4 | Checkout | Download-only cart: address and shipping steps skipped: "Nothing to ship — your files are ready after payment." (DIG-6) | Digital tax rules apply (server) |
@@ -42,7 +42,7 @@ Extras row per order: *Colour guide (PDF)* · *Print guide (PDF)*.
 
 ### Email (ORD-2)
 
-Subject main: **"Your Brush & Blush files are ready"**.
+Subject main: **"Your Brush and Blush files are ready"**.
 Body: one button per file *Download*, "Links work for 24 hours. Need a new one? Go to your downloads" (account link or guest order link), print tips summary.
 
 ### `/account/downloads`

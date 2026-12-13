@@ -3,11 +3,16 @@
 One file per flow. Each file covers: goal and success measure, entry points, steps, per-screen
 states, exact copy, the `@bb/ui` components used, analytics events and requirement IDs.
 
-| Flow | File | Storefront |
+| Flow | File | Surface |
 |---|---|---|
 | Purchase: land → design → configure → cart → checkout → confirmation | [purchase.md](purchase.md) | main |
-| Digital download delivery | [digital-download.md](digital-download.md) | both |
-| Account and sign-in | [account-sign-in.md](account-sign-in.md) | both (separate accounts) |
+| Digital download delivery | [digital-download.md](digital-download.md) | main |
+| Account and sign-in | [account-sign-in.md](account-sign-in.md) | main |
+| Custom photo-to-outline | [custom.md](custom.md) | main |
+| Group pack builder | [group-pack.md](group-pack.md) | main |
+| Gifting and two addresses | [gifting-and-two-addresses.md](gifting-and-two-addresses.md) | main |
+| Reviews and wishlists | [reviews-and-wishlists.md](reviews-and-wishlists.md) | main |
+| Admin queues (review, uploads, customer reviews) | [../admin.md](../admin.md) | admin |
 
 Related: [../ia.md](../ia.md) (routes, nav, event names), [../brand.md](../brand.md) (voice, discretion),
 [../wireframes/](../wireframes/) (screens).

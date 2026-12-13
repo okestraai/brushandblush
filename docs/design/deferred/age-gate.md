@@ -33,7 +33,7 @@ Requirements: AGE-1..12, CHK-9, ACC-2, NFR-3, ANA-3, ANA-4, PRD §8, §13 (brows
 | Where | Copy | Notes |
 |---|---|---|
 | Home, lower section (below Custom) and footer, non-kids pages only | **18+ collection (separate site)** | Plain text link, body colour, no icon, no image. Hidden on `/kids/*` and kids design pages (AGE-10). Behind `main.sisterLinkEnabled`. |
-| `/leaving-for-18` interstitial | Title **"You're leaving Brush & Blush"** · "Our adults-only collection lives on a separate site, {Sister brand}, with its own account. You'll need to be 18 or over." · *Continue* (primary) · *Stay here* (secondary, back to previous page) | `rel="nofollow noopener"`; no referrer to sister (`Referrer-Policy: no-referrer`). No analytics event carries anything but `leaving_for_sister`. |
+| `/leaving-for-18` interstitial | Title **"You're leaving Brush and Blush"** · "Our adults-only collection lives on a separate site, {Sister brand}, with its own account. You'll need to be 18 or over." · *Continue* (primary) · *Stay here* (secondary, back to previous page) | `rel="nofollow noopener"`; no referrer to sister (`Referrer-Policy: no-referrer`). No analytics event carries anything but `leaving_for_sister`. |
 
 The main store passes no session, cart or account to the sister site.
 

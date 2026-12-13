@@ -15,3 +15,12 @@ export { Toast, ToastProvider, useToast, type ToastOptions, type ToastProps, typ
 export { EmptyState, type EmptyStateProps } from './components/EmptyState';
 export { Skeleton, DesignTileSkeleton, type SkeletonProps } from './components/Skeleton';
 export { Badge, type BadgeProps, type BadgeTone } from './components/Badge';
+
+// Wave 2 (PRD Phase 2 in the MVP: custom outlines, group packs, gifting/two addresses, reviews, wishlists, admin queues)
+export { QuantityStepper, type QuantityStepperProps } from './components/QuantityStepper';
+export { Stepper, type StepperProps } from './components/Stepper';
+export { ProgressBar, type ProgressBarProps } from './components/ProgressBar';
+export { FileDrop, type FileDropProps, type FileRejection, type FileRejectReason } from './components/FileDrop';
+export { AddressCard, type AddressCardProps } from './components/AddressCard';
+export { StarRating, STAR_LABELS, type StarRatingProps } from './components/StarRating';
+export { ImageCompare, type ImageCompareProps, type ImageCompareSide } from './components/ImageCompare';

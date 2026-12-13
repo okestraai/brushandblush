@@ -30,6 +30,11 @@ export interface DesignTileProps {
   meta?: ReactNode;
   /** Top-left badges, e.g. <Badge>New</Badge>. */
   badges?: ReactNode;
+  /**
+   * Top-right action outside the link, e.g. the wishlist heart <IconButton label="Save Sunset pier walk to wishlist" pressed …/>
+   * (CAT-9). Rendered as a sibling of the link so the button never nests inside an anchor. Grid layout only.
+   */
+  action?: ReactNode;
   /** Load eagerly only for the first row above the fold (LCP, NFR-1). */
   loading?: 'lazy' | 'eager';
   /**
@@ -59,6 +64,7 @@ export function DesignTile({
   price,
   meta,
   badges,
+  action,
   loading = 'lazy',
   blur = 'none',
   neutralTitle = 'Design hidden',
@@ -157,6 +163,8 @@ export function DesignTile({
       ) : (
         <div className={bodyClass}>{body}</div>
       )}
+
+      {action && !compact && blur !== 'discreet' && <span className="absolute right-1 top-1 z-[1] rounded-full bg-surface/90">{action}</span>}
 
       {blur === 'discreet' &&
         (hidden ? (

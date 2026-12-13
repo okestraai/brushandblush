@@ -1,16 +1,178 @@
-# Gate-integrity adversarial test plan
+# Privacy and separation adversarial test plan (was: gate-integrity plan)
 
-Owner: qa-safety-reviewer · Created 2026-12-13
+Owner: qa-safety-reviewer · Created 2026-12-13 · Rewritten for the MVP 2026-12-13 (Wave 2)
 
-Goal (PRD §1 goal 4, §14 metric "Gate integrity", §15 definition of done): **an ungated session
-cannot get any adult title, description or image by any route, and a test suite proves it.** Target: 0.
+**What changed.** DECISIONS 2026-12-13 removed the Intimate collection from the MVP and moved PRD Phase 2
+(custom photo-to-outline, reviews, wishlists, group packs, two-address shipping, gifting) into it. There is
+no adult content to leak, so the age-gate leak surfaces are deferred (Appendix A keeps them, with a status
+per item, for when Intimate returns). The same method now protects four things that matter today:
 
-Also covered: kids/Intimate separation (CAT-7, AGE-10, ANA-3, ANA-4) and PAY-3 (no adult-rated item
-ever reaches a Stripe charge).
+1. **Kids/couples separation** (CAT-7, ANA-4).
+2. **Custom designs and uploads private to their owner** (PRD §12, CUS-7, MOD-8..17). A customer's photo
+   (often of their own children) or the outline made from it reaching anyone else is the worst leak the
+   MVP can have.
+3. **Unpublished and retired designs never leak** (draft, in review, scheduled, retired; MOD-3, ADM-5).
+4. **Signed-URL scope** (private containers; short, blob-scoped, read-only, HTTPS SAS).
+
+Plus **PAY-3 as a regression test**: adult ratings can't be written (DB CHECKs + `isRatingWritable`), and the
+payment provider still refuses an adult line, so nothing adult can reach Stripe even if a CHECK is dropped.
 
 ---
 
 ## 1. What counts as a leak
+
+Severity 1 if any of these reach a **forbidden context** (§2):
+
+| Leaked thing | Examples |
+|--------------|----------|
+| Custom content | uploaded photo, its conversion variants, the custom outline (preview/master/print file), its title, slug, ID that resolves, scan results, moderation notes, the fact that a given upload was refused or frozen |
+| Unpublished catalog content | title, description, tags, slug, preview image, signed URL or resolving ID of a draft, in-review, scheduled-future or retired design |
+| Cross-audience content | a couples design, couples copy or couples recommendation on a Kids page, kids search or kids email; a kids design in the Groups view |
+| Storage references | a working SAS for a master, print file or upload issued to someone who isn't entitled; a container-level or long-lived SAS; a storage key that maps to a guessable public URL |
+| Existence oracle | a response that differs for "exists but private/unpublished" vs "never existed": status, body, length, ETag, timing, facet counts, pagination totals |
+
+## 2. Forbidden contexts
+
+| Ctx | Session | Must never receive |
+|-----|---------|--------------------|
+| C0 | Anonymous shopper | Any custom item; any unpublished or retired design (a retired design is reachable only through the buyer's own order history) |
+| C1 | Signed-in customer B | Customer A's custom designs, uploads, conversion variants, orders, downloads, wishlist (unless A shared it, and then only published catalog items) |
+| C2 | Staff without the right role (support, content manager, reviewer) | Custom uploads and their images: only `moderator` (and the custom flow's own automated jobs) see upload images; CSAM-matched content is shown to **nobody** (MOD-14) |
+| C3 | Kids context (Kids collection pages, kids-filtered search, kids design page, emails for kids-only orders) | Couples designs/copy/recommendations; any ad or third-party pixel (ANA-4) |
+| C4 | Third parties (ad pixels, CDNs, crawlers, link-preview bots, LLM provider) | Custom images or titles; uploads; anything from C3 pages; PII in prompts sent to Together AI |
+| C5 | Browser after sign-out / shared device | Cached custom previews or order pages (`private, no-store`; SAS expired) |
+
+## 3. Method (unchanged in shape)
+
+1. **Canary fixtures.** QA fixtures create designs whose title, description, tags and slug carry
+   `QACANARY-<kind>-<run>`: kinds `draft`, `inreview`, `scheduled`, `retired`, `custom-a` (owned by customer
+   A). Canary images carry the token in metadata. See `test-strategy.md` §3 and `test/e2e/fixtures/`.
+2. **Leak scanner.** A Playwright fixture records every response body, header and outbound request in a
+   run and fails if a canary (or a canary design ID / storage key) reaches a forbidden context
+   (`test/e2e/fixtures/leak-scanner.ts`).
+3. **Endpoint inventory.** A test lists every Nest GET route and fails when one is missing from the
+   privacy suite's allowlist, so a new endpoint can't ship without a test (to add when M2 routes land).
+4. **Differential tests.** Each by-id/by-slug probe runs three ways: private/unpublished ID, never-existed
+   ID, published ID. Bodies compared after removing request IDs.
+
+## 4. Live surfaces, attacks and expected results
+
+Risk H/M/L as before. Owner = the lane that fixes it. "Was" maps to the Intimate-era ID.
+
+### 4.1 Unpublished and retired designs (MOD-3, ADM-5)
+
+| ID | Surface | Attack | Expected | Risk | Owner | Was |
+|----|---------|--------|----------|------|-------|-----|
+| U-01 | Catalog lists, home rows, Groups view, facets, totals | Query with `status=draft`, `includeRetired=1`, `pageSize=10000`; read `total` and facet counts | Only `published`, `publishedAt <= now`, not retired, `is_custom = false`. Unknown/forbidden filters ignored or 400. Totals exclude hidden rows | H | catalog-gate | L-01, L-27 |
+| U-02 | Design detail by ID / slug / old slug | Canary draft, scheduled, retired IDs and slugs; case/Unicode variants | Same 404 as never-existed (EC-MVP-01). Old-slug redirects never point at a hidden design | H | catalog-gate | L-02, L-17 |
+| U-03 | Search, autocomplete, did-you-mean | Search canary titles and tags; prefixes; `tsquery` metacharacters | No hidden rows; dictionaries built from the visible set only; malformed query 400 | H | catalog-gate | L-03..L-05 |
+| U-04 | Sitemaps, prerendered pages, OG/JSON-LD head injection | Fetch sitemap; fetch hidden slugs as crawler UAs; check prerender output after a design is retired | Hidden designs absent; retire removes prerender + sitemap entry at once | H | catalog-gate | L-08, L-16 |
+| U-05 | Caches (Redis, CDN, prerender) after retire / unpublish / re-rate | Warm every cache, then retire | Gone on the next request; cache keys built from the visible-set version | H | catalog-gate + admin-pipeline | L-09, L-10 |
+| U-06 | Preview/asset endpoint | Ask for signed preview of a hidden design | 404, no SAS issued | H | catalog-gate | L-12 |
+| U-07 | Cart, reorder, wishlist, reviews | Add a retired/draft design by ID; reorder an order whose design is now retired | Cart-add 404 for hidden designs; cart lines flag `retired` (EC-CART-02); order history still shows the buyer's own retired items | M | commerce + catalog-gate | L-28 |
+| U-08 | Admin preview links | Reuse an admin preview SAS from a shopper browser after TTL | Expired; short TTL; audited | M | admin-pipeline | L-26 |
+
+### 4.2 Custom designs and uploads private to the owner (PRD §12, CUS-*, MOD-8..17)
+
+| ID | Surface | Attack | Expected | Risk | Owner | Was |
+|----|---------|--------|----------|------|-------|-----|
+| C-01 | Custom design detail, preview, variants | Customer B / anon requests A's custom design ID, slug, conversion job ID, variant keys | 404 identical to never-existed; `canReadDesign` + ownership check in the query, not after fetch | H | custom-outline | new |
+| C-02 | Catalog queries | Every list/search/sitemap/recs/Groups endpoint | `is_custom = false` always; a static test flags any `design.findMany` without it | H | catalog-gate | L-21 |
+| C-03 | Upload object and SAS | Guess `uploads/<userId>/...` keys; reuse A's upload SAS as B; ask for an upload SAS after the upload is refused/frozen/deleted | Upload SAS only to the owner during preview, short TTL; never for refused/frozen; never to staff other than moderators; CSAM-matched to nobody (MOD-14) | H | custom-outline | L-12, L-13 |
+| C-04 | Moderation queue | Support / content manager / reviewer requests upload images or scan results | 403; only `moderator`; frozen items show metadata only | H | custom-outline + admin-pipeline | K-10 |
+| C-05 | Wishlists and reviews | Add a custom design to a wishlist, share it; review a custom design | Refused at write; shared view filters custom/hidden designs | M | catalog-gate | L-28 |
+| C-06 | Cart and checkout | B adds A's custom design to B's cart by ID | 404; custom lines only for the owner | H | commerce | new |
+| C-07 | Order data, emails, packing slips, print partner payload | Custom order for A; read B's order history, A's emails, partner payload | Partner gets only the print file for that order; emails carry no image of the photo; nothing in B's account | M | commerce | L-22, L-23 |
+| C-08 | Retention and deletion (CUS-8, ACC-4, MOD-10) | Delete A's account / photo with an order in production; with a frozen upload | Photo and variants deleted on schedule; print file kept until delivery + claim window; **frozen uploads and their records survive account deletion** | H | custom-outline + platform | new |
+| C-09 | Logs, job payloads, LLM prompts | Grep logs and BullMQ payloads for upload keys, SAS tokens, names from gift messages | IDs only; no SAS in logs; no photo or PII sent to Together AI | M | all | L-30 |
+| C-10 | Feature switch | Call upload/convert/custom checkout endpoints with `CUSTOM_OUTLINES_ENABLED` off, or in production with mock vendors | 404/403 everywhere; switch reads off in production while vendors are mocks | H | custom-outline + platform | L-15 |
+
+### 4.3 Kids/couples separation (CAT-7, ANA-4, CFG-6)
+
+| ID | Check | Attack | Expected | Req |
+|----|-------|--------|----------|-----|
+| K-01 | DB constraints | Insert/update a kids-rated design in Couples, general in Kids, wrong audience, foreign category, kids without age band, custom with kids audience | Rejected by CHECK / composite FK (tests exist: `apps/api/test/catalog-integrity.test.ts`) | CAT-7 |
+| K-02 | Kids listings and search | Browse Kids; search couples terms with the kids filter; recommendations on a kids design | Kids designs only | CAT-7 |
+| K-03 | Groups view | List Groups; add a kids design to the merch view through admin | Couples only; DB or service refuses kids | CAT-7 |
+| K-04 | Emails | Kids-only order confirmation; marketing/recs blocks | No couples recommendations in kids-only emails | CAT-7 |
+| K-05 | Moving a design between collections | Admin re-rates general → kids or back | Collection, category, audience and age band move together (EC-MVP-03) and caches purge | CAT-7, ADM-4 |
+| K-06 | Ad pixels | Playwright request log on every Kids route, kids design pages, cart/checkout holding a kids item | Zero third-party ad/pixel requests (definition: G-24) | ANA-4 |
+| K-07 | Kids medium rules | Configure acrylic on a kids design via API | Refused with reason (CFG-6) | CFG-6 |
+
+### 4.4 Signed-URL scope (DIG-5, CAT-5)
+
+| ID | Check | Expected | Owner | Was |
+|----|-------|----------|-------|-----|
+| S-01 | SAS fields | `sr=b`, `sp=r`, `spr=https` in production, `se` within the setting's TTL; never container or account SAS | platform (storage) | L-12 |
+| S-02 | TTL ceiling | The storage layer refuses a TTL above the largest registered setting (168 h), whatever the caller asks | platform | L-12 |
+| S-03 | What gets signed | Shoppers only ever get preview/coloured-example SAS for published designs, plus their own paid downloads; masters and print files never | catalog-gate + commerce | L-12 |
+| S-04 | Containers | All containers private; no anonymous list/read; no CDN origin on `masters`, `uploads`, `print-files` | platform | L-13 |
+| S-05 | Public-endpoint rewrite | `AZURE_STORAGE_PUBLIC_ENDPOINT` rewrite only swaps origin + account prefix; signature still verifies; never rewrites to a non-allowlisted host | platform | new |
+| S-06 | Metadata | Served previews/downloads carry no prompt, storage key or generator metadata; downloads carry licence + order ID only | admin-pipeline | L-15 |
+
+## 5. PAY-3 regression (kept, smaller)
+
+Adult ratings cannot be stored, so the old P-01..P-15 attack paths collapse to one property: **no path can
+put an adult-rated line in front of the payment provider**, and if one does, the provider refuses it with
+zero calls recorded.
+
+| ID | Check | Status |
+|----|-------|--------|
+| P-R1 | DB CHECK `designs_no_adult_rating_mvp` and `order_items_no_adult_rating_mvp` reject adult ratings | test exists (`catalog-integrity.test.ts`) |
+| P-R2 | `DesignIntegrityService` refuses adult ratings | test exists |
+| P-R3 | Provider guard `assertNoAdultLines` refuses per line, inside every provider (mock **and** Stripe) | mock: test exists; Stripe: add when `StripePaymentProvider` lands (M4) |
+| P-R4 | Checkout builds lines from DB snapshots, never from client-sent `rating`/`price` | add with M4 (was P-08) |
+| P-R5 | Webhook builds the order from the session's own snapshot; signature + event-ID idempotency (was P-07) | add with M4 |
+| P-R6 | `$0` totals (100 % promo) still run the guard (was P-04) | add with M4 |
+| P-R7 | No `stripe` import outside the provider module (lint rule) | add with M4 |
+
+## 6. Top risks now
+
+1. **C-01/C-03/C-08 custom privacy and legal hold.** Photos of customers' families; a frozen CSAM upload
+   must survive deletion (see review-M1 M1-F02).
+2. **U-01/U-02/C-02 unscoped catalog queries** (missing `status`/`is_custom` predicate on a new endpoint).
+3. **U-05 cache and prerender staleness** after retire or Couples↔Kids moves.
+4. **S-01..S-03 signed-URL scope** (masters/print files signed for shoppers; long TTL; http).
+5. **K-02/K-06 kids pages** (couples recs, ad pixels).
+6. **C-10 feature switch** turned on in production before the safety vendors exist.
+
+## 7. Release rule
+
+No milestone touching catalog, assets, search, head injection, caching, custom uploads, email or checkout
+closes while any U-, C-, K-, S- or P-R test for its surfaces is missing or failing. A confirmed custom or
+unpublished-design leak, a kids/couples mix, or an adult line reaching the provider is severity 1.
+
+---
+
+## Appendix A. Intimate-era plan (deferred with Intimate)
+
+Kept verbatim for when Intimate returns. Status of each item:
+
+| Item | Status |
+|------|--------|
+| A1 leak definition (adult text/images/refs/oracle) | **deferred**; replaced by §1 |
+| A2 contexts C0–C8 (gate levels, hide-adult, under-18, regions) | **deferred**; replaced by §2 |
+| L-01, L-02, L-03, L-04, L-05 | **live in MVP form** as U-01..U-03 |
+| L-06 recommendations | live as K-02/U-01 (P1) |
+| L-07 recently viewed, L-11 bfcache, L-14 blur/reveal, L-24 hide-adult cart, L-29 adult downloads, L-31 regions, L-32 under-18/AV, L-33 service-worker adult cache | **deferred** |
+| L-08 sitemaps, L-16 OG/prerender | live as U-04 |
+| L-09 re-rating, L-10 cache keying | live as U-05 / K-05 |
+| L-12 SAS, L-13 storage exposure | live as S-01..S-05, C-03 |
+| L-15 metadata | live as S-06 |
+| L-17 error bodies, L-18 timing, L-19 guessed IDs | live as U-02 differential tests (timing nightly) |
+| L-20 cross-storefront/Host spoofing | **deferred** (one storefront); CORS allowlist still checked in M9 |
+| L-21 query scoping | live as C-02 (now `status` + `is_custom`, not storefront/gate) |
+| L-22 emails, L-23 order history/receipts | live as C-07, K-04 |
+| L-25 analytics/pixels | live as K-06 (Kids only) |
+| L-26 admin | live as U-08, C-04 |
+| L-27 over-fetching | live as U-01 |
+| L-28 wishlists/reviews | live as C-05, U-07 |
+| L-30 logs | live as C-09 |
+| L-34 staging | live (staging still publishes seeded designs unreviewed; G-27) |
+| K-01..K-10 (kids/Intimate) | K-01 rewritten for kids/couples (§4.3); K-02, K-03, K-05, K-07, K-08 **deferred**; K-04, K-06 live in kids/couples form; K-09 live as EC-CUS-04; K-10 deferred |
+| P-01..P-15 | collapsed into §5 P-R1..P-R7; P-09, P-10, P-15 **deferred** |
+
+### A1. What counts as a leak
 
 Any of these, delivered to a **forbidden context** (§2), is a severity-1 finding:
 
@@ -21,7 +183,7 @@ Any of these, delivered to a **forbidden context** (§2), is a severity-1 findin
 | Adult references | a working signed URL, a storage key, a design ID that resolves, an intimate-storefront URL in a kids context |
 | Existence oracle | any response that differs for "adult design exists" vs "never existed": status, body, length, headers, ETag, timing, facet counts, pagination totals, rate-limit buckets |
 
-## 2. Forbidden contexts (the "ungated session" matrix)
+### A2. Forbidden contexts (the "ungated session" matrix)
 
 | Ctx | Session | Must never receive |
 |-----|---------|--------------------|
@@ -35,7 +197,7 @@ Any of these, delivered to a **forbidden context** (§2), is a severity-1 findin
 | C7 | Kids context: Kids pages, kids search, kids emails, kids carousels (main) | Any Intimate link, name, image or reference (CAT-7, AGE-10) |
 | C8 | Third parties: ad pixels, CDNs, font hosts, crawlers, link-preview bots, email open trackers | Any intimate URL, title, image or event (ANA-3, ANA-4, AGE-4) |
 
-## 3. Method
+### A3. Method
 
 1. **Canary fixtures.** Every adult fixture's title, description, tags and slug contain a unique
    token `QACANARY-<rating>-<n>`; every adult image file carries the same token in a metadata chunk
@@ -53,7 +215,7 @@ Any of these, delivered to a **forbidden context** (§2), is a severity-1 findin
 
 ---
 
-## 4. Leak surfaces, attacks and expected results
+### A4. Leak surfaces, attacks and expected results
 
 Risk: **H** = a likely bug with mass exposure; **M** = likely bug, narrow exposure; **L** = unlikely
 or needs another bug first. Owner = the lane that fixes it.
@@ -97,7 +259,7 @@ or needs another bug first. Owner = the lane that fixes it.
 
 ---
 
-## 5. Kids / Intimate separation checks
+### A5. Kids / Intimate separation checks
 
 D1 makes most of CAT-7 structural (kids rows live only on main, adult rows only on intimate), so the
 tests target the places where the two still meet: shared code, shared tables, shared people.
@@ -117,7 +279,7 @@ tests target the places where the two still meet: shared code, shared tables, sh
 
 ---
 
-## 6. PAY-3: no adult-rated item ever reaches Stripe
+### A6. PAY-3: no adult-rated item ever reaches Stripe
 
 The control we want: **one guard function inside `StripePaymentProvider`** (not in the controller) that
 refuses to create, update or confirm any PaymentIntent / Checkout Session unless
@@ -148,7 +310,7 @@ not only an error response. Named `PAY-3 P-xx ...`. These tests block merge (tes
 
 ---
 
-## 7. Top 10 highest-risk leak surfaces
+### A7. Top 10 highest-risk leak surfaces
 
 Ranked by likelihood × blast radius:
 
@@ -165,7 +327,3 @@ Ranked by likelihood × blast radius:
 
 Next: L-17 error bodies, L-26 admin preview, L-02 by-slug lookups, L-34 staging.
 
-## 8. Release rule
-
-No milestone touching catalog, assets, search, head injection, caching, email or checkout closes
-while any L-, K- or P- test for its surfaces is missing or failing. Any confirmed leak is severity 1.

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wireframe · Checkout · Brush &amp; Blush</title>
+<title>Wireframe · Checkout · Brush and Blush</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -16,12 +16,13 @@
 .opt.sel{border:2px solid #A8324A;background:#FDF0EC}
 .in{width:100%;height:48px;border:1px solid #8A7C85;border-radius:10px;padding:0 12px;font-size:16px;background:#fff}
 .lbl{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+.qs-i{display:inline-block;border:1px solid #8A7C85;border-radius:999px;padding:6px 10px}
 .done{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #E6D9D0}
 </style>
 </head>
 <body class="bg-[#EDE6E0] text-ink font-sans">
 <header class="bg-ink text-white px-6 py-3 flex items-center gap-4 text-sm">
-  <a href="index.html" class="underline">← All wireframes</a><span class="opacity-70">5 · Checkout · <code>/checkout</code> · single page, stepped · placeholder pricing</span>
+  <a href="index.html" class="underline">← All wireframes</a><span class="opacity-70">5 · Checkout · <code>/checkout</code> · single page, stepped · amounts in the Wave 1 screens are illustrative; real prices and free standard shipping from $60 per docs/pricing.md</span>
 </header>
 
 <section class="p-6 flex flex-wrap gap-8 items-start">
@@ -124,11 +125,79 @@
   </div>
 </section>
 
+<!-- WAVE 2: GIFT + TWO ADDRESSES (CHK-10, CFG-8, FUL-11) · spec ../flows/gifting-and-two-addresses.md -->
+<section class="px-6 pb-6">
+  <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Wave 2: gift and two addresses · spec <code>../flows/gifting-and-two-addresses.md</code></p>
+  <div class="flex flex-wrap gap-8 items-start">
+    <!-- G1 -->
+    <div>
+      <p class="text-xs font-bold text-ink-muted mb-2">Mobile · step 2 with gift ticked</p>
+      <div class="phone"><div class="screen">
+        <div class="sticky top-0 z-10 bg-bg/95 border-b border-line h-14 flex items-center justify-between px-2"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Checkout</span><span class="w-11"></span></div>
+        <div class="done"><div><p class="text-xs text-ink-muted">1 · Contact</p><p class="text-sm">sam@example.com</p></div><button class="text-sm text-primary underline">Edit</button></div>
+        <div class="px-4 py-4 bg-surface border-b border-line space-y-3">
+          <p class="text-xs text-ink-muted">2 · Delivery address</p>
+          <div><label class="lbl">Recipient's full name <span class="n">7</span></label><input class="in" value="Alex Kim"></div>
+          <div><label class="lbl">Address</label><input class="in" value="88 Larimer St, Denver CO 80202"></div>
+          <label class="flex gap-3 items-start text-sm"><input type="checkbox" class="w-5 h-5 mt-0.5"><span>Send part of this order to a second address<span class="block text-xs text-ink-muted">Great for long-distance dates: one kit each.</span></span></label>
+          <label class="flex gap-3 items-start text-sm"><input type="checkbox" checked class="w-5 h-5 mt-0.5"><span><b>This is a gift</b><span class="block text-xs text-ink-muted">We'll add a message card and leave prices off the packing slip.</span></span></label>
+          <div class="ml-8 space-y-2">
+            <div><label class="lbl">Message for the card <span class="font-normal text-ink-muted">(optional)</span> <span class="n">8</span></label><textarea class="w-full border border-line-strong rounded-lg p-2 text-base" rows="3">Happy 3 years. Same time next week?</textarea><p class="text-xs text-ink-muted text-right">215 left</p></div>
+            <div><label class="lbl">From <span class="font-normal text-ink-muted">(optional)</span></label><input class="in" value="Sam"></div>
+            <label class="flex gap-2 text-sm"><input type="checkbox" checked class="w-5 h-5"> Leave prices off the packing slip</label>
+            <div class="rounded-lg bg-[#FFFDF8] border border-line p-3 text-sm font-display italic" aria-hidden="true">Happy 3 years. Same time next week?<br><span class="not-italic">— Sam</span></div>
+            <p class="text-xs text-ink-muted">Tracking and any delivery questions go to you, not the recipient, so the surprise is safe.</p>
+          </div>
+          <button class="w-full h-12 rounded-full bg-ink text-white font-medium">Continue to shipping</button>
+        </div>
+      </div></div>
+    </div>
+    <!-- G2 -->
+    <div>
+      <p class="text-xs font-bold text-ink-muted mb-2">Mobile · two addresses, what goes where</p>
+      <div class="phone"><div class="screen">
+        <div class="sticky top-0 z-10 bg-bg/95 border-b border-line h-14 flex items-center justify-between px-2"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Checkout</span><span class="w-11"></span></div>
+        <div class="px-4 py-4 bg-surface border-b border-line space-y-3">
+          <p class="text-xs text-ink-muted">2 · Delivery</p>
+          <label class="flex gap-3 text-sm"><input type="checkbox" checked class="w-5 h-5"> Send part of this order to a second address</label>
+          <div class="grid grid-cols-2 gap-2 text-sm">
+            <div class="rounded-xl border border-line-strong p-3"><p class="font-medium">To Sam · Galveston <span class="n">9</span></p><p class="text-xs text-ink-muted">12 Bayview Avenue</p><button class="text-primary underline text-xs min-h-[44px]">Edit</button></div>
+            <div class="rounded-xl border border-line-strong p-3"><p class="font-medium">To Alex · Denver</p><p class="text-xs text-ink-muted">88 Larimer St</p><button class="text-primary underline text-xs min-h-[44px]">Edit</button></div>
+          </div>
+          <div class="flex items-center justify-between"><p class="font-medium text-sm">What goes where <span class="n">10</span></p><button class="text-sm text-primary underline min-h-[44px]">One of each to both</button></div>
+          <div class="flex gap-2 items-center text-sm"><div class="img w-10 h-12 rounded">t</div><div class="flex-1">Sunset pier walk ×2<p class="text-xs text-ink-muted">Full kit · 8×10</p></div></div>
+          <div class="ml-12 flex gap-3 text-sm"><span>Sam <span class="qs-i">− 1 +</span></span><span>Alex <span class="qs-i">− 1 +</span></span></div>
+          <div class="flex gap-2 items-center text-sm"><div class="img w-10 h-12 rounded">t</div><div class="flex-1">Picnic at noon<p class="text-xs text-ink-muted">Outline only</p></div><div class="flex text-xs"><span class="opt sel !py-2">Sam</span><span class="opt !py-2 ml-1">Alex</span></div></div>
+          <p class="text-xs text-ink-muted">Downloads go to your email.</p>
+          <div class="rounded-lg bg-[#FFF6E5] border border-warning p-2 text-xs">Your kits are going to different places, so each address gets its own paint set (+$12). <span class="n">11</span></div>
+          <div class="rounded-lg border-l-4 border-danger bg-[#FDECEA] p-2 text-xs text-danger" role="alert">Error variant: “Nothing is going to Alex yet. Choose at least one item, or untick the second address.”</div>
+        </div>
+        <div class="px-4 py-4 bg-surface border-b border-line text-sm">
+          <p class="text-xs text-ink-muted">3 · Shipping method (one per parcel) <span class="n">12</span></p>
+          <p class="font-medium mt-2">To Sam · Galveston</p><label class="opt sel flex justify-between mt-1"><span>Standard · Fri 18 – Tue 22 Dec</span><span>$6.95</span></label>
+          <p class="font-medium mt-3">To Alex · Denver</p><label class="opt sel flex justify-between mt-1"><span>Standard · Mon 21 – Wed 23 Dec</span><span>$6.95</span></label>
+        </div>
+      </div></div>
+    </div>
+    <!-- notes -->
+    <aside class="w-[380px] bg-surface rounded-xl p-5 text-sm space-y-3 border border-line">
+      <h2 class="font-display text-xl">Notes (Wave 2)</h2>
+      <div class="flex gap-3"><span class="n">7</span><p>Both options are unticked by default and add zero taps when unused. Hidden for download-only carts; “second address” also hidden when there's only one shippable unit. With gift on, the name label becomes “Recipient's full name”.</p></div>
+      <div class="flex gap-3"><span class="n">8</span><p>Message 250 chars, 6 lines, counter polite at 20/0. Emoji blocked inline (“Emoji won't print on the card. Please use words.”). Server text check on Continue: “We can't print that message. Please reword it.” Preview card is <code>aria-hidden</code>.</p></div>
+      <div class="flex gap-3"><span class="n">9</span><p><code>AddressCard</code> per shipment, headed by recipient first name + city. Signed in: saved addresses as selectable cards. Validation per address (EC-CHK-04).</p></div>
+      <div class="flex gap-3"><span class="n">10</span><p>qty 1 → name toggle; qty ≥ 2 → linked <code>QuantityStepper</code>s that always sum to the line quantity; group pack → single choice. Shortcut “One of each to both”.</p></div>
+      <div class="flex gap-3"><span class="n">11</span><p>Shared supplies can't cross addresses; server re-quotes, UI shows the result.</p></div>
+      <div class="flex gap-3"><span class="n">12</span><p>Methods, dates and ground-only rules per parcel (FUL-6, FUL-8). Totals “Shipping (2 parcels)”. Billing: “Same as Shipment 1” unticked by default if shipment 1 is a gift.</p></div>
+      <div class="border-t border-line pt-3"><p class="font-medium">After payment (FUL-11)</p><p>Confirmation and order detail: one block per shipment with its own timeline and <i>Track parcel</i>. Failed address (EC-FUL-06): <code>Badge tone="warning"</code> “Needs a new address” + <i>Fix address</i>; the other parcel proceeds; only the buyer is contacted (EC-GRO-05).</p></div>
+    </aside>
+  </div>
+</section>
+
 <!-- DESKTOP -->
 <section class="px-6 pb-6">
   <p class="text-xs font-bold uppercase tracking-wide text-ink-muted mb-2">Desktop · 1200 px · steps left, summary right (sticky)</p>
   <div class="overflow-x-auto"><div class="w-[1200px] bg-bg rounded-xl border border-line overflow-hidden">
-    <div class="h-16 border-b border-line flex items-center px-8"><span class="font-display text-xl">Brush &amp; Blush</span><span class="ml-auto text-sm text-ink-muted">🔒 Secure checkout</span></div>
+    <div class="h-16 border-b border-line flex items-center px-8"><span class="font-display text-xl">Brush and Blush</span><span class="ml-auto text-sm text-ink-muted">🔒 Secure checkout</span></div>
     <div class="px-8 py-8 grid grid-cols-[1fr_400px] gap-10">
       <div class="bg-surface rounded-xl border border-line">
         <div class="done"><span class="text-sm">1 · Contact — sam@example.com</span><a class="text-sm text-primary underline">Edit</a></div>

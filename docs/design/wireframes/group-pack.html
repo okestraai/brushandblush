@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe · Group pack builder · Brush and Blush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bg:'#FBF6F1',surface:'#FFFFFF','surface-2':'#F4EAE3',ink:'#2A1F2D','ink-muted':'#6B5A66',line:'#E6D9D0','line-strong':'#8A7C85',primary:'#A8324A','primary-hover':'#8E2A3F','primary-soft':'#F2C7B8',accent:'#E8A33D',success:'#3E6B55',warning:'#9A5B00',danger:'#B42318',focus:'#2F5E8A'},fontFamily:{display:['Fraunces','serif'],sans:['"DM Sans"','system-ui','sans-serif']}}}}</script>
+<style>
+.n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:#E8A33D;color:#2A1F2D;font:700 11px/1 'DM Sans',sans-serif;flex:none;box-shadow:0 0 0 2px #fff}
+.img{background:repeating-linear-gradient(45deg,#EFE4DC,#EFE4DC 8px,#F4EAE3 8px,#F4EAE3 16px);display:flex;align-items:center;justify-content:center;color:#6B5A66;font-size:10px;text-align:center;padding:4px}
+.phone{width:360px;border:10px solid #2A1F2D;border-radius:36px;overflow:hidden;background:#FBF6F1}
+.screen{height:720px;overflow-y:auto;position:relative;display:flex;flex-direction:column}
+.bar{position:sticky;top:0;z-index:10;background:rgba(251,246,241,.95);border-bottom:1px solid #E6D9D0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.sec{background:#fff;border-bottom:1px solid #E6D9D0;padding:14px 16px}
+.done{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #E6D9D0;background:#fff;font-size:14px}
+.bottom{margin-top:auto;position:sticky;bottom:0;background:#fff;border-top:1px solid #E6D9D0;padding:12px 16px}
+.opt{border:1px solid #8A7C85;border-radius:12px;background:#fff;padding:10px 12px}
+.opt.sel{border:2px solid #A8324A;background:#FDF0EC}
+.qs{display:inline-flex;align-items:center;border:1px solid #8A7C85;border-radius:999px;height:44px}
+.qs button{width:44px;height:44px;font-size:20px}.qs input{width:44px;text-align:center;font-size:16px;background:transparent}
+.chip{display:inline-flex;align-items:center;height:40px;padding:0 14px;border:1px solid #8A7C85;border-radius:999px;font-size:14px;background:#fff}
+.lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#6B5A66;margin-bottom:8px}
+</style>
+</head>
+<body class="bg-[#EDE6E0] text-ink font-sans">
+<header class="bg-ink text-white px-6 py-3 flex items-center gap-4 text-sm">
+  <a href="index.html" class="underline">← All wireframes</a><span class="opacity-70">8 · Group pack builder · <code>/groups/pack</code> · CFG-7 · spec <code>../flows/group-pack.md</code> · provisional prices (docs/pricing.md)</span>
+</header>
+
+<section class="p-6 flex flex-wrap gap-8 items-start">
+
+  <!-- A people + mode -->
+  <div><p class="lbl">A · People + one design for everyone</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Group pack</span><button class="w-11 h-11">👜</button></div>
+    <div class="px-4 py-2 text-xs text-ink-muted bg-surface border-b border-line">1 of 4 · People <span class="n">1</span><div class="h-1 bg-surface-2 rounded mt-1"><div class="h-1 bg-primary rounded w-1/4"></div></div></div>
+    <div class="sec">
+      <h1 class="font-display text-2xl">Build a group pack</h1>
+      <label class="block mt-3 text-sm font-medium">How many people are painting?</label>
+      <p class="text-xs text-ink-muted">Include yourself.</p>
+      <div class="mt-2 flex items-center gap-3"><div class="qs"><button aria-label="Fewer people">−</button><input value="8" inputmode="numeric" aria-label="People"><button aria-label="More people">+</button></div><span class="n">2</span></div>
+      <div class="mt-3 flex flex-wrap gap-2"><span class="chip">6</span><span class="chip" style="border:2px solid #A8324A;background:#FDF0EC">8</span><span class="chip">12</span><span class="chip">20</span><span class="chip">30</span></div>
+      <p class="mt-2 text-xs"><span class="bg-[#E7F0EA] text-success rounded-full px-2 py-0.5">10% off prints (6–11 people)</span> · 4 more people and prints are 15% off.</p>
+    </div>
+    <div class="sec">
+      <p class="text-sm font-medium mb-2 flex gap-2">Which designs? <span class="n">3</span></p>
+      <div class="grid grid-cols-2 gap-2 text-sm"><label class="opt sel text-center">One design for everyone</label><label class="opt text-center">A mix of designs</label></div>
+      <div class="mt-3 flex gap-3 items-center opt"><div class="img w-14 h-16 rounded">tile</div><div class="flex-1 text-sm"><b>Garden party toast</b><p class="text-ink-muted text-xs">All 8 people</p></div><button class="text-sm text-primary underline min-h-[44px]">Change</button></div>
+    </div>
+    <div class="done text-ink-muted">3 · Kit for everyone</div>
+    <div class="done text-ink-muted">4 · Supplies</div>
+    <div class="bottom flex items-center gap-3"><div><p class="font-display text-2xl leading-none">$111.20</p><p class="text-[11px] text-ink-muted">$13.90 per person · outline only, watercolour paper</p></div><button class="flex-1 h-14 rounded-full bg-primary text-white font-medium">Add pack to cart</button></div>
+  </div></div></div>
+
+  <!-- B mix -->
+  <div><p class="lbl">B · A mix, assigning people</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Group pack</span><button class="w-11 h-11">👜</button></div>
+    <div class="done"><span>1 · 8 people</span><button class="text-primary underline">Edit</button></div>
+    <div class="sec">
+      <div class="grid grid-cols-2 gap-2 text-sm"><label class="opt text-center">One design for everyone</label><label class="opt sel text-center">A mix of designs</label></div>
+      <p class="mt-3 text-sm font-medium flex gap-2" aria-live="polite"><span><b>6 of 8 people</b> have a design</span><span class="n">4</span></p>
+      <div class="mt-2 space-y-2">
+        <div class="flex items-center gap-2"><div class="img w-12 h-14 rounded">t</div><p class="flex-1 text-sm">Sunset pier walk</p><div class="qs"><button aria-label="Fewer people for Sunset pier walk">−</button><input value="3"><button>+</button></div></div>
+        <div class="flex items-center gap-2"><div class="img w-12 h-14 rounded">t</div><p class="flex-1 text-sm">Kitchen slow dance</p><div class="qs"><button>−</button><input value="3"><button>+</button></div></div>
+      </div>
+      <div class="mt-3 flex justify-between text-sm"><button class="h-11 px-4 rounded-full border border-line-strong">+ Add a design</button><button class="underline min-h-[44px]">Split evenly</button></div>
+      <p class="mt-2 text-xs text-ink-muted">Up to 6 designs in one pack.</p>
+    </div>
+    <div class="done text-ink-muted">3 · Kit for everyone</div>
+    <div class="bottom"><p class="text-xs text-warning mb-2 text-center" aria-live="polite">Assign 2 more people <span class="n">5</span></p><button class="w-full h-14 rounded-full bg-line text-ink-muted font-medium" aria-disabled="true">Add pack to cart</button></div>
+  </div></div></div>
+
+  <!-- C kit + supplies -->
+  <div><p class="lbl">C · Kit and shared supplies</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Group pack</span><button class="w-11 h-11">👜</button></div>
+    <div class="done"><span>1 · 8 people</span><button class="text-primary underline">Edit</button></div>
+    <div class="done"><span>2 · 2 designs, 4 + 4</span><button class="text-primary underline">Edit</button></div>
+    <div class="sec text-sm">
+      <p class="font-medium mb-2 flex gap-2">Delivery <span class="n">6</span></p>
+      <div class="grid grid-cols-3 gap-2 text-xs"><label class="opt text-center">Outline only</label><label class="opt sel text-center">Full kit</label><label class="opt text-center text-ink-muted bg-surface-2">Download</label></div>
+      <p class="text-xs text-ink-muted mt-1">Group packs ship printed sheets. For files, buy a download per design.</p>
+      <p class="font-medium mt-3 mb-1">Size</p>
+      <div class="grid grid-cols-4 gap-1 text-xs"><span class="opt text-center">5×7</span><span class="opt sel text-center">8×10</span><span class="opt text-center">11×14</span><span class="opt text-center text-ink-muted bg-surface-2">16×20</span></div>
+      <p class="text-xs text-ink-muted mt-1">16×20: Not available for Kitchen slow dance</p>
+      <p class="mt-2">Watercolour · Cold-press paper, 140 lb · One sheet per person (8 sheets)</p>
+    </div>
+    <div class="sec text-sm">
+      <p class="font-medium mb-2 flex gap-2">Supplies <span class="n">7</span></p>
+      <label class="opt sel block"><b>Shared at the table</b> <span class="float-right">incl.</span><span class="block text-xs text-ink-muted">4 watercolour sets, one per 2 people. Brushes and colour guides for everyone.</span></label>
+      <label class="opt block mt-2"><b>One set each</b> <span class="float-right">+$56</span><span class="block text-xs text-ink-muted">8 watercolour sets, one per person.</span></label>
+      <p class="mt-3 text-xs font-bold text-ink-muted">What's in the box</p>
+      <ul class="text-xs mt-1 space-y-0.5"><li>8 printed sheets, 8×10</li><li>4 watercolour sets</li><li>8 brushes · 8 colour guides</li><li>4 how-to cards</li></ul>
+    </div>
+    <div class="bottom flex items-center gap-3"><div><p class="font-display text-2xl leading-none">$167.20</p><p class="text-[11px] text-ink-muted">$20.90 per person · 10% off prints</p></div><button class="flex-1 h-14 rounded-full bg-primary text-white font-medium">Add pack to cart</button></div>
+  </div></div></div>
+
+  <!-- D over limit + events -->
+  <div><p class="lbl">D · Over the limit → events form</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Group pack</span><span class="w-11"></span></div>
+    <div class="sec">
+      <label class="text-sm font-medium">How many people are painting?</label>
+      <div class="mt-2 qs"><button>−</button><input value="45"><button disabled class="opacity-40" aria-describedby="lim">+</button></div>
+      <div class="mt-3 rounded-xl border-2 border-accent bg-[#FFF6E5] p-3 text-sm" id="lim"><p class="font-medium">More than 30 people? <span class="n">8</span></p><p>We'll put together an events order with bulk pricing.</p><button class="mt-2 h-11 px-4 rounded-full bg-ink text-white">Tell us about your event</button></div>
+    </div>
+    <div class="px-4 pt-4"><p class="lbl">/groups/events</p><h2 class="font-display text-xl">Planning something bigger?</h2><p class="text-sm text-ink-muted">Tell us about your event and we'll reply within one business day with options and bulk pricing.</p>
+      <div class="mt-3 space-y-2 text-sm"><div class="h-11 border border-line-strong rounded-lg px-3 flex items-center text-ink-muted">Your name</div><div class="h-11 border border-line-strong rounded-lg px-3 flex items-center text-ink-muted">Email</div><div class="grid grid-cols-2 gap-2"><div class="h-11 border border-line-strong rounded-lg px-3 flex items-center text-ink-muted">Event date</div><div class="h-11 border border-line-strong rounded-lg px-3 flex items-center">45 people</div></div><div class="h-11 border border-line-strong rounded-lg px-3 flex items-center">Occasion ▾</div><div class="h-16 border border-line-strong rounded-lg px-3 pt-2 text-ink-muted">Anything else?</div></div>
+    </div>
+    <div class="bottom"><button class="w-full h-14 rounded-full bg-primary text-white font-medium">Send enquiry</button></div>
+  </div></div></div>
+
+  <!-- notes -->
+  <aside class="w-[380px] bg-surface rounded-xl p-5 text-sm space-y-3 border border-line">
+    <h2 class="font-display text-xl">Notes</h2>
+    <div class="flex gap-3"><span class="n">1</span><p><code>Stepper</code> People · Designs · Kit · Supplies. Sections collapse to summaries with Edit (checkout pattern). State in URL.</p></div>
+    <div class="flex gap-3"><span class="n">2</span><p><code>QuantityStepper</code> = the copies control at higher numbers: min 2 / max 30; chips at the tier edges; tier badge + next-tier nudge from the quote (6–11 10%, 12–19 15%, 20–30 20%). Typed values clamp on blur, with the reason shown.</p></div>
+    <div class="flex gap-3"><span class="n">3</span><p>Mode <code>OptionGroup</code>. One design: compact tile + Change (picker <code>Sheet</code>: search + Groups listing). Pre-filled when opened from a design page.</p></div>
+    <div class="flex gap-3"><span class="n">4</span><p>Mix: per-design steppers; counter is a polite live region; + disables when everyone is assigned. Split evenly gives remainders to top rows.</p></div>
+    <div class="flex gap-3"><span class="n">5</span><p>Add disabled <b>with the reason above it</b>; tapping focuses the first unassigned row.</p></div>
+    <div class="flex gap-3"><span class="n">6</span><p>Download visible but disabled with reason (CFG-2). Sizes must suit every design; others disabled naming the design. Copies = head count (one sheet each).</p></div>
+    <div class="flex gap-3"><span class="n">7</span><p>Supply counts (one set per 2 people) from the quote API; tier/savings line only as the API sends it. Packs may mix kids and couples designs (M34-F01); picker keeps two tabs, never one mixed grid (CAT-7); every kids row is forced to washable supplies (CFG-6).</p></div>
+    <div class="flex gap-3"><span class="n">8</span><p>Over 30 (EC-CART-06, G-22) → events form; <code>group_pack_events_redirect</code>. Enquiry events carry bands, never name/email.</p></div>
+  </aside>
+</section>
+
+<section class="px-6 pb-6">
+  <p class="lbl">Cart line (parent + children)</p>
+  <div class="max-w-md bg-surface rounded-xl border border-line p-4 text-sm">
+    <div class="flex gap-3"><div class="img w-14 h-16 rounded">2 tiles stacked</div><div class="flex-1"><p class="font-medium">Group pack · 8 people</p><p class="text-xs text-ink-muted">Full kit · 8×10 · Watercolour · Shared supplies</p></div><b>$167.20</b></div>
+    <details open class="mt-2 ml-16 text-xs text-ink-muted"><summary class="min-h-[44px] flex items-center text-ink">What's in it</summary><p>Sunset pier walk × 4</p><p>Kitchen slow dance × 4</p><p>4 watercolour sets · 8 brushes · 8 colour guides</p></details>
+    <div class="mt-2 ml-16 flex gap-4"><button class="text-primary underline min-h-[44px]">Edit pack</button><button class="underline min-h-[44px]">Remove</button></div>
+    <p class="mt-2 text-xs text-ink-muted">Quantity fixed at 1. Ships to one address. Retired child: “Sunset pier walk is no longer available. Edit pack to swap it.”</p>
+  </div>
+</section>
+
+<section class="px-6 pb-12">
+  <p class="lbl">States (STO-5)</p>
+  <div class="grid md:grid-cols-3 gap-4 max-w-5xl text-sm">
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted mb-2">Loading · picker / quote</p><div class="grid grid-cols-3 gap-2"><div class="h-20 bg-surface-2 rounded animate-pulse"></div><div class="h-20 bg-surface-2 rounded animate-pulse"></div><div class="h-20 bg-surface-2 rounded animate-pulse"></div></div><p class="text-xs text-ink-muted mt-2">Price keeps the old value dimmed (<code>PriceTag pending</code>).</p></div>
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted mb-2">Empty · picker search</p><p class="font-medium">No designs match.</p><button class="mt-2 h-11 px-4 rounded-full border border-line-strong">Clear search</button></div>
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted mb-2">Error · quote fails</p><p class="font-medium">Couldn't update the price.</p><button class="mt-2 h-11 px-4 rounded-full border border-line-strong">Try again</button><p class="text-xs text-ink-muted mt-2">Add pack disabled until a price returns.</p></div>
+  </div>
+</section>
+</body>
+</html>

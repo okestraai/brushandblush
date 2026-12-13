@@ -43,9 +43,8 @@ Card typed manually adds ~45 s; still under 5:00.
 | Delivery (`kit`) | Full kit | Outline only if all supply sets are sold out (FUL-5) |
 | Size | 8×10 (PRD §5) | Nearest supported size by area, preferring larger |
 | Medium | Design's first recommended medium | Coloured pencils, then first valid medium |
-| Format | Couples: Duet. Groups/Kids: Solo | Solo |
+| Copies | **2 on Couples designs** (incl. Couples designs reached from Groups), **1 elsewhere** (Kids, custom) | 1 |
 | Supply set | 12 colours | — |
-| Quantity | 1 | — |
 
 URL query params override defaults if valid; invalid params are ignored silently and defaults apply.
 
@@ -58,7 +57,7 @@ URL query params override defaults if valid; invalid params are ignored silently
 | 1 | Home `/` | Taps *For two* (Couples) | Navigates to `/couples`; fires `view_collection` |
 | 2 | Listing `/couples` | Optionally filters (`Chip`s, filter `Sheet`), taps a `DesignTile` | Results update in place, URL updated; `filter_change`, `view_collection` re-fires with filters |
 | 3 | Design page `/designs/:slug` | Views gallery: outline preview (watermarked, low-res, CAT-5) and coloured example | `view_design`; price shown for defaults |
-| 4 | Design page, configurator | Changes delivery / size / medium / format | Price updates live (CFG-3); paper line updates (CFG-1); invalid options disabled with reasons (CFG-2); `configure` per change |
+| 4 | Design page, configurator | Changes delivery / size / medium / copies | Price updates live (CFG-3); paper line updates (CFG-1); invalid options disabled with reasons (CFG-2); `configure` per change |
 | 5 | Design page | Taps *Add to cart* (bottom bar) | Item added; "Added" `Sheet` opens with *Checkout* and *Keep browsing*; `add_to_cart` |
 | 6a | Added sheet | *Checkout* | If cart needs a de-dup decision (CFG-5) → go to cart with the prompt open; else → `/checkout` |
 | 6b | Cart `/cart` | Reviews lines, answers de-dup prompt, applies promo | Totals recomputed on server; *Checkout* |
@@ -80,13 +79,12 @@ Desktop ≥ 1024 px: gallery left (7 cols), configurator right (5 cols, sticky),
 
 | Order | Field | Control | Notes |
 |---|---|---|---|
-| 1 | How you want it (`kit`) | `OptionGroup` layout `row`, 3 `OptionCard`s **side by side**, equal width, even at 390 px (DIG-1) | Outline only · Full kit · Download (this order everywhere). Each card shows its own price ("$24", "$48", "$9", placeholder pricing matching the wireframes) |
+| 1 | How you want it (`kit`) | `OptionGroup` layout `row`, 3 `OptionCard`s **side by side**, equal width, even at 390 px (DIG-1) | Outline only · Full kit · Download (this order everywhere). Each card shows its own total for the current size and copies from the quote (8×10, 2 copies, watercolour: "$36", "$50", "$6" per docs/pricing.md) |
 | 2 | Size | `OptionGroup` layout `row` of 4 compact `OptionCard`s (5×7, 8×10, 11×14, 16×20) | Only sizes matching the design's aspect ratio are listed at all (PRD §5: "only offers sizes that match"); listed-but-invalid ones are disabled with reason |
 | 3 | Colour with (medium) | `OptionGroup` layout `grid` (2 cols mobile) | For `outline_only` and `full_kit` it sets the paper and ink. For `download` it stays, relabelled "I'll colour with", and only changes the print-guide advice |
 | 3a | Paper line | Text under the medium group with icon | "You'll get: **Cold-press watercolour paper, 140 lb (300 gsm)**. Lines printed in waterproof ink." (CFG-1) |
-| 4 | Format | `OptionGroup` layout `row`: Solo · Duet · Shared | Hidden for download (one file, print as many as personal-use licence allows) |
-| 5 | Supply set | `Select` or 2 `OptionCard`s: 12 colours · 24 colours (+$6) | Only for Full kit |
-| 6 | Quantity | Stepper (`IconButton` − / +), 1–10 | >10 shows events link (see §4.6) |
+| 4 | Copies | `QuantityStepper` (label "Copies", 1–30, typed input + −/+), see §3.1a | Hidden for download (one file; print for personal use under the licence) |
+| 5 | Supply set | `Select` or 2 `OptionCard`s: 12 colours · 24 colours (price difference from the API) | Only for Full kit |
 
 **Download card meta:** "PDF + PNG, print at home". **Outline only:** "Printed outline + colour guide. Bring your own supplies." **Full kit:** "Outline, paper, {medium} and brushes. Everything for the night."
 
@@ -99,6 +97,24 @@ Paper lines per medium (CFG-1, PRD §5):
 | Markers | Bleed-resistant marker paper. |
 | Watercolour | Cold-press watercolour paper, 140 lb (300 gsm). Lines printed in waterproof ink. |
 | Acrylic | Canvas panel. Lines printed in waterproof ink. |
+
+### 3.1a Copies (replaces Solo/Duet/Shared formats; DECISIONS 2026-12-13)
+
+Customers order any number of copies of the design. Prices from `docs/pricing.md` via the quote API: the first copy is
+the size price, each additional copy the per-size "additional copy" price; surface surcharge per sheet.
+
+| Element | Copy / behaviour |
+|---|---|
+| Label + control | **Copies** · `QuantityStepper` min 1, max 30; buttons "Fewer copies" / "More copies" |
+| Price line under it (from quote) | "First copy $18 · each extra +$10" |
+| Hint at 2 (Couples default) | "One each, so you can paint side by side." |
+| Hint at 1 on a Couples design, size 5×7 or 8×10 | "Painting together on one sheet? 11×14 and 16×20 are big enough to share." |
+| Hint on 11×14 and 16×20 (any count) | "One large sheet can be shared by two." Also as meta on those size cards: "Big enough to share". A hint, never an option |
+| 6+ copies (first volume tier) | `Badge tone="success"` "Group price: 10% off prints" (tier and % from the quote: 6–11 10%, 12–19 15%, 20–30 20%) + link "Mixing designs? *Build a group pack*" → `/groups/pack?d={slug}:{copies}` |
+| Supplies with copies (Full kit) | "Includes {n} {medium} set(s)" from the quote (group rule: one set per 2 people); the UI never computes supply counts |
+| Typing 31+ or + at 30 | + disables at 30; note "More than 30 copies? We'll put together an events order." *Tell us about your event* → `/groups/events?people={n}` (EC-CART-06, G-22) |
+
+The copies count is in the URL (`copies=2`). `configure` fires with `field: copies` after 500 ms of no change.
 
 For `kit = download`, the paper line becomes: "Print on: {recommended paper for the chosen medium} — see the print guide." with medium still selectable as "I'll colour with" (affects the print guide only).
 
@@ -114,7 +130,6 @@ invents them. Copy standard: say why, plainly, ≤ 60 characters.
 | 16×20 + pencils/crayons/markers | 16×20 | "16×20 comes on canvas or heavy paper only" |
 | Intricate design + 5×7 | 5×7 | "Too detailed to colour at this size" |
 | Portrait design at a cropping size | that size | "This size would crop the design" |
-| Shared format + 5×7 / 8×10 | Shared | "Shared needs 11×14 or larger" |
 | Kids design + acrylic | Acrylic | "Not offered for kids — we use washable supplies" (CFG-6) |
 | Kids design + non-washable set | non-washable set | (never listed; kids get washable sets only) |
 | Supply set sold out | Full kit (if every set out) / that set size | "Sold out right now — try Outline only" (FUL-5) |
@@ -134,7 +149,6 @@ because of a combination.
 
 - Nearest valid size: next larger supported size; if none, next smaller.
 - Nearest valid medium: design's recommended mediums in order, then pencils.
-- Nearest valid format: Duet → Solo; Shared → Duet.
 
 Announce every auto-adjust once, through the page's polite live region and as an inline note under
 the adjusted field (visible 6 s, also with a small `Badge` "Changed" on the field label):
@@ -143,7 +157,6 @@ the adjusted field (visible 6 s, also with a small `Badge` "Changed" on the fiel
 |---|---|
 | Acrylic chosen while 5×7 | "Size changed to 8×10 — acrylic needs at least 8×10." |
 | 5×7 chosen while acrylic | "Medium changed to coloured pencils — acrylic needs at least 8×10." |
-| 8×10 chosen while Shared | "Format changed to Duet — Shared needs 11×14 or larger." |
 | 16×20 chosen while pencils | "Medium changed to watercolour — 16×20 comes on canvas or heavy paper only." |
 | Full kit chosen while all sets sold out | (not possible: Full kit is disabled) |
 
@@ -151,10 +164,10 @@ Fires `configure` for the user's field and `configure` with `auto: true` for eac
 
 ### 3.4 Live price (CFG-3)
 
-- Price is computed by the server (pricing endpoint) from `{design, size, medium, kit, format, supply_set, qty}`. The client may show an optimistic price from the cached price table, then reconcile.
+- Price is computed by the server (pricing endpoint) from `{design, size, medium, kit, copies, supply_set}`. The client may show an optimistic price from the cached price table, then reconcile.
 - `PriceTag` in the bottom bar with `live` (polite `aria-live`, announces "Price {amount}" only after 500 ms of no change).
-- Each `kit` OptionCard shows its own total for the current size/format: lets the couple compare side by side (DIG-1).
-- Duet shows "for 2 sheets"; Shared shows "1 large sheet".
+- Each `kit` OptionCard shows its own total for the current size and copies: lets the couple compare side by side (DIG-1). Download shows its single-file price.
+- The bottom-bar caption reads "8×10 · Watercolour · 2 copies".
 
 ### 3.5 Design page states
 
@@ -171,14 +184,14 @@ Fires `configure` for the user's field and `configure` with `auto: true` for eac
 ### 3.6 Added sheet
 
 `Sheet side="bottom"` title **"Added to your cart"**. Shows `DesignTile` (small), chosen options in one
-line ("8×10 · Watercolour · Full kit · Duet"), `PriceTag`. Buttons: *Checkout* (primary, full width) and
+line ("8×10 · Watercolour · Full kit · 2 copies"), `PriceTag`. Buttons: *Checkout* (primary, full width) and
 *Keep browsing* (secondary). Also, if `kit = full_kit`: one add-on row "Add a frame? +$18" *(draft, P1 hook)*.
 
 ---
 
 ## 4. Cart `/cart`
 
-Line: `DesignTile` (thumb, 72 px) · title · options line · qty stepper · `PriceTag` · *Remove* `IconButton` (label "Remove {title}").
+Line: `DesignTile` (thumb, 72 px) · title · options line ("Full kit · 8×10 · Watercolour") · copies `QuantityStepper` ("2 copies", same 1–30 rules as §3.1a; − at 1 becomes a remove confirm) · `PriceTag` · *Remove* `IconButton` (label "Remove {title}").
 Summary card: Subtotal, "Shipping: calculated at checkout", promo field, *Checkout* (bottom bar on mobile).
 Download lines carry `Badge` "Download"; shipped lines carry nothing.
 
@@ -210,9 +223,9 @@ cart + medium; adding a third same-medium kit re-asks. Changing it later: the li
 | `edge:promo-partial` | Under promo: "{CODE} applied to 2 of 3 items. It doesn't cover Kids designs." Excluded lines show "Not eligible for {CODE}". (CHK-5) |
 | `edge:promo-invalid` | Field error: "That code has expired." / "That code's minimum is $50." / "That code has already been used." / "We don't recognise that code." |
 | `edge:promo-rate-limited` | "Too many tries. Wait a minute and try again." (NFR-6) |
-| `edge:qty-over-limit` | Qty > group limit (10 per line, setting): stepper stops; note "Planning something bigger? *Tell us about your event*" → events contact form |
+| `edge:qty-over-limit` | Copies > 30 per line, or > 60 sheets in the cart (settings, G-22): stepper stops; note "More than 30 copies? *Tell us about your event*" → `/groups/events` |
 | `edge:two-devices` | Server last-write-wins per line; on focus the cart refetches; if changed: `Toast` "Your cart was updated on another device." |
-| `edge:guest-expiry` | Guest cart cookie lasts 30 days (CHK-1). Signed-in cart persists; on sign-in, guest cart merges in (same line config → qty added). `Toast` "We added your earlier items." |
+| `edge:guest-expiry` | Guest cart cookie lasts 30 days (CHK-1). Signed-in cart persists; on sign-in, guest cart merges in (same line config → copies added). `Toast` "We added your earlier items." |
 | `edge:mixed` | Downloads and shipped kits mix freely (DIG-7). Summary splits: "Shipped items" / "Downloads". |
 
 ---
@@ -222,6 +235,10 @@ cart + medium; adding a third same-medium kit re-asks. Changing it later: the li
 Single page, stacked steps, one open at a time; completed steps collapse to a one-line summary with
 *Edit*. Order summary is a collapsible `Card` at the top on mobile ("Show order · $76"), right column
 on desktop. *Pay* button lives in the bottom bar on mobile once the payment step is open.
+
+Wave 2: the Delivery step also carries the gift option and the second address
+(collapsed by default, zero extra taps when unused): see [gifting-and-two-addresses.md](gifting-and-two-addresses.md).
+Group packs appear in the cart as one parent line: see [group-pack.md](group-pack.md) §3.
 
 Guest checkout allowed on main store. A *Sign in* link at the contact step opens the sign-in `Sheet`
 (see [account-sign-in.md](account-sign-in.md)); express wallet buttons (Apple Pay / Google Pay via
@@ -304,7 +321,7 @@ The `pay` event fires once on the first `default` render (guarded by order numbe
 | `view_design` | Design page renders | `design_id`, `collection`, `category` |
 | `configure` | Any field change | `design_id`, `field`, `value`, `price_cents`, `auto` (bool) |
 | `configure_blocked` | Disabled option tapped | `design_id`, `field`, `value`, `reason_code` |
-| `add_to_cart` | Added | `design_id`, `size`, `medium`, `kit`, `format`, `qty`, `price_cents` |
+| `add_to_cart` | Added | `design_id`, `size`, `medium`, `kit`, `copies`, `price_cents` |
 | `cart_dedup_prompt` / `cart_dedup_choice` | §4.1 | `medium`, `line_count` / `choice` |
 | `promo_apply` | Code submitted | `result` (`ok`\|`partial`\|`invalid`\|`expired`\|`min_spend`\|`used`) |
 | `begin_checkout` | Checkout opens | `cart_value_cents`, `item_count`, `has_download`, `has_shipped` |
@@ -319,7 +336,7 @@ The `pay` event fires once on the first `default` render (guarded by order numbe
 
 ## Open questions
 
-1. Duet vs Shared as the couples default (PRD open question). Spec assumes Duet.
-2. Group-pack line limit before the events form: spec assumes 10 per line (setting).
-3. Prices are placeholders; supply-set upcharge and de-dup saving need real numbers.
+1. ~~Duet vs Shared default~~ Resolved 2026-12-13: formats replaced by copies (default 2 on Couples).
+2. ~~Group-pack line limit~~ Resolved: 30 copies per line, then the events form.
+3. Prices: provisional list in `docs/pricing.md` (2026-12-13); the UI renders quote results only.
 4. Is an express wallet allowed to skip the explicit licence/refund text? Spec keeps the text visible above the express buttons too.

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe · Custom photo outline · Brush and Blush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bg:'#FBF6F1',surface:'#FFFFFF','surface-2':'#F4EAE3',ink:'#2A1F2D','ink-muted':'#6B5A66',line:'#E6D9D0','line-strong':'#8A7C85',primary:'#A8324A','primary-hover':'#8E2A3F','primary-soft':'#F2C7B8',accent:'#E8A33D',success:'#3E6B55',warning:'#9A5B00',danger:'#B42318',focus:'#2F5E8A'},fontFamily:{display:['Fraunces','serif'],sans:['"DM Sans"','system-ui','sans-serif']}}}}</script>
+<style>
+.n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:#E8A33D;color:#2A1F2D;font:700 11px/1 'DM Sans',sans-serif;flex:none;box-shadow:0 0 0 2px #fff}
+.img{background:repeating-linear-gradient(45deg,#EFE4DC,#EFE4DC 8px,#F4EAE3 8px,#F4EAE3 16px);display:flex;align-items:center;justify-content:center;color:#6B5A66;font-size:11px;text-align:center;padding:4px}
+.phone{width:360px;border:10px solid #2A1F2D;border-radius:36px;overflow:hidden;background:#FBF6F1}
+.screen{height:700px;overflow-y:auto;position:relative;display:flex;flex-direction:column}
+.bar{position:sticky;top:0;z-index:10;background:rgba(251,246,241,.95);border-bottom:1px solid #E6D9D0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.step{padding:8px 16px;font-size:12px;color:#6B5A66;border-bottom:1px solid #E6D9D0;background:#fff}
+.prog{height:4px;background:#F4EAE3;border-radius:4px;margin-top:6px;overflow:hidden}.prog>i{display:block;height:100%;background:#A8324A}
+.bottom{margin-top:auto;position:sticky;bottom:0;background:#fff;border-top:1px solid #E6D9D0;padding:12px 16px}
+.btn{width:100%;height:52px;border-radius:999px;background:#A8324A;color:#fff;font-weight:500}
+.btn2{width:100%;height:44px;border-radius:999px;border:1px solid #8A7C85;background:#fff;font-size:14px;margin-top:8px}
+.opt{border:1px solid #8A7C85;border-radius:12px;background:#fff;padding:10px 12px}
+.opt.sel{border:2px solid #A8324A;background:#FDF0EC}
+.lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#6B5A66;margin-bottom:8px}
+</style>
+</head>
+<body class="bg-[#EDE6E0] text-ink font-sans">
+<header class="bg-ink text-white px-6 py-3 flex items-center gap-4 text-sm">
+  <a href="index.html" class="underline">← All wireframes</a><span class="opacity-70">7 · Custom photo-to-outline · <code>/custom</code>, <code>/custom/new</code>, <code>/custom/uploads/:id</code>, <code>/account/designs/:id</code> · spec: <code>../flows/custom.md</code></span>
+</header>
+
+<section class="p-6 flex flex-wrap gap-8 items-start">
+
+  <!-- 1 GUIDE -->
+  <div><p class="lbl">1 · Guide <code>/custom</code></p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">☰</button><span class="font-display text-lg">Brush and Blush</span><button class="w-11 h-11">👜</button></div>
+    <div class="px-5 pt-5">
+      <h1 class="font-display text-[28px] leading-tight flex gap-2">Turn your photo into an outline <span class="n">1</span></h1>
+      <p class="mt-2 text-ink-muted text-sm">Upload one photo. We draw it as clean line art you colour in together. Takes about a minute.</p>
+      <p class="mt-5 font-medium text-sm">Photos that work best</p>
+      <div class="mt-2 grid grid-cols-3 gap-2 text-xs">
+        <div class="bg-surface border border-line rounded-lg p-2"><div class="img h-14 rounded mb-1">☀ icon</div><b>Good light</b><p class="text-ink-muted">No heavy shadows.</p></div>
+        <div class="bg-surface border border-line rounded-lg p-2"><div class="img h-14 rounded mb-1">◎ icon</div><b>Clear subjects</b><p class="text-ink-muted">Up to about six people.</p></div>
+        <div class="bg-surface border border-line rounded-lg p-2"><div class="img h-14 rounded mb-1">▭ icon</div><b>Simple background</b><p class="text-ink-muted">Less clutter.</p></div>
+      </div>
+      <p class="mt-4 font-medium text-sm flex gap-2">We can't use <span class="n">2</span></p>
+      <ul class="mt-1 text-sm space-y-1"><li>✕ Screenshots or photos of a screen</li><li>✕ Blurry or very dark photos</li><li>✕ Famous people, film stills, logos, characters</li><li>✕ Artwork you didn't make</li><li>✕ Nudity or anything sexual</li></ul>
+      <div class="mt-4 rounded-xl bg-surface-2 p-3 text-xs space-y-1"><p class="font-medium text-sm flex gap-2">🔒 Your photo stays private <span class="n">3</span></p><p>Only you can see your photo and outline. If our system is unsure, a trained moderator may check it; every view is logged.</p><p>Never used to train models or in marketing.</p><p>Deleted 30 days after upload if you don't order, 90 days after delivery if you do. Or sooner, any time.</p></div>
+      <p class="mt-3 text-sm text-primary underline">See example outlines</p>
+      <div class="h-4"></div>
+    </div>
+    <div class="bottom"><button class="btn flex items-center justify-center gap-2">Choose a photo <span class="n">4</span></button><p class="text-center text-[11px] text-ink-muted mt-1">JPEG, PNG, HEIC or WebP, up to 25 MB</p></div>
+  </div></div></div>
+
+  <!-- 2 CHOOSE + CONSENT -->
+  <div><p class="lbl">2 · Photo chosen, consent <code>/custom/new</code></p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Your photo</span><span class="w-11"></span></div>
+    <div class="step">Step 1 of 5 · Photo <span class="n">5</span><div class="prog"><i style="width:20%"></i></div></div>
+    <div class="px-5 pt-4">
+      <div class="rounded-xl border-2 border-dashed border-line-strong bg-surface p-3 flex gap-3 items-center">
+        <div class="img w-20 h-24 rounded">local thumbnail (device only)</div>
+        <div class="text-sm"><p class="font-medium">IMG_2041.JPG</p><p class="text-ink-muted">4.2 MB</p><button class="mt-1 text-primary underline min-h-[44px]">Change photo</button></div>
+      </div>
+      <label class="mt-5 flex gap-3 items-start text-sm"><input type="checkbox" class="mt-1 w-5 h-5"><span>This is my photo, or I have the right to use it, and everyone in it has agreed to me using it. <span class="n">6</span></span></label>
+      <p class="mt-2 ml-8 text-sm text-primary underline">What does this mean?</p>
+      <div class="mt-4 ml-8 rounded-lg border-l-4 border-danger bg-[#FDECEA] p-2 text-sm text-danger" role="alert">Tick the box to confirm you can use this photo.</div>
+      <p class="mt-6 lbl">Uploading state</p>
+      <div class="text-sm"><p>Uploading… 62%</p><div class="prog h-2"><i style="width:62%"></i></div><button class="mt-1 text-sm underline min-h-[44px]">Cancel</button></div>
+    </div>
+    <div class="bottom"><button class="btn">Upload and check</button></div>
+  </div></div></div>
+
+  <!-- 3 CHECKING -->
+  <div><p class="lbl">3 · Checking <code>/custom/uploads/:id</code></p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Your photo</span><span class="w-11"></span></div>
+    <div class="step">Step 2 of 5 · Check<div class="prog"><i style="width:40%"></i></div></div>
+    <div class="px-5 pt-8 text-center">
+      <div class="img w-40 h-32 rounded-xl mx-auto">neutral line-art illustration (photo NOT shown) <span class="n">7</span></div>
+      <h2 class="font-display text-2xl mt-5">Checking your photo</h2>
+      <p class="text-sm text-ink-muted">This usually takes a few seconds.</p>
+      <ul class="mt-5 text-left inline-block text-sm space-y-2" aria-live="polite"><li>✓ Uploaded</li><li>◌ Checking it's a good fit…</li><li class="text-ink-muted">○ Getting it ready</li></ul>
+      <div class="mt-6 rounded-lg bg-surface-2 p-3 text-sm text-left">After 30 s: “Still checking. You can leave this page; we'll email you when it's ready.” <span class="text-primary underline">Go to my designs</span></div>
+    </div>
+  </div></div></div>
+
+  <!-- 4 REFUSAL -->
+  <div><p class="lbl">4 · Refused (quality) · variants below</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Your photo</span><span class="w-11"></span></div>
+    <div class="px-5 pt-10 text-center">
+      <div class="w-14 h-14 rounded-full bg-surface-2 mx-auto flex items-center justify-center text-2xl">◐</div>
+      <h2 class="font-display text-2xl mt-4" role="alert">We couldn't get clean lines from this one <span class="n">8</span></h2>
+      <p class="mt-2 text-sm text-ink-muted">It's quite dark. Photos in good light with a clear subject work best.</p>
+      <div class="mt-4 grid grid-cols-3 gap-2 text-xs text-left"><div class="bg-surface border border-line rounded p-2">☀ Good light</div><div class="bg-surface border border-line rounded p-2">◎ Clear subjects</div><div class="bg-surface border border-line rounded p-2">▭ Simple background</div></div>
+    </div>
+    <div class="bottom"><button class="btn">Choose another photo</button><button class="btn2">See photo tips</button></div>
+  </div></div></div>
+
+  <!-- 5 IN REVIEW -->
+  <div><p class="lbl">5 · In review (MOD-13)</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Your photo</span><span class="w-11"></span></div>
+    <div class="px-5 pt-10 text-center">
+      <div class="w-14 h-14 rounded-full bg-[#EEF3F8] mx-auto flex items-center justify-center text-2xl">⌛</div>
+      <h2 class="font-display text-2xl mt-4">We're taking a closer look <span class="n">9</span></h2>
+      <p class="mt-2 text-sm">Our system wasn't sure about this photo, so a person on our team will check it. You'll get an email within one business day. Nothing to do until then.</p>
+      <p class="mt-3 text-xs text-ink-muted">Only trained moderators see photos in review, and every view is logged.</p>
+    </div>
+    <div class="bottom"><button class="btn">Go to my designs</button><button class="btn2">Try a different photo</button></div>
+  </div></div></div>
+
+  <!-- 6 CROP -->
+  <div><p class="lbl">6 · Crop (CUS-1, CUS-2)</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Crop</span><span class="w-11"></span></div>
+    <div class="step">Step 3 of 5 · Crop<div class="prog"><i style="width:60%"></i></div></div>
+    <div class="px-4 pt-3">
+      <div class="rounded-lg bg-[#FFF6E5] border border-warning p-2 text-xs mb-2">Lots of faces! Small faces get simplified. 11×14 or larger keeps the most detail. <span class="n">10</span></div>
+      <div class="relative img h-72 rounded-lg">orientation-corrected photo (shown only after it passed checks)<div class="absolute inset-x-10 inset-y-4 border-2 border-white shadow-[0_0_0_999px_rgba(42,31,45,.45)]"></div></div>
+      <div class="mt-3 grid grid-cols-2 gap-2 text-sm"><label class="opt sel text-center">Portrait</label><label class="opt text-center">Landscape</label></div>
+      <p class="mt-3 text-sm font-medium flex gap-2" aria-live="polite">This crop prints sharply up to 11×14. <span class="n">11</span></p>
+      <p class="text-xs text-ink-muted">16×20 needs a larger photo.</p>
+      <div class="mt-2 flex gap-2 text-xs"><span class="px-2 py-1 rounded-full bg-surface border border-line">5×7 ✓</span><span class="px-2 py-1 rounded-full bg-surface border border-line">8×10 ✓</span><span class="px-2 py-1 rounded-full bg-surface border border-line">11×14 ✓</span><span class="px-2 py-1 rounded-full bg-surface-2 border border-line text-ink-muted">16×20 ✕ too small</span></div>
+      <div class="mt-2 flex gap-4 text-sm"><button class="underline min-h-[44px]">Reset crop</button><button class="underline min-h-[44px]">Use the whole photo</button></div>
+    </div>
+    <div class="bottom"><button class="btn">Next: choose a style</button></div>
+  </div></div></div>
+
+  <!-- 7 DETAIL -->
+  <div><p class="lbl">7 · Detail level (CUS-5)</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Style</span><span class="w-11"></span></div>
+    <div class="step">Step 4 of 5 · Style<div class="prog"><i style="width:80%"></i></div></div>
+    <fieldset class="px-4 pt-4 space-y-2"><legend class="font-display text-xl mb-2 flex gap-2">How much detail? <span class="n">12</span></legend>
+      <label class="opt flex gap-3"><div class="img w-16 h-20 rounded">simple sample</div><div class="text-sm"><b>Simple</b><p class="text-ink-muted">Bold lines, big shapes. Relaxed, about an hour.</p><p class="text-xs mt-1">About 40 areas to colour</p></div></label>
+      <label class="opt sel flex gap-3"><div class="img w-16 h-20 rounded">medium sample</div><div class="text-sm"><b>Medium</b><p class="text-ink-muted">Balanced detail. A proper evening.</p><p class="text-xs mt-1">About 90 areas</p></div></label>
+      <label class="opt flex gap-3"><div class="img w-16 h-20 rounded">intricate sample</div><div class="text-sm"><b>Intricate</b><p class="text-ink-muted">Fine lines and texture. For patient hands.</p><p class="text-xs mt-1">180+ areas</p></div></label>
+    </fieldset>
+    <div class="bottom"><button class="btn">Draw my outline</button></div>
+  </div></div></div>
+
+  <!-- 8 GENERATING -->
+  <div><p class="lbl">8 · Generating (CUS-6)</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Drawing</span><span class="w-11"></span></div>
+    <div class="step">Step 5 of 5 · Pick<div class="prog"><i style="width:90%"></i></div></div>
+    <div class="px-5 pt-8 text-center" aria-busy="true">
+      <h2 class="font-display text-2xl">Drawing your outline <span class="n">13</span></h2>
+      <div class="prog h-2 mt-4"><i style="width:55%"></i></div>
+      <p class="mt-2 text-sm" aria-live="polite">Cleaning up lines…</p>
+      <p class="text-xs text-ink-muted">Usually under a minute.</p>
+      <div class="mt-5 grid grid-cols-3 gap-2"><div class="h-28 rounded-lg bg-surface-2 animate-pulse"></div><div class="h-28 rounded-lg bg-surface-2 animate-pulse"></div><div class="h-28 rounded-lg bg-surface-2 animate-pulse"></div></div>
+      <div class="mt-5 text-left text-xs space-y-2">
+        <div class="rounded-lg bg-surface-2 p-2"><b>60 s:</b> “Taking a little longer than usual.” <b>120 s:</b> “Still working. You can leave; we'll email you when it's ready.”</div>
+        <div class="rounded-lg border-2 border-danger bg-[#FDECEA] p-2" role="alert"><b class="text-danger">Our drawing tool stopped partway. That one's on us.</b> <span class="underline">Try again</span> (doesn't use a try)</div>
+      </div>
+    </div>
+  </div></div></div>
+
+  <!-- 9 VARIANTS -->
+  <div><p class="lbl">9 · Variants, regenerate, pick</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Pick one</span><span class="w-11"></span></div>
+    <div class="step">Step 5 of 5 · Pick<div class="prog"><i style="width:100%"></i></div></div>
+    <div class="px-4 pt-3">
+      <div class="flex gap-3 overflow-x-auto pb-2">
+        <div class="w-56 flex-none"><div class="img h-64 rounded-xl border-2 border-primary">Version A · watermarked low-res</div><p class="text-sm mt-1"><b>Version A</b> · Medium · <span class="text-primary">Selected</span></p></div>
+        <div class="w-56 flex-none"><div class="img h-64 rounded-xl">Version B</div><p class="text-sm mt-1">Version B · Medium</p></div>
+      </div>
+      <p class="text-xs text-ink-muted">Version A of 2 · ● ○ <span class="n">14</span></p>
+      <p class="text-xs mt-1">Prints sharply up to 11×14</p>
+      <p class="mt-2 text-xs text-ink-muted rounded bg-surface-2 p-2">We left out a version that didn't pass our final check. <span class="n">15</span></p>
+      <div class="mt-3 flex items-center justify-between text-sm"><span>2 of 3 tries left for this photo <span class="n">16</span></span><button class="h-11 px-4 rounded-full border border-line-strong">Try again</button></div>
+      <details class="mt-2 text-sm"><summary class="min-h-[44px] flex items-center">Earlier versions (3)</summary></details>
+    </div>
+    <div class="bottom"><button class="btn flex items-center justify-center gap-2">Use version A <span class="n">17</span></button></div>
+  </div></div></div>
+
+  <!-- 10 CAP REACHED -->
+  <div><p class="lbl">10 · Regenerate sheet · cap reached</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Pick one</span><span class="w-11"></span></div>
+    <div class="px-4 pt-3 opacity-40"><div class="img h-40 rounded-xl">versions (dimmed behind sheet)</div></div>
+    <div class="mt-auto bg-surface rounded-t-2xl border-t border-line p-4">
+      <p class="font-display text-lg">Try again with</p>
+      <div class="mt-2 grid grid-cols-3 gap-2 text-sm"><label class="opt text-center">Simple</label><label class="opt sel text-center">Medium</label><label class="opt text-center">Intricate</label></div>
+      <button class="btn mt-3">Draw again</button>
+      <p class="text-center text-xs text-ink-muted mt-1">Uses 1 of your 2 remaining tries</p>
+    </div>
+    <div class="bg-surface border-t-4 border-line p-4 text-sm">
+      <p class="lbl">Cap reached (EC-CUS-08) <span class="n">18</span></p>
+      <p>You've used all 3 tries for this photo.</p>
+      <div class="mt-2 flex gap-2"><button class="h-11 px-4 rounded-full bg-primary text-white">Use one of these</button><button class="h-11 px-4 rounded-full border border-line-strong">Try a different photo</button></div>
+    </div>
+  </div></div></div>
+
+  <!-- 11 CONFIGURE -->
+  <div><p class="lbl">11 · Configure private design <code>/account/designs/:id</code></p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Your outline</span><button class="w-11 h-11">👜</button></div>
+    <div class="px-4 pt-3">
+      <div class="img h-48 rounded-xl">chosen version · watermarked</div>
+      <p class="text-xs text-ink-muted mt-1">The printed version has no watermark.</p>
+      <div class="mt-2 flex items-center justify-between"><h1 class="font-display text-xl">Your outline · 13 Dec</h1><button class="text-sm underline min-h-[44px]">Rename</button></div>
+      <span class="inline-flex text-xs bg-surface-2 rounded-full px-2 py-1">🔒 Only you can see this <span class="n ml-1">19</span></span>
+      <p class="mt-3 font-medium text-sm">Size</p>
+      <div class="mt-1 grid grid-cols-4 gap-1 text-xs"><span class="opt text-center">5×7</span><span class="opt sel text-center">8×10</span><span class="opt text-center">11×14</span><span class="opt text-center text-ink-muted bg-surface-2">16×20</span></div>
+      <p class="text-xs mt-1 text-ink-muted" aria-live="polite">Your photo is too small for 16×20 <span class="n">20</span></p>
+      <p class="mt-3 text-sm text-ink-muted">Delivery · Medium · Format · Supplies: as the catalog configurator (purchase.md §3)</p>
+      <div class="mt-3 rounded-xl bg-surface-2 p-3 text-sm"><p class="font-medium">Your photo</p><p class="text-ink-muted">We'll delete your photo on 12 Jan.</p><button class="mt-1 text-danger underline min-h-[44px]">Delete my photo now <span class="n">21</span></button></div>
+    </div>
+    <div class="bottom flex items-center gap-3"><div><p class="font-display text-2xl leading-none">$51</p><p class="text-[11px] text-ink-muted">Full kit · 8×10 · 1 copy · incl. custom $15</p></div><button class="btn flex-1">Add to cart</button></div>
+  </div></div></div>
+
+</section>
+
+<!-- REFUSAL COPY GRID -->
+<section class="px-6 pb-6">
+  <p class="lbl">Refusal variants (copy keyed by API <code>refusalCode</code>; photo never shown)</p>
+  <div class="grid md:grid-cols-3 gap-4 max-w-6xl text-sm">
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted">too_small</p><p class="font-medium mt-1">This photo is too small to print</p><p class="text-ink-muted">It would come out blurry even at 5×7. Try the original photo rather than a screenshot or a copy from a chat app.</p></div>
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted">public_figure · logo_or_character · artwork</p><p class="font-medium mt-1">We can't make this one</p><p class="text-ink-muted">Photos of famous people, logos, cartoon characters and other people's artwork can't be turned into outlines.</p></div>
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted">policy (MOD-8)</p><p class="font-medium mt-1">We can't make this one</p><p class="text-ink-muted">This photo doesn't meet our photo rules, so we haven't converted it. We only make outlines from everyday, non-sexual photos.</p></div>
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted">generic (incl. MOD-10, never distinguishable)</p><p class="font-medium mt-1">We couldn't process this photo</p><p class="text-ink-muted">We're not able to make an outline from it. If you think that's a mistake, contact us.</p><p class="text-xs mt-2">No retry, no detail, same layout and timing as other refusals.</p></div>
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted">rate_limited (MOD-17)</p><p class="font-medium mt-1">Let's pause for today</p><p class="text-ink-muted">You've tried several photos that we couldn't use. You can try again tomorrow, or contact us if you need help.</p></div>
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted">Feature switch off</p><p class="font-medium mt-1">Custom outlines are almost ready.</p><p class="text-ink-muted">Leave your email and we'll tell you first.</p><div class="mt-2 flex gap-2"><div class="flex-1 h-11 border border-line-strong rounded-lg"></div><button class="h-11 px-4 rounded-full bg-primary text-white">Notify me</button></div></div>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section class="px-6 pb-6">
+  <div class="max-w-6xl bg-surface rounded-xl p-5 text-sm border border-line grid md:grid-cols-2 gap-x-8 gap-y-3">
+    <h2 class="font-display text-xl md:col-span-2">Notes</h2>
+    <div class="flex gap-3"><span class="n">1</span><p>Guide is prerendered. Guest tapping <i>Choose a photo</i> gets the sign-in <code>Sheet</code> (“Sign in to keep your photo private”) first; uploads belong to an account. Event <code>custom_start</code>.</p></div>
+    <div class="flex gap-3"><span class="n">2</span><p>“We can't use” list: X icon <b>plus words</b>, ink text. Mirrors PRD §6 “What custom refuses”.</p></div>
+    <div class="flex gap-3"><span class="n">3</span><p>Privacy panel states MOD-14, CUS-9 and CUS-8 in plain words. Retention numbers come from settings.</p></div>
+    <div class="flex gap-3"><span class="n">4</span><p>Sticky bottom CTA (STO-2). When <code>CUSTOM_OUTLINES_ENABLED</code> is off: waitlist variant (bottom grid).</p></div>
+    <div class="flex gap-3"><span class="n">5</span><p><code>Stepper</code>: mobile = “Step n of 5 · Label” + bar; desktop = labelled row Photo · Check · Crop · Style · Pick.</p></div>
+    <div class="flex gap-3"><span class="n">6</span><p>Consent (MOD-12) unticked by default; button stays enabled and explains on tap (no silent disabled button). Server stores acceptance with the upload. <code>FileDrop</code> handles type/size errors inline.</p></div>
+    <div class="flex gap-3"><span class="n">7</span><p>No thumbnail while checking and on every refusal; the server never echoes an unscanned upload (MOD-10). Local preview cleared once uploaded. Poll every 2 s.</p></div>
+    <div class="flex gap-3"><span class="n">8</span><p>Refusals: <code>EmptyState</code> (neutral tone), one primary action, <code>role="alert"</code>. Copy from <code>refusalCode</code> only.</p></div>
+    <div class="flex gap-3"><span class="n">9</span><p>In review: email within one business day (MOD-13); slow queue swaps in “{n} business days” (EC-OPS-06). Listed in My designs with an <i>In review</i> badge, no thumbnail.</p></div>
+    <div class="flex gap-3"><span class="n">10</span><p>Group-photo warning when API <code>faceCount = many</code> (EC-CUS-03).</p></div>
+    <div class="flex gap-3"><span class="n">11</span><p>Printable sizes recompute from the crop rectangle (server crop-check, debounced 300 ms) and announce politely (CUS-2). Keyboard: arrows move, +/− zoom. <i>Use the whole photo</i> is the non-visual path.</p></div>
+    <div class="flex gap-3"><span class="n">12</span><p><code>OptionGroup layout="stack"</code>; Medium pre-selected. Area counts are draft copy pending D6.</p></div>
+    <div class="flex gap-3"><span class="n">13</span><p>Progress by job stage (tracing / cleaning / checking). Target &lt; 60 s (CUS-6). Retry after failure does not spend a try.</p></div>
+    <div class="flex gap-3"><span class="n">14</span><p>Carousel visuals over a radio group; tap opens full-screen zoom. Desktop: three columns + <code>ImageCompare</code>. Alt text never describes people.</p></div>
+    <div class="flex gap-3"><span class="n">15</span><p>Second scan (MOD-11) may withhold versions; quiet note. None passed → policy refusal or in review.</p></div>
+    <div class="flex gap-3"><span class="n">16</span><p>Cap = <code>CONVERSION_REGENERATIONS_PER_UPLOAD</code> (default 3). Earlier sets stay reachable until a pick.</p></div>
+    <div class="flex gap-3"><span class="n">17</span><p>Pick creates the private design (CUS-7) → configurator. Event <code>custom_variant_pick</code>.</p></div>
+    <div class="flex gap-3"><span class="n">18</span><p>Cap reached: no charge, two exits. Touch-up (CUS-11) is a later slot, not built.</p></div>
+    <div class="flex gap-3"><span class="n">19</span><p>Private badge; <code>noindex</code>; no reviews, wishlist, share or “More like this” on custom designs.</p></div>
+    <div class="flex gap-3"><span class="n">20</span><p>Sizes beyond resolution disabled with API reason (<code>reasonCode: custom_resolution</code>), CFG-2 pattern.</p></div>
+    <div class="flex gap-3"><span class="n">21</span><p>Delete photo now (ACC-4, CUS-8): confirm sheet; order-in-production variant keeps only the print file (EC-CUS-10).</p></div>
+  </div>
+</section>
+
+<!-- DESKTOP -->
+<section class="px-6 pb-12">
+  <p class="lbl">Desktop · 1200 px · variants step</p>
+  <div class="overflow-x-auto"><div class="w-[1200px] bg-bg rounded-xl border border-line overflow-hidden">
+    <div class="h-16 border-b border-line flex items-center px-8 gap-8"><span class="font-display text-xl">Brush and Blush</span><nav class="flex gap-6 text-sm font-medium"><a>Couples</a><a>Groups</a><a>Kids</a><a class="text-primary">Custom</a></nav></div>
+    <div class="px-8 pt-6"><ol class="flex gap-6 text-sm"><li class="text-ink-muted">✓ Photo</li><li class="text-ink-muted">✓ Check</li><li class="text-ink-muted">✓ Crop</li><li class="text-ink-muted">✓ Style</li><li class="font-bold text-primary" aria-current="step">5 Pick</li></ol></div>
+    <div class="px-8 py-6 grid grid-cols-[1fr_320px] gap-8">
+      <div class="grid grid-cols-3 gap-4"><div><div class="img h-80 rounded-xl border-2 border-primary">Version A</div><p class="mt-2 text-sm"><b>A</b> · Medium · Selected</p></div><div><div class="img h-80 rounded-xl">Version B</div><p class="mt-2 text-sm">B · Medium</p></div><div><div class="img h-80 rounded-xl">Version C</div><p class="mt-2 text-sm">C · Medium</p></div></div>
+      <aside class="bg-surface rounded-xl border border-line p-5 h-fit text-sm space-y-3"><p class="font-display text-xl">Pick your outline</p><p>Prints sharply up to 11×14.</p><button class="w-full h-12 rounded-full bg-primary text-white">Use version A</button><button class="w-full h-11 rounded-full border border-line-strong">Compare side by side</button><p class="text-ink-muted">2 of 3 tries left · <span class="underline text-primary">Try again</span></p></aside>
+    </div>
+  </div></div>
+</section>
+</body>
+</html>

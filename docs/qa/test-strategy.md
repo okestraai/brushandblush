@@ -1,17 +1,19 @@
 # Test strategy
 
-Owner: qa-safety-reviewer · Created 2026-12-13
+Owner: qa-safety-reviewer · Created 2026-12-13 · Fixtures and priorities updated for the MVP 2026-12-13
 
 Companion docs: `edge-cases.md` (what to test), `gate-integrity-plan.md` (how to attack the gate,
 separation and PAY-3), `prd-gaps.md` (assumed defaults where the PRD is unclear).
 
 ## 1. Priorities
 
-1. Gate integrity (zero adult data to a forbidden context, gate plan §2).
-2. Kids/Intimate separation (CAT-7, AGE-10, ANA-3, ANA-4).
-3. PAY-3: zero adult lines reach Stripe.
+1. Privacy and separation (gate plan §1–4, rewritten for the MVP): custom designs private to their owner,
+   unpublished/retired designs never leak, kids/couples separation (CAT-7, ANA-4), signed-URL scope.
+2. Legal hold and safety pipeline for custom uploads (MOD-8..10): nothing converts before scanning; frozen
+   uploads survive everything.
+3. PAY-3 as a regression: zero adult lines reach the payment provider.
 4. Money: integer cents, idempotent webhooks, order snapshots, legal state transitions.
-5. Every Phase 1 edge case in `edge-cases.md` automated by M9.
+5. Every `mvp = yes` edge case in `edge-cases.md` automated by launch.
 
 ## 2. Tooling
 
@@ -21,8 +23,8 @@ separation and PAY-3), `prd-gaps.md` (assumed defaults where the PRD is unclear)
 | Integration | **vitest** + NestJS `Test.createTestingModule` + **supertest**; real PostgreSQL and Redis from `docker compose -f docker-compose.test.yml` (Testcontainers acceptable); Azurite for Blob | Every API route; Prisma queries; caching; webhooks; BullMQ jobs run inline | `apps/api/test/**`, `*.int.spec.ts` |
 | Gate suite | vitest integration, tagged `@gate` | Endpoint inventory, canary leak scanner, differential 404/timing tests, L-01..L-34 | `apps/api/test/gate/**` |
 | PAY-3 suite | vitest integration, tagged `@pay3` | P-01..P-15 against a recording Stripe mock asserting zero calls | `apps/api/test/pay3/**` |
-| E2E | **Playwright** (Chromium + WebKit mobile viewport, iPhone 13 and Pixel 7 profiles for STO-2) against the composed stack with mock providers | Flows: browse, configure, cart, checkout, gate, hide-adult, sign-out/back, downloads; network log for pixels/Referer; leak scanner on every response | `e2e/**` |
-| Crawler | Playwright spider, tagged `@crawl` | Both domains × contexts C0, C1, C5, C6, following links, sitemaps, robots | `e2e/crawl/**` |
+| E2E | **Playwright** (Chromium + WebKit mobile viewport, iPhone 13 and Pixel 7 profiles for STO-2) against the composed stack with mock providers | Flows: browse, configure, cart, checkout, gate, hide-adult, sign-out/back, downloads; network log for pixels/Referer; leak scanner on every response | `test/e2e/**` (own package, own node_modules; see `test/e2e/README.md`) |
+| Crawler | Playwright spider, tagged `@crawl` | Storefront as anon / customer B / kids context, following links, sitemaps, robots, with the leak scanner | `test/e2e/crawl/**` |
 | Contract | zod schemas in `packages/contracts` validated on both sides; a test fails if a response carries fields not in the schema for its context | Over-fetching (L-27) | `packages/contracts/test/**` |
 | Static | ESLint rules: `stripe` import only in `StripePaymentProvider`; `prisma.design.*` only inside `CatalogRepository`; no `@azure/storage-blob` outside `AssetModule`. TS: catalog read signatures require `{ storefront, gateLevel }` with no defaults | Systemic scoping (L-21, P-12) | `packages/config/eslint` |
 | Accessibility | `@axe-core/playwright` on every page type | NFR-3 (incl. neutral alt text on intimate) | `e2e/a11y/**` |
@@ -38,48 +40,42 @@ edge strips in production.
 Test naming: `<EC-/L-/K-/P- id> <requirement IDs> <title>`, e.g.
 `it('L-04 AGE-3 autocomplete never suggests adult titles to C0/C1')`.
 
-## 3. Seeded fixture set (`prisma/seed/qa-fixtures.ts`)
+## 3. Fixtures (rewritten for the MVP, 2026-12-13)
 
-One deterministic seed (`SEED_PROFILE=qa`) used by integration and e2e. It must cover every
-combination below so each gate test is a table-driven loop.
+Two layers, both deterministic and both safe on a reused database (tests never reset a DB; DECISIONS M1):
 
-### 3.1 Designs: rating × storefront × status
+- **Integration (vitest):** `runSeed()` on `brushblush_test` (Couples + Kids, ~30 designs each, owner admin)
+  plus rows each suite creates with a unique prefix and deletes afterwards.
+- **E2E (Playwright, `test/e2e/`):** runs against the live compose stack (web :5180, api :4100, dev DB).
+  `test/e2e/fixtures/` creates per-run data with a run ID (`qa-<runId>`): customers through the public
+  sign-up API (real cookies), staff and canary designs straight through Prisma on the dev DB (staff then
+  enrol TOTP through the API with otplib), and removes what it created in global teardown.
+  Never touches seeded rows.
 
-| Rating | storefront=main | storefront=intimate |
-|--------|-----------------|---------------------|
-| general (couples) | published, retired, draft, in_review, scheduled-future, near-duplicate pair | **must be rejected** by constraint (default per G-35; revisit if the intimate store carries general designs) |
-| kids (each age band 3–5, 6–8, 9–12) | published, retired, draft | **must be rejected** (K-01) |
-| adult_sensual | **must be rejected** | published, retired, draft, in_review |
-| adult_nude | **must be rejected** | published, retired, draft |
-| adult_explicit | **must be rejected** | published, retired, draft |
-| custom (is_custom, general) | owned by user A, B; Phase 2 | n/a |
+### 3.1 Designs
 
-Also: one design in the Sensual category with `adult_explicit` rating (G-26), one main design
-pre-configured to be re-rated in tests (L-09), designs covering every size × orientation ×
-detail level × medium compatibility case, and every pairing.
+| Kind | Couples | Kids (each age band 3–5, 6–8, 9–12) |
+|------|---------|-------------------------------------|
+| published | seed | seed |
+| draft, in_review, scheduled-future, retired | QA canary rows `QACANARY-<status>-<runId>` | QA canary rows |
+| custom (is_custom, general, no collection) | owned by QA customer A (`QACANARY-custom-a-<runId>`) | n/a (custom is general only) |
+| adult_* | **must be rejected** (PAY-3 regression, CHECKs) | **must be rejected** |
 
-Every adult fixture carries canary tokens `QACANARY-<rating>-<n>` in title, description, tags and
-slug, and in image metadata and a known pixel pattern (gate plan §3).
+Also: a design to move Couples↔Kids (EC-MVP-03), designs covering every size × orientation × detail level ×
+medium compatibility case, and every pairing (seed).
 
 ### 3.2 Sessions and accounts
 
-| Fixture | Storefront | Gate | Notes |
-|---------|-----------|------|-------|
-| anon-main | main | 0 | guest cart cookie |
-| user-main | main | n/a | same email as user-int-l2 (G-09 / EC-SS-05) |
-| anon-int | intimate | 0 | |
-| user-int-l0 | intimate | 0 | signed in, no DOB |
-| user-int-l1 | intimate | 1 | DOB ≥ 18 |
-| user-int-l2 | intimate | 2 | AV mock reference stored |
-| user-int-hide | intimate | 2 + `hide_adult` | intimate cart lines |
-| user-int-u18 | intimate | flagged under-18 | |
-| admin-* | admin | n/a | one per role: owner, content manager, reviewer (opted in / out of Intimate), moderator, support agent; 2FA seeded |
+| Fixture | Notes |
+|---------|-------|
+| anon | guest cart cookie |
+| customer-a | owns the custom canary, an upload, a wishlist (shared) and orders |
+| customer-b | the attacker for every C-xx test |
+| staff-* | one per role: owner, content_manager, reviewer, moderator, support; TOTP enrolled through the API |
 
-### 3.3 Region rules (RegionRule)
+### 3.3 Region rules
 
-US states (Phase 1): one each for `block`, `level_1`, `level_2`; `adult_shipping_allowed` true/false
-crossed with those; plus an **unknown** location and a location/shipping pair where each side is
-stricter (EC-AGE-05). Values are fictional test states until legal fills the table.
+Deferred with Intimate. Shipping is US-only in the mock rate table; PO box/military cases stay (EC-CHK-05).
 
 ### 3.4 Commerce
 
@@ -162,7 +158,7 @@ a severity-1 finding is open.
 - [ ] Email templates: neutral names/subjects for intimate, no adult images, no kids+intimate mix (L-22, K-04).
 - [ ] Downloads: EC-DIG-01/02/05/06/07, signed 24-h links, limits, neutral file names (L-29).
 
-### M5 Age gate and discretion (catalog-gate)
+### M5 Age gate and discretion (deferred with Intimate; kept for when it returns)
 - [ ] Full gate suite for C0–C6 incl. EC-AGE-03/04/05/07/08, EC-ACC-04, EC-OPS-05.
 - [ ] Server-side blurred variants only; no reveal URL before tap + gate check (L-14).
 - [ ] SAS: `sr=b`, `sp=r`, `spr=https`, TTL ≤ agreed value; adult storage private, no CDN (L-12, L-13).

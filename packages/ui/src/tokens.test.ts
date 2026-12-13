@@ -33,6 +33,9 @@ const UI_PAIRS: Array<[ColorRole, ColorRole]> = [
   ['focus', 'bg'],
   ['focus', 'surface'],
   ['primary', 'surface'],
+  ['warning', 'surface'], // StarRating filled star (graphic)
+  ['warning', 'bg'],
+  ['line-strong', 'bg'], // StarRating empty star outline, QuantityStepper border
 ];
 
 describe.each(Object.values(themes))('theme $name', (theme) => {

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe · Admin review queue · Brush and Blush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bg:'#FBF6F1',surface:'#FFFFFF','surface-2':'#F4EAE3',ink:'#2A1F2D','ink-muted':'#6B5A66',line:'#E6D9D0','line-strong':'#8A7C85',primary:'#A8324A','primary-hover':'#8E2A3F','primary-soft':'#F2C7B8',accent:'#E8A33D',success:'#3E6B55',warning:'#9A5B00',danger:'#B42318',focus:'#2F5E8A'},fontFamily:{display:['Fraunces','serif'],sans:['"DM Sans"','system-ui','sans-serif']}}}}</script>
+<style>
+.n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:#E8A33D;color:#2A1F2D;font:700 11px/1 'DM Sans',sans-serif;flex:none;box-shadow:0 0 0 2px #fff}
+.img{background:repeating-linear-gradient(45deg,#EFE4DC,#EFE4DC 8px,#F4EAE3 8px,#F4EAE3 16px);display:flex;align-items:center;justify-content:center;color:#6B5A66;font-size:10px;text-align:center;padding:4px}
+.kbd{display:inline-block;border:1px solid #8A7C85;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:11px;font-family:ui-monospace,monospace;background:#fff}
+.tile{background:#fff;border:1px solid #E6D9D0;border-radius:10px;padding:6px;font-size:11px}
+.tile.sel{box-shadow:0 0 0 3px #2F5E8A}
+.chip{display:inline-block;border-radius:999px;padding:0 6px;font-size:10px}
+.lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#6B5A66;margin-bottom:8px}
+.frame{width:1280px;background:#FBF6F1;border:1px solid #E6D9D0;border-radius:12px;overflow:hidden}
+</style>
+</head>
+<body class="bg-[#EDE6E0] text-ink font-sans">
+<header class="bg-ink text-white px-6 py-3 flex items-center gap-4 text-sm">
+  <a href="index.html" class="underline">← All wireframes</a><span class="opacity-70">10 · Admin: review queue + upload moderation · <code>apps/admin</code> · desktop-first · spec <code>../admin.md</code></span>
+</header>
+
+<!-- A GRID + DETAIL -->
+<section class="p-6">
+  <p class="lbl">A · Review queue, grid view with detail panel (ADM-3, SEED-7)</p>
+  <div class="overflow-x-auto"><div class="frame">
+    <div class="h-12 bg-ink text-white flex items-center px-4 gap-4 text-sm"><span class="font-display">Brush and Blush · Admin</span><span class="chip bg-[#FFF6E5] text-warning font-bold">Staging</span><span class="ml-auto">Dana · Reviewer</span><span class="underline">Sign out</span></div>
+    <div class="grid grid-cols-[200px_1fr_400px]">
+      <nav class="bg-surface border-r border-line p-3 text-sm space-y-1 min-h-[640px]">
+        <a class="block px-3 py-2 rounded-lg bg-primary-soft font-medium">Review queue <span class="float-right chip bg-ink text-white">412</span></a>
+        <a class="block px-3 py-2 rounded-lg">Catalog</a>
+        <p class="text-xs text-ink-muted px-3 pt-3">Only areas for your role are listed (ADM-1) <span class="n">1</span></p>
+      </nav>
+      <main class="p-4">
+        <div class="flex flex-wrap gap-2 items-center text-sm">
+          <span class="h-9 px-3 rounded-lg border border-line-strong flex items-center bg-white">Collection: Kids ▾</span>
+          <span class="h-9 px-3 rounded-lg border border-line-strong flex items-center bg-white">Category: Dinosaurs ▾</span>
+          <span class="h-9 px-3 rounded-lg border border-line-strong flex items-center bg-white">Stage: Needs first ▾</span>
+          <span class="h-9 px-3 rounded-lg border border-line-strong flex items-center bg-white">Checks: Passed ▾</span>
+          <span class="text-ink-muted">96 waiting</span>
+          <span class="ml-auto text-xs text-ink-muted">Grid <span class="kbd">v</span> · Shortcuts <span class="kbd">?</span> <span class="n">2</span></span>
+        </div>
+        <div class="mt-3 grid grid-cols-6 gap-3">
+          <div class="tile sel"><div class="img aspect-[4/5] rounded">preview</div><p class="font-medium mt-1 truncate">Stego picnic</p><p><span class="chip bg-surface-2">Kids 6–8</span> <span class="text-success">✓ Passed</span></p><p class="text-ink-muted">0 of 2 approvals</p></div>
+          <div class="tile"><div class="img aspect-[4/5] rounded">preview</div><p class="font-medium mt-1 truncate">T-rex tea party</p><p><span class="chip bg-surface-2">Kids 3–5</span> <span class="text-success">✓ Passed</span></p><p class="text-ink-muted">0 of 2 approvals</p></div>
+          <div class="tile" style="background:#FDF0EC"><div class="img aspect-[4/5] rounded relative">preview<span class="absolute top-1 left-1 w-5 h-5 bg-primary text-white rounded text-xs">✓</span></div><p class="font-medium mt-1 truncate">Volcano walk</p><p><span class="chip bg-surface-2">Kids 6–8</span> <span class="text-warning">⚑ 1 flag</span></p><p class="text-ink-muted">multi-selected (x)</p></div>
+          <div class="tile"><div class="img aspect-[4/5] rounded">preview</div><p class="font-medium mt-1 truncate">Egg hunt</p><p><span class="chip bg-surface-2">Kids 3–5</span> <span class="text-success">✓ Passed</span></p></div>
+          <div class="tile"><div class="img aspect-[4/5] rounded">preview</div><p class="font-medium mt-1 truncate">Ptero kite</p><p><span class="chip bg-surface-2">Kids 9–12</span> <span class="text-success">✓ Passed</span></p></div>
+          <div class="tile"><div class="img aspect-[4/5] rounded">Preview unavailable</div><p class="font-medium mt-1 truncate">Fossil dig</p><p class="text-ink-muted">Reload · can't approve unseen</p></div>
+          <div class="tile"><div class="img aspect-[4/5] rounded">preview</div><p class="font-medium mt-1">…</p></div><div class="tile"><div class="img aspect-[4/5] rounded">preview</div><p class="font-medium mt-1">…</p></div><div class="tile"><div class="img aspect-[4/5] rounded">preview</div><p class="font-medium mt-1">…</p></div><div class="tile"><div class="img aspect-[4/5] rounded">preview</div><p class="font-medium mt-1">…</p></div><div class="tile"><div class="img aspect-[4/5] rounded">preview</div><p class="font-medium mt-1">…</p></div><div class="tile"><div class="img aspect-[4/5] rounded">preview</div><p class="font-medium mt-1">…</p></div>
+        </div>
+        <div class="mt-4 sticky bottom-0 bg-surface border border-line rounded-xl p-3 flex items-center gap-3 text-sm"><span class="n">3</span><button class="h-10 px-4 rounded-full bg-primary text-white">Approve all that passed checks (88)</button><span class="text-ink-muted">Starts a sample check of 10. Kids designs count as first approval only.</span><span class="ml-auto">1 selected · <button class="underline">Reject selected <span class="kbd">⇧R</span></button></span></div>
+      </main>
+      <aside class="bg-surface border-l border-line p-4 text-sm space-y-3">
+        <div class="flex items-center justify-between"><p class="font-display text-lg">Stego picnic</p><button class="underline text-xs">Side by side <span class="kbd">z</span></button></div>
+        <div class="grid grid-cols-2 gap-2"><div class="img h-40 rounded">master (vector render)</div><div class="img h-40 rounded">coloured example</div></div>
+        <p class="text-xs text-ink-muted">Synced zoom <span class="kbd">+</span><span class="kbd">-</span><span class="kbd">0</span> · 100% · Show check flags <span class="n">4</span></p>
+        <div><p class="font-medium">Checks</p><ul class="text-xs space-y-0.5"><li>✓ Closed regions: passed</li><li>✓ Line weight: passed at 5×7–16×20</li><li>✓ Stray marks: none</li><li>✓ Hands and faces: no flag</li></ul></div>
+        <div class="grid grid-cols-2 gap-2"><label class="text-xs">Rating (proposed: Kids 6–8)<select class="w-full h-9 border border-line-strong rounded"><option>Kids 6–8</option></select></label><label class="text-xs">Age band<select class="w-full h-9 border border-line-strong rounded"><option>6–8</option></select></label></div>
+        <div class="text-xs"><p class="font-medium text-sm">Tags</p><span class="chip bg-surface-2">dinosaur</span> <span class="chip bg-surface-2">picnic</span> <span class="chip border border-line-strong">+ add <span class="kbd">t</span></span></div>
+        <details class="text-xs"><summary class="min-h-[32px] flex items-center">Prompt and model (MOD-5)</summary><p class="text-ink-muted">read-only</p></details>
+        <p class="text-xs text-ink-muted">Approvals: none yet · Kids need 2 different reviewers (MOD-6)</p>
+        <div class="flex gap-2 pt-2 border-t border-line"><button class="flex-1 h-10 rounded-full bg-primary text-white">Approve <span class="kbd">a</span></button><button class="h-10 px-3 rounded-full border border-danger text-danger">Reject <span class="kbd">r</span></button><button class="h-10 px-3 rounded-full border border-line-strong">Send back <span class="kbd">s</span></button></div>
+        <div class="rounded-lg bg-ink text-white p-2 text-xs flex justify-between">Approved “T-rex tea party”. Logged in 10 s.<button class="underline">Undo (u)</button></div>
+      </aside>
+    </div>
+  </div></div>
+</section>
+
+<!-- B SAMPLE + CONFIRM -->
+<section class="px-6 pb-6 flex flex-wrap gap-6 items-start">
+  <div>
+    <p class="lbl">B · Sample check, one at a time (SEED-7)</p>
+    <div class="w-[620px] bg-surface rounded-xl border border-line p-4 text-sm">
+      <div class="flex items-center justify-between"><p class="font-medium">Sample check: 3 of 10 <span class="n">5</span></p><div class="w-40 h-2 bg-surface-2 rounded"><div class="h-2 bg-primary rounded w-[30%]"></div></div></div>
+      <p class="text-xs text-ink-muted">Look at each one before approving the rest.</p>
+      <div class="mt-3 grid grid-cols-2 gap-3"><div class="img h-64 rounded">master, 100% zoom</div><div class="img h-64 rounded">coloured</div></div>
+      <div class="mt-3 flex gap-2"><button class="h-10 px-5 rounded-full bg-primary text-white">Approve <span class="kbd">a</span></button><button class="h-10 px-4 rounded-full border border-danger text-danger">Reject <span class="kbd">r</span></button><button class="h-10 px-4 rounded-full border border-line-strong">Send back <span class="kbd">s</span></button></div>
+      <div class="mt-3 rounded-lg border-2 border-warning bg-[#FFF6E5] p-3 text-xs" role="alert"><b>If any sample is rejected:</b> “You rejected 1 of 10 in the sample, so bulk approval is off for this batch. Review the rest one by one, or take a new sample.” <u>Review one by one</u> · <u>New sample</u></div>
+    </div>
+  </div>
+  <div>
+    <p class="lbl">C · Confirm bulk approval</p>
+    <div class="w-[440px] bg-surface rounded-2xl border border-line shadow-lg p-5 text-sm" role="dialog" aria-labelledby="bt">
+      <p id="bt" class="font-display text-xl">Approve 78 more designs? <span class="n">6</span></p>
+      <p class="mt-2">They all passed automated checks, and you approved all 10 in the sample.</p>
+      <p class="mt-2">General designs will be approved. <b>Kids designs (78) count as the first approval only</b>; a second reviewer must still approve each one.</p>
+      <div class="mt-4 flex gap-2 justify-end"><button class="h-10 px-4 rounded-full border border-line-strong">Cancel</button><button class="h-10 px-4 rounded-full bg-primary text-white">Approve 78</button></div>
+      <p class="mt-3 text-xs text-ink-muted">Result toast: “Approved 0. 78 kids designs now need a second reviewer. 0 skipped. Logged.”</p>
+    </div>
+  </div>
+  <div>
+    <p class="lbl">D · Second review, locked for first approver (MOD-6)</p>
+    <div class="w-[360px] bg-surface rounded-xl border border-line p-4 text-sm">
+      <div class="img h-48 rounded">Stego picnic</div>
+      <p class="mt-2"><span class="chip bg-[#EEF3F8]">1 of 2 approvals</span> First: <b>you</b> (bulk), 10:42</p>
+      <div class="mt-2 rounded-lg bg-surface-2 p-2 text-xs">Kids checklist: No weapons, frightening imagery or brand characters · Washable media only · Age band fits the detail <span class="n">7</span></div>
+      <button class="mt-3 w-full h-10 rounded-full bg-line text-ink-muted" aria-disabled="true">Approve</button>
+      <p class="text-xs text-ink-muted mt-1">You approved this. Needs a different reviewer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- E UPLOAD MODERATION -->
+<section class="px-6 pb-6">
+  <p class="lbl">E · Upload moderation case (ADM-8, MOD-13, MOD-14, MOD-10)</p>
+  <div class="overflow-x-auto"><div class="frame">
+    <div class="h-12 bg-ink text-white flex items-center px-4 gap-4 text-sm"><span class="font-display">Brush and Blush · Admin</span><span class="chip bg-[#FDECEA] text-danger font-bold">Production</span><span class="ml-auto">Sam · Moderator</span></div>
+    <div class="grid grid-cols-[420px_1fr]">
+      <div class="p-4 border-r border-line bg-surface text-sm">
+        <p class="font-medium mb-2">Uploads waiting · 3 <span class="n">8</span></p>
+        <table class="w-full text-xs"><thead class="text-ink-muted text-left"><tr><th class="py-1">Age</th><th>Reason</th><th>Status</th></tr></thead><tbody>
+          <tr class="border-t border-line bg-[#EEF3F8]"><td class="py-2"><span class="text-danger font-medium">23 h · due in 1 h</span></td><td>Classifier unsure: skin exposure</td><td>In review · you</td></tr>
+          <tr class="border-t border-line"><td class="py-2 text-warning">20 h</td><td>Possible public figure</td><td>Open</td></tr>
+          <tr class="border-t border-line"><td class="py-2">3 h</td><td>Outline re-scan unsure (MOD-11)</td><td>Open</td></tr>
+        </tbody></table>
+        <p class="text-xs text-ink-muted mt-2">No thumbnails in the list. Opening assigns the case.</p>
+      </div>
+      <div class="p-4 text-sm space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="h-64 rounded-xl bg-surface-2 border-2 border-dashed border-line-strong flex flex-col items-center justify-center text-center p-4"><p class="font-medium">Photo hidden</p><p class="text-xs text-ink-muted">Viewing this photo is logged (MOD-14).</p><button class="mt-2 h-10 px-4 rounded-full border border-line-strong">Show photo</button><p class="text-xs text-ink-muted mt-1">Then blurred until “Reveal fully” · Hide · no download · URL ≤ 5 min <span class="n">9</span></p></div>
+          <div class="img h-64 rounded-xl">generated outline (if any), ImageCompare</div>
+        </div>
+        <div class="text-xs grid grid-cols-3 gap-2"><p><b>Consent accepted</b><br>13 Dec, 09:14 (MOD-12)</p><p><b>Account</b><br>Joined 2 days ago · 1 earlier refusal</p><p><b>Signals</b><br>nudity: low–medium · face count: 2</p></div>
+        <div class="flex flex-wrap gap-2 items-center"><button class="h-10 px-5 rounded-full bg-primary text-white">Approve <span class="kbd">a</span></button><button class="h-10 px-4 rounded-full border border-line-strong">Refuse… <span class="kbd">r</span></button><button class="h-10 px-4 rounded-full border border-line-strong">Escalate <span class="kbd">e</span></button><button class="ml-auto h-10 px-4 rounded-full bg-danger text-white">Report suspected child abuse <span class="n">10</span></button></div>
+        <p class="text-xs text-ink-muted">Refuse reasons map to customer codes: policy · public_figure · logo_or_character · artwork · no_subject · too_small (flows/custom.md §6).</p>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="px-6 pb-12">
+  <div class="max-w-6xl bg-surface rounded-xl p-5 text-sm border border-line grid md:grid-cols-2 gap-x-8 gap-y-3">
+    <h2 class="font-display text-xl md:col-span-2">Notes</h2>
+    <div class="flex gap-3"><span class="n">1</span><p>Nav from <code>areasForRole</code>; hidden areas are absent. Counts badge; warning tone when the oldest upload passes 20 business hours. Environment chip always visible.</p></div>
+    <div class="flex gap-3"><span class="n">2</span><p>Full shortcut table in admin.md §2.2. Shortcuts ignore text inputs; every one has a button; single-key shortcuts can be switched off (WCAG 2.1.4). Selection ring is focus blue, never rose.</p></div>
+    <div class="flex gap-3"><span class="n">3</span><p>Bulk bar only for one collection/category with “Checks: Passed”. Count in the label.</p></div>
+    <div class="flex gap-3"><span class="n">4</span><p><code>ImageCompare</code>: synced zoom/pan, 100% view, check-flag overlay (MOD-2). Rating change logged (MOD-3); kids ↔ general needs a category.</p></div>
+    <div class="flex gap-3"><span class="n">5</span><p>Sample size = <code>REVIEW_BULK_SAMPLE_SIZE</code> (10). Any reject in the sample turns bulk off (zero tolerance, owner may tune).</p></div>
+    <div class="flex gap-3"><span class="n">6</span><p>Confirm states the kids rule (G-15): bulk is only the first approval. No undo after confirm.</p></div>
+    <div class="flex gap-3"><span class="n">7</span><p>Second review is always one at a time; locked for the first approver with the reason shown (API enforces too).</p></div>
+    <div class="flex gap-3"><span class="n">8</span><p>Moderators only, separate from catalog review (ADM-8). Due clock vs MOD-13's one business day.</p></div>
+    <div class="flex gap-3"><span class="n">9</span><p>Two-step reveal, each view audit-logged (MOD-14). Hash-matched uploads never appear here (MOD-10).</p></div>
+    <div class="flex gap-3"><span class="n">10</span><p>Report suspected child abuse: confirm dialog, photo hidden from everyone permanently, account frozen, legal procedure; nothing deletable.</p></div>
+  </div>
+</section>
+</body>
+</html>

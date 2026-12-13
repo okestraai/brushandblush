@@ -1,10 +1,17 @@
-# Brand directions
+# Brand
 
-Status: proposal for the owner (PRD open question "product name and brand tone").
-"Brush & Blush" is a working name. Both directions run on the same token set in
-`packages/ui/src/tokens.ts`, so picking one (or changing it later) is a token swap, not a rebuild.
+Status: **final.** Name: **Brush and Blush** (owner decision, DECISIONS 2026-12-13). Brand: **Direction A, "Sunday
+Studio"**, the mature direction (owner decision, DECISIONS 2026-12-13). It is the default `main` theme in
+`packages/ui/src/tokens.ts`. Kids pages use the same brand with brighter accents from the A palette (`kids` theme, see
+"Kids pages" below). Direction B "Bright Linework" was rejected (it reads as a kids' craft brand) and is kept below
+only as a record; its tokens were removed.
 
-## What any direction must do
+**Writing the name.** Always "Brush and Blush" in full, with "and" spelled out: page titles
+(`{Page} · Brush and Blush`), email sender ("Brush and Blush"), metadata, alt text, legal pages. Never "&", never
+"B&B" or "BnB" (reads as bed and breakfast). On a 390 px top bar the wordmark sets at 18 px Fraunces and fits beside
+three 44 px icons; below 360 px it drops to 16 px rather than abbreviating.
+
+## What the brand must do
 
 - Lead with couples (PRD §2): warm, date-night, a keepsake at the end.
 - Still feel safe for a parent buying a kids pack on the same site (PRD §17 "kids and adult under one brand").
@@ -19,7 +26,7 @@ Status: proposal for the owner (PRD open question "product name and brand tone")
 
 ---
 
-## Direction A — "Sunday Studio" (recommended)
+## Direction A — "Sunday Studio" (chosen)
 
 Warm, a little romantic, paper-and-pigment. Feels like a well-made stationery brand that
 happens to sell date nights. Rose and cream with a deep aubergine ink.
@@ -86,7 +93,9 @@ We talk about the evening, not the product.
 
 ---
 
-## Direction B — "Bright Linework"
+## Rejected alternative: Direction B — "Bright Linework"
+
+> Rejected by the owner on 2026-12-13 in favour of A. Not in the tokens; do not use. Kept for the record.
 
 Crisp, modern, playful maker-brand. Clean white, confident cobalt, coral and sunflower pops.
 Reads younger and more "craft kit", closer to a design-forward DIY brand.
@@ -134,7 +143,7 @@ Upbeat, direct, a bit cheeky. Exclamation marks rationed to one per page.
 
 ---
 
-## Recommendation: Direction A, "Sunday Studio"
+## Why A (the reasoning behind the owner's choice)
 
 1. **Couples-first without excluding parents.** Rose and cream says "date night" and "keepsake";
    it still sits comfortably beside a dinosaur colouring pack. B reads as a kids' craft brand first,
@@ -143,11 +152,27 @@ Upbeat, direct, a bit cheeky. Exclamation marks rationed to one per page.
    which supports the frame upsell (RET-1), gifting and filmable unboxing (GRO-1).
 3. **Room to grow.** A is warm-light, so a future warm-dark theme (see the deferred Intimate section)
    would read as clearly different, while B's look would have to be reworked.
-4. **Name fit.** "Brush & Blush" already leans this way. If the owner renames, A survives
-   most warm names; B wants a punchier, more playful name.
+4. **Name fit.** "Brush and Blush" (confirmed) leans this way: soft, paper-and-pigment, two people. B would
+   want a punchier, more playful name than the one the owner chose.
 
-Kids pages keep Direction A's tokens but swap in the kids illustration set and the `accent`
-(marigold) more often. No separate kids theme is needed for v1.
+## Kids pages: Sunday Studio with brighter accents
+
+Kids pages (`/kids/*`, kids design pages, kids group packs, the kids group on wishlists) set
+`data-theme="kids"` on their page wrapper. Same fonts, ink, rosewood actions and copy voice; only fills and
+accents brighten, all drawn from the A palette:
+
+| Token | Main | Kids | Note |
+|---|---|---|---|
+| `bg` | Cream paper `#FBF6F1` | Morning paper `#FFFAF2` | lighter, sunnier page |
+| `surface-2` | Oat `#F4EAE3` | Marigold wash `#FCEFD6` | panels, skeletons |
+| `primary-soft` | Blush `#F2C7B8` | Marigold soft `#FCDCA8` | selected-card fill (ink on it ≥ 4.5:1) |
+| `accent` | Marigold `#E8A33D` | Bright marigold `#F2A93B` | illustration, highlight borders |
+| `line` | Linen `#E6D9D0` | `#F0E0C8` | decorative only |
+| radius card / sheet | 12 / 20 px | 16 / 24 px | a little rounder |
+
+Everything else (ink, ink-muted, primary, status colours, focus) is identical, and the AA contrast tests run on both
+themes. Kids illustrations use the marigold, sage and lake-blue line colours; no rose-heavy romance imagery.
+Copy stays warm but plain ("Little artists", "washable", "ages 6–8"); no date-night language on kids pages.
 
 ---
 
@@ -162,7 +187,7 @@ re-skinned by a third theme added to `tokens.ts` if and when Intimate returns.
 
 **Working name:** none chosen ("[Sister brand]"). Name criteria: no sexual word in the
 name or domain (it appears on card statements, email senders and browser history), nothing that
-references "Brush & Blush", two syllables, works as a neutral sender name like "[Name] Studio".
+references "Brush and Blush", two syllables, works as a neutral sender name like "[Name] Studio".
 
 ### Direction: "After Hours" — warm dark, quiet, grown-up
 
@@ -212,5 +237,5 @@ references "Brush & Blush", two syllables, works as a neutral sender name like "
 Only via a single text-only link, no image, no colour emphasis: **"18+ collection (separate site)"** in the
 home page's lower section and the footer, never on any `/kids` page (AGE-10) and never in emails
 sent to kids-segment customers. It opens an interstitial (`/leaving-for-18`) that says
-"You're leaving Brush & Blush for our adults-only sister site." with *Continue* and *Stay here*. The link
+"You're leaving Brush and Blush for our adults-only sister site." with *Continue* and *Stay here*. The link
 is behind a setting (`main.sisterLinkEnabled`) so the owner can remove it entirely.

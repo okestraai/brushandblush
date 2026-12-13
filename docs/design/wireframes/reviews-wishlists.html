@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe · Reviews and wishlists · Brush and Blush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bg:'#FBF6F1',surface:'#FFFFFF','surface-2':'#F4EAE3',ink:'#2A1F2D','ink-muted':'#6B5A66',line:'#E6D9D0','line-strong':'#8A7C85',primary:'#A8324A','primary-hover':'#8E2A3F','primary-soft':'#F2C7B8',accent:'#E8A33D',success:'#3E6B55',warning:'#9A5B00',danger:'#B42318',focus:'#2F5E8A'},fontFamily:{display:['Fraunces','serif'],sans:['"DM Sans"','system-ui','sans-serif']}}}}</script>
+<style>
+.n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:#E8A33D;color:#2A1F2D;font:700 11px/1 'DM Sans',sans-serif;flex:none;box-shadow:0 0 0 2px #fff}
+.img{background:repeating-linear-gradient(45deg,#EFE4DC,#EFE4DC 8px,#F4EAE3 8px,#F4EAE3 16px);display:flex;align-items:center;justify-content:center;color:#6B5A66;font-size:10px;text-align:center;padding:4px}
+.phone{width:360px;border:10px solid #2A1F2D;border-radius:36px;overflow:hidden;background:#FBF6F1}
+.screen{height:720px;overflow-y:auto;position:relative;display:flex;flex-direction:column}
+.bar{position:sticky;top:0;z-index:10;background:rgba(251,246,241,.95);border-bottom:1px solid #E6D9D0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.bottom{margin-top:auto;position:sticky;bottom:0;background:#fff;border-top:1px solid #E6D9D0;padding:12px 16px}
+.star{color:#9A5B00}
+.lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#6B5A66;margin-bottom:8px}
+.heart{position:absolute;top:4px;right:4px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.9);border-radius:999px}
+</style>
+</head>
+<body class="bg-[#EDE6E0] text-ink font-sans">
+<header class="bg-ink text-white px-6 py-3 flex items-center gap-4 text-sm">
+  <a href="index.html" class="underline">← All wireframes</a><span class="opacity-70">9 · Reviews (CAT-10) and wishlists (CAT-9) · spec <code>../flows/reviews-and-wishlists.md</code></span>
+</header>
+
+<section class="p-6 flex flex-wrap gap-8 items-start">
+
+  <!-- R1 design page reviews -->
+  <div><p class="lbl">R1 · Design page, reviews section</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Brush and Blush</span><button class="w-11 h-11">👜</button></div>
+    <div class="px-4 pt-3">
+      <div class="flex items-start justify-between"><h1 class="font-display text-2xl">Sunset pier walk</h1><button class="w-11 h-11 rounded-full border border-line-strong" aria-label="Save to wishlist" aria-pressed="false">♡</button></div>
+      <a class="text-sm"><span class="star">★★★★★</span> 4.6 · <span class="underline">38 reviews</span> <span class="n">1</span></a>
+      <p class="text-xs text-ink-muted mt-1">… gallery and configurator above …</p>
+      <h2 class="font-display text-xl mt-5">Reviews <span class="n">2</span></h2>
+      <div class="flex gap-4 items-center mt-2"><div><p class="font-display text-4xl">4.6</p><p class="star text-sm" aria-label="4.6 out of 5 stars">★★★★★</p><p class="text-xs text-ink-muted">38 reviews</p></div>
+        <div class="flex-1 text-xs space-y-1"><div class="flex gap-2 items-center"><span class="w-12">5 stars</span><div class="flex-1 h-2 bg-surface-2 rounded"><div class="h-2 bg-ink rounded w-4/5"></div></div><span>29</span></div><div class="flex gap-2 items-center"><span class="w-12">4 stars</span><div class="flex-1 h-2 bg-surface-2 rounded"><div class="h-2 bg-ink rounded w-1/5"></div></div><span>6</span></div><div class="flex gap-2 items-center"><span class="w-12">3 stars</span><div class="flex-1 h-2 bg-surface-2 rounded"><div class="h-2 bg-ink rounded w-[5%]"></div></div><span>2</span></div><div class="flex gap-2 items-center"><span class="w-12">2 stars</span><div class="flex-1 h-2 bg-surface-2 rounded"></div><span>0</span></div><div class="flex gap-2 items-center"><span class="w-12">1 star</span><div class="flex-1 h-2 bg-surface-2 rounded"><div class="h-2 bg-ink rounded w-[3%]"></div></div><span>1</span></div></div></div>
+      <div class="flex gap-2 mt-3 overflow-x-auto"><div class="img w-20 h-20 rounded flex-none">finished piece</div><div class="img w-20 h-20 rounded flex-none">finished</div><div class="img w-20 h-20 rounded flex-none">finished</div><div class="img w-20 h-20 rounded flex-none">+12</div></div>
+      <div class="mt-3 bg-surface rounded-xl border-2 border-dashed border-focus p-3 text-sm"><div class="flex justify-between"><span class="star">★★★★★</span><span class="text-xs bg-[#EEF3F8] text-ink rounded-full px-2">Being checked</span></div><p class="font-medium">Our first anniversary piece</p><p class="text-xs text-ink-muted">Only you can see this until it's checked. <span class="n">3</span></p></div>
+      <div class="mt-3 bg-surface rounded-xl border border-line p-3 text-sm"><div class="flex justify-between"><span class="star">★★★★★</span><span class="text-xs bg-[#E7F0EA] text-success rounded-full px-2">✓ Bought this kit</span></div><p class="font-medium">Perfect rainy Sunday</p><p class="text-ink-muted line-clamp-3">The paper held the watercolour really well, no buckling. Took us about two hours with a playlist on…</p><button class="text-primary underline text-xs min-h-[44px]">Read more</button><p class="text-xs text-ink-muted">Jamie R. · November 2026</p></div>
+      <div class="flex gap-2 mt-3 mb-4"><button class="flex-1 h-11 rounded-full border border-line-strong text-sm">See all 38 reviews</button><button class="flex-1 h-11 rounded-full border border-line-strong text-sm">Write a review</button></div>
+    </div>
+    <div class="bottom flex items-center gap-3"><div><p class="font-display text-2xl leading-none">$48</p></div><button class="flex-1 h-14 rounded-full bg-primary text-white font-medium">Add to cart</button></div>
+  </div></div></div>
+
+  <!-- R2 write review -->
+  <div><p class="lbl">R2 · Write a review (Sheet)</p>
+  <div class="phone"><div class="screen bg-[#7a6f74]">
+    <div class="mt-8 bg-surface rounded-t-2xl flex-1 flex flex-col">
+      <div class="flex items-center justify-between px-4 h-14 border-b border-line"><p class="font-display text-lg">Review Sunset pier walk</p><button class="w-11 h-11" aria-label="Close">✕</button></div>
+      <div class="px-4 py-3 space-y-3 text-sm">
+        <fieldset><legend class="font-medium">Your rating <span class="n">4</span></legend><div class="flex gap-1 mt-1 text-3xl star"><span>★</span><span>★</span><span>★</span><span>★</span><span class="text-line-strong">☆</span></div><p class="text-xs">4 stars: Liked it</p></fieldset>
+        <div><label class="font-medium">Title <span class="text-ink-muted font-normal">(optional)</span></label><input class="w-full h-11 border border-line-strong rounded-lg px-3 text-base" placeholder="Our first anniversary piece"></div>
+        <div><label class="font-medium">Review <span class="text-ink-muted font-normal">(optional)</span></label><textarea rows="3" class="w-full border border-line-strong rounded-lg p-2 text-base" placeholder="How did the evening go? How was the paper with your paints?"></textarea></div>
+        <div><p class="font-medium">Photos <span class="text-ink-muted font-normal">(up to 4)</span> <span class="n">5</span></p><p class="text-xs text-ink-muted">Photos of your finished piece only, please. No faces. JPEG, PNG or WebP, up to 8 MB each.</p>
+          <div class="flex gap-2 mt-2"><div class="relative img w-16 h-16 rounded">photo<button class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-ink text-white text-xs" aria-label="Remove photo 1">✕</button></div><button class="w-16 h-16 rounded border-2 border-dashed border-line-strong text-2xl" aria-label="Add photos">+</button></div>
+          <p class="mt-2 text-xs text-danger" role="alert">One of the photos can't be used. Please share a photo of the finished piece only.</p></div>
+        <p class="text-xs text-ink-muted rounded bg-surface-2 p-2">Reviews are checked by our team before they appear, usually within 2 business days.</p>
+      </div>
+      <div class="bottom"><button class="w-full h-14 rounded-full bg-primary text-white font-medium">Post review</button></div>
+    </div>
+  </div></div></div>
+
+  <!-- W1 wishlist -->
+  <div><p class="lbl">W1 · <code>/wishlist</code> with share on</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">‹</button><span class="font-display text-lg">Wishlist</span><button class="w-11 h-11">👜</button></div>
+    <div class="px-4 pt-3">
+      <h1 class="font-display text-2xl">Your wishlist <span class="text-ink-muted text-base font-sans">· 5</span></h1>
+      <div class="mt-3 rounded-xl bg-surface-2 p-3 text-sm"><p class="font-medium">Picking together? <span class="n">6</span></p><div class="mt-2 flex gap-2"><input readonly class="flex-1 h-11 rounded-lg border border-line-strong px-2 text-xs bg-white" value="brushandblush.example/wishlist/shared/k3f9…"><button class="h-11 px-3 rounded-full bg-ink text-white text-sm">Copy link</button></div><p class="text-xs text-ink-muted mt-1">Anyone with the link can see this list, not your account or orders.</p><button class="text-xs underline min-h-[44px]">Turn off link</button></div>
+      <p class="mt-4 font-medium text-sm">For two and groups <span class="n">7</span></p>
+      <div class="mt-2 grid grid-cols-2 gap-3 text-sm"><div><div class="relative img aspect-[4/5] rounded-xl">tile<span class="heart" aria-label="Saved to wishlist" aria-pressed="true">♥</span></div><p class="mt-1 font-medium">Sunset pier walk</p><p class="text-ink-muted">from $5</p></div><div><div class="relative img aspect-[4/5] rounded-xl">tile<span class="heart">♥</span></div><p class="mt-1 font-medium">Kitchen slow dance</p><p class="text-ink-muted">from $5</p></div></div>
+      <p class="mt-4 font-medium text-sm">For little artists</p>
+      <div class="mt-2 grid grid-cols-2 gap-3 text-sm"><div><div class="relative img aspect-[4/5] rounded-xl">kids tile<span class="heart">♥</span></div><p class="mt-1 font-medium">Rocket picnic</p><p class="text-ink-muted">from $5</p></div></div>
+      <p class="mt-3 text-xs text-ink-muted mb-4">1 saved design is no longer available.</p>
+    </div>
+  </div></div></div>
+
+  <!-- W2 shared -->
+  <div><p class="lbl">W2 · Shared link <code>/wishlist/shared/:token</code></p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><button class="w-11 h-11">☰</button><span class="font-display text-lg">Brush and Blush</span><button class="w-11 h-11">👜</button></div>
+    <div class="px-4 pt-4">
+      <h1 class="font-display text-2xl">Sam's wishlist <span class="n">8</span></h1><p class="text-sm text-ink-muted">Saved on Brush and Blush.</p>
+      <p class="mt-4 font-medium text-sm">For two and groups</p>
+      <div class="mt-2 grid grid-cols-2 gap-3 text-sm"><div><div class="img aspect-[4/5] rounded-xl">tile</div><p class="mt-1 font-medium">Sunset pier walk</p><p class="text-ink-muted">from $5</p><button class="text-xs text-primary underline min-h-[44px]">Save to my wishlist</button></div><div><div class="img aspect-[4/5] rounded-xl">tile</div><p class="mt-1 font-medium">Kitchen slow dance</p><p class="text-ink-muted">from $5</p></div></div>
+      <div class="mt-6 rounded-xl border border-line bg-surface p-4 text-sm"><p class="lbl">Revoked / unknown token</p><p class="font-display text-lg">This wishlist link isn't active.</p><p class="text-ink-muted">Ask for a new link.</p><button class="mt-2 h-11 px-4 rounded-full bg-primary text-white">Browse couples</button></div>
+    </div>
+  </div></div></div>
+
+  <aside class="w-[380px] bg-surface rounded-xl p-5 text-sm space-y-3 border border-line">
+    <h2 class="font-display text-xl">Notes</h2>
+    <div class="flex gap-3"><span class="n">1</span><p>Summary link under the title only when count &gt; 0. <code>StarRating</code> display has a text equivalent (“4.6 out of 5 stars”). Star colour is warning-brown <code>#9A5B00</code> (AA on white) and always paired with the number.</p></div>
+    <div class="flex gap-3"><span class="n">2</span><p>Distribution rows carry the count as text; bars are decorative. Photos are signed URLs; gallery <code>Sheet</code> on tap. First 3 reviews, photos first. Section errors never block buying.</p></div>
+    <div class="flex gap-3"><span class="n">3</span><p>Author's own pending review shows with <b>Being checked</b> (only to them). Rejected → hidden here, reason + Edit in <code>/account/reviews</code>.</p></div>
+    <div class="flex gap-3"><span class="n">4</span><p><code>StarRating</code> input = 5 radios, arrow keys move; visible text label of the chosen value. Required.</p></div>
+    <div class="flex gap-3"><span class="n">5</span><p><code>FileDrop multiple max=4</code>, limits from <code>REVIEW_LIMITS</code>; shown only when the API enables review photos (off in production until vendors are live). <b>Kids designs: text only, no Photos field</b> (G-39). <code>photo_refused</code> doesn’t single out a thumbnail.</p></div>
+    <div class="flex gap-3"><span class="n">6</span><p>Share off → “Create a share link”. Copy + native share on mobile; Turn off rotates the token after a confirm sheet.</p></div>
+    <div class="flex gap-3"><span class="n">7</span><p>Two groups from <code>WishlistDto.couples</code> / <code>.kids</code>, never one mixed grid (CAT-7). Unavailable count without titles. Heart <code>IconButton pressed</code>, 44 px, undo toast on remove.</p></div>
+    <div class="flex gap-3"><span class="n">8</span><p>Shared page: read-only, <code>noindex</code>, generic OG card, first name only. Signed-in viewers can save to their own list.</p></div>
+  </aside>
+</section>
+
+<section class="px-6 pb-12">
+  <p class="lbl">States (STO-5)</p>
+  <div class="grid md:grid-cols-4 gap-4 max-w-6xl text-sm">
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted mb-2">Reviews · empty</p><p>No reviews yet. Made this one?</p><button class="mt-2 h-11 px-4 rounded-full border border-line-strong">Be the first to review it</button></div>
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted mb-2">Reviews · loading / error</p><div class="h-3 bg-surface-2 rounded w-3/4"></div><div class="h-3 bg-surface-2 rounded w-1/2 mt-2"></div><p class="mt-3">Reviews didn't load. <span class="underline text-primary">Try again</span></p></div>
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted mb-2">Wishlist · empty</p><p class="font-display text-lg">♡ Nothing saved yet</p><p class="text-ink-muted">Tap the heart on any design to keep it here.</p><button class="mt-2 h-11 px-4 rounded-full bg-primary text-white">Browse couples</button></div>
+    <div class="bg-surface rounded-xl border border-line p-4"><p class="text-xs font-bold text-ink-muted mb-2">Heart · guest</p><p>Sign-in <code>Sheet</code>: “Sign in to save designs”. After sign-in the design is saved; toast “Saved to your wishlist.” <i>View</i>.</p></div>
+  </div>
+</section>
+</body>
+</html>
