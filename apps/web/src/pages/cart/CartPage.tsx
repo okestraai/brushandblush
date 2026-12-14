@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Lock, Package, Paintbrush, PencilLine, RefreshCw, ShieldCheck, Tag, Trash2, Truck } from 'lucide-react';
-import type { CartDto, CartLine, QuoteResponse } from '@bb/contracts';
+import { ArrowRight, Lock, Package, Paintbrush, PencilLine, PiggyBank, RefreshCw, ShieldCheck, Tag, Trash2, Truck } from 'lucide-react';
+import { isParentLine, type CartDto, type CartLine, type QuoteResponse } from '@bb/contracts';
 import { Badge, Button, Card, Container, EmptyState, OptionCard, OptionGroup, PriceTag, QuantityStepper, Skeleton, buttonClasses, formatCents } from '@bb/ui';
 import { commerceApi, useCart, usePageTitle } from '../../lib/commerce';
 import { HttpError } from '../../lib/http';
@@ -9,6 +9,7 @@ import { ExtrasEditor, type ExtrasValue } from '../configurator/ExtrasEditor';
 import { Breakdown } from '../configurator/SelectionFields';
 import { extrasSummary } from '../configurator/builderLogic';
 import { Disclosure, IconDisc, LineExtrasList, LineThumb, SummaryRow, inputClasses, prettySize, signedCents } from '../configurator/builderUi';
+import { cartLineTitle, cartLineTotal, parentLineSummary } from '../kits/kitLogic';
 
 const KIT: Record<string, string> = { outline_only: 'Outline only', full_kit: 'Full kit', download: 'Download' };
 
@@ -216,13 +217,17 @@ export function CartPage() {
 }
 
 function LineCard({ line, busy, run }: { line: CartLine; busy: boolean; run: (fn: () => Promise<CartDto>) => Promise<void> }) {
-  const isPack = line.lineType === 'group_pack';
+  // CFG-7 / BUN-1: kits and group packs are parent lines with their designs as children; one Remove for the whole thing.
+  const isPack = isParentLine(line.lineType);
+  const isKit = line.lineType === 'bundle';
   const [editing, setEditing] = useState(false);
   const extras = extrasSummary(line);
   const canEditExtras = !isPack && line.kitType !== 'download' && line.status !== 'retired';
-  const total = line.lineTotalCents + line.children.reduce((n, c) => n + c.lineTotalCents, 0);
-  const title = isPack ? `Group pack for ${line.headCount}` : line.designTitle;
+  const total = cartLineTotal(line);
+  const title = cartLineTitle(line);
+  const kitHref = line.kit?.slug ? `/kits/${encodeURIComponent(line.kit.slug)}` : null;
   const dimmed = line.status === 'retired' || line.status === 'unavailable';
+  const titleLinkClass = 'underline-offset-4 hover:underline focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus';
   return (
     <article aria-label={title} className="flex gap-4 sm:gap-6">
       {isPack ? (
@@ -237,42 +242,61 @@ function LineCard({ line, busy, run }: { line: CartLine; busy: boolean; run: (fn
           <div className="min-w-0">
             <p className="font-display text-h3 font-normal leading-snug text-ink">
               {isPack ? (
-                title
+                kitHref ? (
+                  <Link to={kitHref} className={titleLinkClass}>
+                    {title}
+                  </Link>
+                ) : (
+                  title
+                )
               ) : (
-                <Link to={`/designs/${line.designSlug}`} className="underline-offset-4 hover:underline focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <Link to={`/designs/${line.designSlug}`} className={titleLinkClass}>
                   {line.designTitle}
                 </Link>
               )}
             </p>
             <p className="mt-1 text-small text-ink-muted">
-              {[prettySize(line.sizeLabel), line.mediumName, KIT[line.kitType], line.supplySet && line.kitType === 'full_kit' ? `${line.supplySet} colours` : null].filter(Boolean).join(' · ')}
+              {isPack
+                ? parentLineSummary(line)
+                : [prettySize(line.sizeLabel), line.mediumName, KIT[line.kitType], line.supplySet && line.kitType === 'full_kit' ? `${line.supplySet} colours` : null].filter(Boolean).join(' · ')}
             </p>
           </div>
           <PriceTag cents={total} compareAtCents={line.previousLineTotalCents ?? undefined} size="md" className="shrink-0" />
         </div>
 
-        {(line.kitType === 'download' || line.sharesSupplySet || line.isCustom) && (
+        {(line.kitType === 'download' || line.sharesSupplySet || line.isCustom || isKit) && (
           <div className="flex flex-wrap gap-2">
+            {isKit && <Badge tone="gold">{line.kit?.slug ? 'Curated kit' : 'Art bundle'}</Badge>}
             {line.kitType === 'download' && <Badge tone="neutral">Download</Badge>}
             {line.isCustom && <Badge tone="gold">Your photo</Badge>}
             {line.sharesSupplySet && <Badge tone="info">Shares a supply set</Badge>}
           </div>
         )}
+        {(line.kitSavingCents ?? 0) > 0 && (
+          <p className="flex items-center gap-2 text-small font-medium text-success">
+            <PiggyBank aria-hidden className="h-4 w-4 shrink-0" />
+            You save {formatCents(line.kitSavingCents ?? 0)} vs buying separately
+          </p>
+        )}
         {line.status !== 'ok' && line.statusMessage && <p className={line.status === 'price_changed' ? 'text-small font-medium text-warning' : 'text-small font-medium text-danger'}>{line.statusMessage}</p>}
 
         <LineExtrasList line={line} />
 
-        {isPack && (
-          <ul className="space-y-1 text-small text-ink-muted">
+        {isPack && line.children.length > 0 && (
+          <ul aria-label={`Designs in ${title}`} className="space-y-2">
             {line.children.map((c) => (
-              <li key={c.id}>
-                {c.designTitle} × {c.copies}
+              <li key={c.id} className="flex items-center gap-3 text-small">
+                <LineThumb src={c.thumbnailUrl} size="sm" className="!w-10" />
+                <Link to={`/designs/${c.designSlug}`} className={`min-w-0 flex-1 text-ink ${titleLinkClass}`}>
+                  {c.designTitle}
+                </Link>
+                {c.kitType !== 'download' && (c.copies > 1 || !isKit) && <span className="tabular-nums text-ink-muted">× {c.copies}</span>}
               </li>
             ))}
           </ul>
         )}
 
-        {line.alternatives && (
+        {!isPack && line.alternatives && (
           <div className="flex flex-wrap gap-2">
             {line.alternatives.supplySets.map((s) => (
               <Button key={s} size="sm" variant="secondary" onClick={() => void run(() => commerceApi.updateItem(line.id, { supplySet: s }))}>
@@ -300,7 +324,7 @@ function LineCard({ line, busy, run }: { line: CartLine; busy: boolean; run: (fn
               </Button>
             )}
             <Button size="sm" variant="ghost" disabled={busy} onClick={() => void run(() => commerceApi.removeItem(line.id))} leadingIcon={<Trash2 aria-hidden className="h-4 w-4" />} className="text-ink-muted hover:text-danger">
-              Remove<span className="sr-only"> {title}</span>
+              {isKit ? 'Remove kit' : isPack ? 'Remove pack' : 'Remove'}<span className="sr-only"> {title}</span>
             </Button>
           </div>
         </div>
@@ -308,7 +332,7 @@ function LineCard({ line, busy, run }: { line: CartLine; busy: boolean; run: (fn
         {line.breakdown.length > 0 && (
           <Disclosure summary="Price breakdown">
             <div className="max-w-sm">
-              <Breakdown lines={line.breakdown} label={`Price breakdown, ${line.designTitle}`} />
+              <Breakdown lines={line.breakdown} label={`Price breakdown, ${title}`} />
             </div>
           </Disclosure>
         )}

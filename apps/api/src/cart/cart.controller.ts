@@ -7,6 +7,7 @@ import {
   CartPreviewRequest,
   EventEnquiryRequest,
   GroupPackRequest,
+  AddKitRequest,
   SupplyChoiceRequest,
   UpdateCartItemRequest,
   type CartDto,
@@ -143,6 +144,12 @@ export class CartController {
   @Post('cart/group-packs')
   groupPack(@Body(new ZodPipe(GroupPackRequest)) body: GroupPackRequest, @Req() req: Request, @Res({ passthrough: true }) res: Response, @CurrentAuth() auth?: AuthContext) {
     return this.write(req, res, auth, (cart) => this.carts.addGroupPack(cart, body, this.viewer(auth)));
+  }
+
+  /** BUN-1..6: a curated kit or a build-your-own art bundle, priced by the server. */
+  @Post('cart/bundles')
+  addKit(@Body(new ZodPipe(AddKitRequest)) body: AddKitRequest, @Req() req: Request, @Res({ passthrough: true }) res: Response, @CurrentAuth() auth?: AuthContext) {
+    return this.write(req, res, auth, (cart) => this.carts.addKit(cart, body, this.viewer(auth)));
   }
 
   /** CFG-7 / EC-CART-06: bigger groups go to a person, not a cart line. */

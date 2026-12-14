@@ -84,8 +84,18 @@ export type UploadStatus = z.infer<typeof UploadStatus>;
 export const JobStatus = z.enum(['queued', 'running', 'succeeded', 'failed']);
 export type JobStatus = z.infer<typeof JobStatus>;
 
-/** CFG-7: a group-pack parent line with child lines, or a single line. */
-export const CartLineType = z.enum(['single', 'group_pack', 'group_pack_child']);
+/** CFG-7: a group-pack parent line with child lines, or a single line. BUN-1: a kit parent (bundle) with its designs. */
+export const CartLineType = z.enum(['single', 'group_pack', 'group_pack_child', 'bundle', 'bundle_child']);
+export type ParentLineType = 'group_pack' | 'bundle';
+/** Parent lines carry shared supplies; their designs are on child lines (group packs and kits). */
+export const isParentLine = (t: string): t is ParentLineType => t === 'group_pack' || t === 'bundle';
+export const isChildLine = (t: string): boolean => t === 'group_pack_child' || t === 'bundle_child';
+
+/** BUN-1: couples kits (even design counts) or group kits (people count chosen at purchase). */
+export const BundleKind = z.enum(['couples', 'group']);
+export type BundleKind = z.infer<typeof BundleKind>;
+export const BundleStatus = z.enum(['draft', 'published', 'hidden']);
+export type BundleStatus = z.infer<typeof BundleStatus>;
 export type CartLineType = z.infer<typeof CartLineType>;
 
 /** CAT-10: reviews are moderated before display. */

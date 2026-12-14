@@ -68,7 +68,7 @@ export class DownloadsService {
 
   /** The download rows for an order (confirmation page, email, account), with fresh links. */
   async filesFor(orderId: string): Promise<DownloadFileDto[]> {
-    const items = await this.prisma.orderItem.findMany({ where: { orderId, kitType: 'download' }, orderBy: { id: 'asc' } });
+    const items = await this.prisma.orderItem.findMany({ where: { orderId, kitType: 'download', lineType: { not: 'bundle' } }, orderBy: { id: 'asc' } });
     const out: DownloadFileDto[] = [];
     for (const item of items) {
       const limit = await this.limitFor(item);
@@ -95,7 +95,7 @@ export class DownloadsService {
   async open(token: string, meta: { ip: string | null; userAgent: string | null }): Promise<{ stream: Readable; contentType: string; fileName: string }> {
     const payload = this.verifyToken(token);
     const item = await this.prisma.orderItem.findUnique({ where: { id: payload.i }, include: { order: true } });
-    if (!item || item.kitType !== 'download') throw new ApiException(HttpStatus.NOT_FOUND, 'invalid_link', 'This link is not valid');
+    if (!item || item.kitType !== 'download' || item.lineType === 'bundle') throw new ApiException(HttpStatus.NOT_FOUND, 'invalid_link', 'This link is not valid');
     if (item.order.status === 'cancelled' || item.order.status === 'refunded') throw new ApiException(HttpStatus.FORBIDDEN, 'order_refunded', 'This order was refunded, so its files are no longer available.');
     const key = payload.f === 'pdf' ? item.printFileKey : item.pngFileKey;
     if (item.fileStatus !== 'ready' || !key) throw new ApiException(HttpStatus.CONFLICT, 'file_not_ready', 'Your file is still being prepared. Try again in a minute.');

@@ -73,6 +73,15 @@ export class PricingService {
       g('COPIES_PER_SUPPLY_SET'),
       g('MAX_COPIES'),
     ]);
+    const [b1, bp1, b2, bp2, b3, bp3, bundleMax] = await Promise.all([
+      g('BUNDLE_TIER1_DESIGNS'),
+      g('BUNDLE_TIER1_PCT'),
+      g('BUNDLE_TIER2_DESIGNS'),
+      g('BUNDLE_TIER2_PCT'),
+      g('BUNDLE_TIER3_DESIGNS'),
+      g('BUNDLE_TIER3_PCT'),
+      g('BUNDLE_MAX_DESIGNS'),
+    ]);
     const tiers = [
       { minCopies: t1 as number, pct: p1 as number },
       { minCopies: t2 as number, pct: p2 as number },
@@ -82,6 +91,12 @@ export class PricingService {
       customSurchargeCents: customSurchargeCents as number,
       customDownloadCents: customDownloadCents as number,
       groupTiers: tiers,
+      bundleTiers: [
+        { minDesigns: b1 as number, pct: bp1 as number },
+        { minDesigns: b2 as number, pct: bp2 as number },
+        { minDesigns: b3 as number, pct: bp3 as number },
+      ].sort((a, b) => a.minDesigns - b.minDesigns),
+      bundleMaxDesigns: bundleMax as number,
       copiesPerSupplySet: copiesPerSupplySet as number,
       maxCopies: maxCopies as number,
     };

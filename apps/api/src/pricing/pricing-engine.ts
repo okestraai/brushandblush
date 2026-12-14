@@ -83,6 +83,9 @@ export interface PricingSettings {
   customDownloadCents: number;
   /** Ascending by minCopies. */
   groupTiers: Array<{ minCopies: number; pct: number }>;
+  /** BUN-6: kit saving on the art by number of different designs. */
+  bundleTiers: Array<{ minDesigns: number; pct: number }>;
+  bundleMaxDesigns: number;
   copiesPerSupplySet: number;
   maxCopies: number;
 }
@@ -829,4 +832,114 @@ export function priceGroupPack(
 export function supplySavingCents(setPrices: number[]): number {
   if (setPrices.length < 2) return 0;
   return setPrices.reduce((n, p) => n + p, 0) - Math.max(...setPrices);
+}
+
+// ─── Kits and bundles (BUN-1..8, docs/pricing.md "Kits and bundles") ───────────
+
+export class BundleError extends Error {
+  constructor(
+    readonly reasonCode: string,
+    readonly reason: string,
+  ) {
+    super(reason);
+  }
+}
+
+/** BUN-6: the saving on the art for a kit of `designs` different designs (best tier reached). */
+export function bundleTierPct(settings: PricingSettings, designs: number): number {
+  let pct = 0;
+  for (const t of settings.bundleTiers) if (designs >= t.minDesigns) pct = Math.max(pct, t.pct);
+  return pct;
+}
+
+/** The next saving tier above `designs`, for "add 1 more design to save 15%". */
+export function nextBundleTier(settings: PricingSettings, designs: number): { pct: number; from: number } | null {
+  const pct = bundleTierPct(settings, designs);
+  const next = [...settings.bundleTiers].sort((a, b) => a.minDesigns - b.minDesigns).find((t) => t.minDesigns > designs && t.pct > pct);
+  return next ? { pct: next.pct, from: next.minDesigns } : null;
+}
+
+/** BUN-3: a group kit spreads the head count over its designs as evenly as it can (the first designs take the rest). */
+export function spreadCopies(headCount: number, designCount: number): number[] {
+  const n = Math.max(1, Math.min(designCount, headCount));
+  const base = Math.floor(headCount / n);
+  return Array.from({ length: n }, (_, i) => base + (i < headCount % n ? 1 : 0));
+}
+
+export type BundleKitType = 'full_kit' | 'outline_only' | 'download';
+
+export interface BundlePricing {
+  designCount: number;
+  tierPct: number;
+  nextTier: { pct: number; from: number } | null;
+  /** Full kit: one shared supply set for the couple, on the parent line. */
+  supplySets: number;
+  supplySetUnitCents: number;
+  parentCents: number;
+  /** Per design: the art price before the saving, and the line price after it. */
+  children: Array<{ designId: string; copies: number; artCents: number; lineCents: number }>;
+  totalCents: number;
+  /** The same designs bought one by one with the same options (each Full kit with its own supply set). */
+  separateCents: number;
+  savingCents: number;
+}
+
+/**
+ * BUN-1/2/4/6: a couples kit or a build-your-own bundle. Every design has the same size, medium and format.
+ *   art(design)  = download(size)                                     (Download)
+ *                = outline(size) + additional copy x (copies - 1) + surface x copies   (Prints only, Full kit)
+ *   line(design) = art(design) x (1 - saving%)   saving% = the kit's own % or the tier for the design count
+ *   parent       = one supply set (Full kit only: the couple shares it)
+ * Couples-audience catalog designs only (BUN-8, CAT-7): kids designs and custom outlines are refused.
+ */
+export function priceBundle(
+  cat: PricingCatalog,
+  input: { designs: PricingDesign[]; sizeId: string; mediumId: string | null; kitType: BundleKitType; supplySet: 12 | 24 | null; copiesEach: number; discountPct?: number | null },
+): BundlePricing {
+  const { designs } = input;
+  if (designs.length < 2) throw new BundleError('bundle_too_small', 'Choose at least 2 designs');
+  if (designs.length > cat.settings.bundleMaxDesigns) throw new BundleError('bundle_too_large', `A kit holds up to ${cat.settings.bundleMaxDesigns} designs`);
+  if (new Set(designs.map((d) => d.id)).size !== designs.length) throw new BundleError('bundle_duplicate', 'Each design can be in a kit once');
+  if (designs.some((d) => d.audience !== 'couples' || d.isCustom)) throw new BundleError('couples_only', 'Kits hold couples designs only');
+  const size = sizeById(cat, input.sizeId);
+  if (!size) throw new Error(`unknown size ${input.sizeId}`);
+  const download = input.kitType === 'download';
+  const medium = download ? undefined : mediumById(cat, input.mediumId);
+  if (!download && !medium) throw new BundleError('medium_required', 'Choose a medium');
+  const copies = download ? 1 : Math.max(1, Math.min(2, Math.floor(input.copiesEach)));
+  const designCount = designs.length;
+  const tierPct = input.discountPct ?? bundleTierPct(cat.settings, designCount);
+  const children = designs.map((d) => {
+    const artCents = download ? size.downloadPriceCents : printCents(size, medium, copies);
+    return { designId: d.id, copies, artCents, lineCents: Math.round((artCents * (100 - tierPct)) / 100) };
+  });
+  let supplySets = 0;
+  let supplySetUnitCents = 0;
+  if (input.kitType === 'full_kit') {
+    const set = supplyFor(cat, designs[0], medium!.id, input.supplySet);
+    if (set) {
+      supplySets = 1;
+      supplySetUnitCents = set.priceCents;
+    }
+  }
+  const parentCents = supplySets * supplySetUnitCents;
+  const totalCents = parentCents + children.reduce((n, c) => n + c.lineCents, 0);
+  const separateCents = designs.reduce(
+    (n, d) =>
+      n +
+      linePrice(cat, d, { designId: d.id, sizeId: size.id, mediumId: medium?.id ?? null, kitType: input.kitType, supplySet: input.kitType === 'full_kit' ? input.supplySet : null, copies, addOnIds: [], addOns: [], extraSupplySets: 0 }).cents,
+    0,
+  );
+  return {
+    designCount,
+    tierPct,
+    nextTier: input.discountPct == null ? nextBundleTier(cat.settings, designCount) : null,
+    supplySets,
+    supplySetUnitCents,
+    parentCents,
+    children,
+    totalCents,
+    separateCents,
+    savingCents: Math.max(0, separateCents - totalCents),
+  };
 }

@@ -3,10 +3,14 @@ import {
   AuthResult,
   AuthUser,
   CATALOG_ROUTES,
+  KIT_ROUTES,
   HealthResponse,
   TotpSetupResponse,
   type AdminArea,
   type AdminDesignRow,
+  type AdminKit,
+  type AdminKitInput,
+  type AdminKitPatch,
   type AdminPrintPackage,
   type AuditRow,
   type BulkApproveResponse,
@@ -98,11 +102,18 @@ export interface TaxonomyCollection {
 export const taxonomy = () => apiGet<TaxonomyCollection[]>('/api/admin/taxonomy');
 
 // ── catalog (ADM-4, ADM-5) ──
-export const designs = (q: { q?: string; status?: string; collection?: string; page?: number }) => apiGet<Page<AdminDesignRow>>(`/api/admin/designs${qs(q)}`);
+export const designs = (q: { q?: string; status?: string; collection?: string; page?: number; pageSize?: number }) => apiGet<Page<AdminDesignRow>>(`/api/admin/designs${qs(q)}`);
 export const updateDesign = (id: string, body: Record<string, unknown>) => apiPatch(`/api/admin/designs/${id}`, body);
 export const changeRating = (id: string, body: { rating: DesignRating; categoryId?: string; ageBand?: AgeBand | null; reason: string }) => apiPost(`/api/admin/designs/${id}/rating`, body);
 export const designAction = (id: string, action: 'retire' | 'hold' | 'publish', reason?: string) => apiPost(`/api/admin/designs/${id}/${action}`, reason ? { reason } : {});
 export const scheduleDesign = (id: string, publishAt: string) => apiPost(`/api/admin/designs/${id}/schedule`, { publishAt });
+
+// ── curated kits (BUN-7): catalog roles read, content managers write; every write is audit-logged server-side ──
+export const kits = () => apiGet<AdminKit[]>(KIT_ROUTES.admin);
+export const kit = (id: string) => apiGet<AdminKit>(KIT_ROUTES.adminOne(id));
+export const createKit = (body: AdminKitInput) => apiPost<AdminKit>(KIT_ROUTES.admin, body);
+export const updateKit = (id: string, body: AdminKitPatch) => apiPatch<AdminKit>(KIT_ROUTES.adminOne(id), body);
+export const deleteKit = (id: string) => call<{ ok: true }>('DELETE', KIT_ROUTES.adminOne(id));
 
 // ── prices (ADM-6): base prices are commerce's /api/pricing/admin ──
 export interface PriceList {

@@ -7,7 +7,7 @@ import { ApiException } from '../common/api-exception';
 import { buildZip, type ZipEntry } from '../common/zip';
 import { STORAGE_SERVICE, type StorageService } from '../providers/storage/storage-service';
 import { JobsService } from '../orders/jobs.service';
-import { ORDER_INCLUDE, extrasLabels, type FullOrder } from '../orders/orders.service';
+import { ORDER_INCLUDE, extrasLabels, orderItemExtras, type FullOrder } from '../orders/orders.service';
 import { svgToPaths } from '../fulfilment/vector-pdf';
 import { PRINT_ON } from '../pricing/pricing-engine';
 import type { ShipToAddress } from '../providers/fulfilment/fulfilment-provider';
@@ -70,9 +70,9 @@ export class PrintPackageService {
     return order;
   }
 
-  /** Items that carry their own files: group-pack parents are containers; their children have the files. */
+  /** Items that carry their own files: group-pack and kit parents are containers; their children have the files. */
   private fileItems(order: FullOrder) {
-    return order.items.filter((i) => i.lineType !== 'group_pack');
+    return order.items.filter((i) => i.lineType !== 'group_pack' && i.lineType !== 'bundle');
   }
 
   private folder(order: FullOrder, itemId: string): string {
@@ -321,7 +321,7 @@ export class PrintPackageService {
       y -= 28;
 
       const parentFirstChild = new Set<string>();
-      for (const i of order.items.filter((x) => x.lineType === 'group_pack')) {
+      for (const i of order.items.filter((x) => x.lineType === 'group_pack' || x.lineType === 'bundle')) {
         const first = s.items.find((si) => byId.get(si.orderItemId)?.parentItemId === i.id);
         if (first) parentFirstChild.add(first.orderItemId);
       }
@@ -334,9 +334,11 @@ export class PrintPackageService {
           [i.sizeLabel, i.mediumName, KIT_LABEL[i.kitType] ?? i.kitType].filter(Boolean).join('  ·  '),
           ...((o.supplySkus ?? []).length ? [`Supplies: ${(o.supplySkus ?? []).map((k) => supplies.get(k) ?? k).join(', ')}`] : []),
           ...extrasLabels(i.options).map((e) => `Extra: ${e}`),
+          // BUN-1: a kit design names its kit on the slip.
+          ...(parent && orderItemExtras(parent.options).kitName ? [`Kit: ${orderItemExtras(parent.options).kitName}`] : []),
           ...(parent && parentFirstChild.has(i.id)
             ? [
-                ...((parent.options as ItemOptions).supplySkus ?? []).map((k) => `Group supplies: ${supplies.get(k) ?? k}`),
+                ...((parent.options as ItemOptions).supplySkus ?? []).map((k) => `${parent.lineType === 'bundle' ? 'Kit' : 'Group'} supplies: ${supplies.get(k) ?? k}`),
                 ...extrasLabels(parent.options).map((e) => `Group extra: ${e}`),
               ]
             : []),

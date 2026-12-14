@@ -145,7 +145,7 @@ function OrderDetail({ number, back }: { number: string; back: () => void }) {
   const o = d.order;
   const reasonOk = reason.trim().length >= 3;
   const refundCents = refund ? inputToCents(refund) : null;
-  const lines = o.items.filter((i) => i.lineType !== 'group_pack');
+  const lines = o.items.filter((i) => i.lineType !== 'group_pack' && i.lineType !== 'bundle');
   return (
     <section className="space-y-6">
       <button className={cn('inline-flex items-center gap-1.5 rounded-sm text-small text-ink-muted transition-colors hover:text-ink', focusRing)} onClick={back}>

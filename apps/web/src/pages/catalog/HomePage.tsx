@@ -21,6 +21,8 @@ import {
 import { lifestyle, type LifestyleImage } from '../../lib/lifestyle';
 import { catalogApi, useAsync } from './api';
 import { DesignCard, GridSkeleton, LoadError, useTitle } from './components';
+import { kitsApi } from '../kits/api';
+import { KitCard, KitCardSkeleton } from '../kits/components';
 
 const TILE_COPY: Record<HomeResponse['tiles'][number]['key'], string> = {
   couples: 'Sunsets, slow dances and lazy Sundays, drawn for you to colour together.',
@@ -214,6 +216,9 @@ export function HomePage() {
         </Section>
       )}
 
+      {/* 3b · Curated kits (BUN-1): couples and group kits only, never kids. Hidden on error or when there are none. */}
+      <HomeKitsRow />
+
       {/* 4 · How it works (dusk) */}
       <Section tone="dusk" aria-labelledby="how" className="overflow-hidden">
         <Container size="wide">
@@ -351,5 +356,57 @@ export function HomePage() {
         </Container>
       </Section>
     </>
+  );
+}
+
+/** Home: a few curated kits and the way to all of them (BUN-1). */
+function HomeKitsRow() {
+  const kits = useAsync(() => kitsApi.list(), 'home-kits');
+  if (kits.status === 'error' || (kits.status === 'ready' && kits.data.length === 0)) return null;
+  return (
+    <Section tone="sunken" aria-labelledby="home-kits" aria-busy={kits.status === 'loading'}>
+      <Container size="wide">
+        <Reveal>
+          <SectionHeader
+            id="home-kits"
+            eyebrow="Curated kits"
+            rule
+            title={
+              <>
+                Several scenes, <em>one box</em>
+              </>
+            }
+            description="Designs chosen to go together, one shared supply set, and a saving on every design. Or just the art: prints or downloads."
+            action={
+              <Link to="/kits" className={buttonClasses({ variant: 'outline' })}>
+                See all kits
+              </Link>
+            }
+          />
+        </Reveal>
+        <div className="mt-10 md:mt-14">
+          {!kits.data ? (
+            <div aria-hidden className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[0, 1, 2, 3].map((i) => (
+                <KitCardSkeleton key={i} />
+              ))}
+            </div>
+          ) : (
+            <Carousel label="Curated kits">
+              {kits.data.slice(0, 6).map((k) => (
+                <KitCard key={k.id} kit={k} />
+              ))}
+            </Carousel>
+          )}
+        </div>
+        <p className="mt-8 text-small text-ink-muted">
+          Just the art?{' '}
+          <Link to="/kits/build" className="text-ink underline underline-offset-4">
+            Build your own bundle
+          </Link>{' '}
+          from any designs, as prints or downloads.
+        </p>
+      </Container>
+    </Section>
   );
 }

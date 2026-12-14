@@ -177,7 +177,7 @@ export class PrintFilesService {
   async onItemReady(itemId: string): Promise<void> {
     const item = await this.prisma.orderItem.findUniqueOrThrow({ where: { id: itemId } });
     const order = await this.prisma.order.findUniqueOrThrow({ where: { id: item.orderId }, include: { items: true, shipments: true } });
-    const fileItems = order.items.filter((i) => i.lineType !== 'group_pack');
+    const fileItems = order.items.filter((i) => i.lineType !== 'group_pack' && i.lineType !== 'bundle');
     const downloads = fileItems.filter((i) => i.kitType === 'download');
     const shipped = fileItems.filter((i) => i.kitType !== 'download');
     if (item.kitType === 'download' && downloads.every((i) => i.fileStatus === 'ready')) {

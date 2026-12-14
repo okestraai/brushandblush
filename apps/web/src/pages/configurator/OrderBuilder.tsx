@@ -43,7 +43,7 @@ const session = () => (typeof window === 'undefined' ? null : window.sessionStor
  * Price + primary action. Phones: a fixed bottom bar (brand-v2 §8.6). Desktop: an elevated card at the end of the
  * buy column. One element for both, so the CTA exists once in the DOM.
  */
-function PriceBar({ price, caption, action }: { price: ReactNode; caption?: ReactNode; action: ReactNode }) {
+export function PriceBar({ price, caption, action }: { price: ReactNode; caption?: ReactNode; action: ReactNode }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-sticky border-t border-line bg-surface/95 px-gutter py-3 pb-[max(.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:static lg:z-auto lg:rounded-card lg:border-0 lg:bg-surface lg:p-6 lg:shadow-e2 lg:backdrop-blur-none">
       <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-stretch lg:gap-5">

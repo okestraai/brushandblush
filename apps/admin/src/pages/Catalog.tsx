@@ -1,17 +1,42 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { AdminDesignRow, AgeBand, AuthUser, DesignRating } from '@bb/contracts';
 import { AlertTriangle, CalendarClock, ChevronLeft, ChevronRight, ImageOff, MoreHorizontal, PauseCircle, Search, Send, Shapes, Trash2 } from 'lucide-react';
-import { Badge, Button, Dialog, DropdownMenu, EmptyState, IconButton, RichSelect, useToast, type DropdownMenuEntry } from '@bb/ui';
+import { Badge, Button, Dialog, DropdownMenu, EmptyState, IconButton, RichSelect, Tabs, useToast, type DropdownMenuEntry } from '@bb/ui';
 import { ApiError, changeRating, designAction, designs, scheduleDesign, taxonomy, type Page, type TaxonomyCollection } from '../api';
 import { RATING_KEYS, ratingLabel } from '../lib/review';
 import { shortDateTime } from '../lib/format';
 import { PageHeader, Table, TableCard, TableFooter, TableSkeleton, Td, TextField, Th, rowClass } from '../ui/kit';
 import { designTone, statusText } from '../ui/status';
+import { KITS_PATH, KitsView } from './Kits';
 
 const ANY = '__any';
 
+/** Catalog area: designs (ADM-4, ADM-5) and curated kits (BUN-7) as tabs; kits live under #/catalog/kits. */
+export function CatalogPage({ user, path, go }: { user: AuthUser; path: string; go: (p: string) => void }) {
+  const route = path.split('?')[0];
+  const tab = route === KITS_PATH || route.startsWith(`${KITS_PATH}/`) ? 'kits' : 'designs';
+  return (
+    <section className="space-y-6">
+      <PageHeader
+        title="Catalog"
+        description={tab === 'kits' ? 'Create, order, publish or hide curated kits. Every change is logged.' : 'Search every design, change ratings (logged), schedule, publish, hold or retire.'}
+      />
+      <Tabs
+        label="Catalog views"
+        variant="pill"
+        value={tab}
+        onValueChange={(v) => go(v === 'kits' ? KITS_PATH : '/catalog')}
+        items={[
+          { value: 'designs', label: 'Designs', content: <DesignsView user={user} /> },
+          { value: 'kits', label: 'Kits', content: <KitsView user={user} path={route} go={go} /> },
+        ]}
+      />
+    </section>
+  );
+}
+
 /** ADM-4 / ADM-5 catalog management: search, rating change (logged), retire, schedule, publish, hold. */
-export function CatalogPage({ user }: { user: AuthUser }) {
+function DesignsView({ user }: { user: AuthUser }) {
   const toast = useToast();
   const canEdit = user.role === 'owner' || user.role === 'content_manager';
   const [q, setQ] = useState({ q: '', status: '', collection: '', page: 1 });
@@ -53,8 +78,6 @@ export function CatalogPage({ user }: { user: AuthUser }) {
 
   return (
     <section className="space-y-6">
-      <PageHeader title="Catalog" description="Search every design, change ratings (logged), schedule, publish, hold or retire." />
-
       <form
         className="flex flex-wrap items-end gap-3"
         onSubmit={(e) => {

@@ -23,12 +23,17 @@ import { FulfilmentService } from '../fulfilment/fulfilment.service';
 import { JobRunner } from '../fulfilment/job-runner.service';
 import { InternalJobsController } from '../fulfilment/internal-jobs.controller';
 import { FulfilmentWebhookController } from '../fulfilment/fulfilment-webhook.controller';
+import { CatalogModule } from '../catalog/catalog.module';
+import { KitsService } from '../kits/kits.service';
+import { KitsController } from '../kits/kits.controller';
 
 /** commerce-engineer lane: pricing, cart, checkout, orders, downloads, fulfilment (M3, M4, M8). */
 @Module({
-  controllers: [PricingController, CartController, CheckoutController, OrdersController, DownloadsController, InternalJobsController, FulfilmentWebhookController],
+  imports: [CatalogModule],
+  controllers: [KitsController, PricingController, CartController, CheckoutController, OrdersController, DownloadsController, InternalJobsController, FulfilmentWebhookController],
   providers: [
     PricingService,
+    KitsService,
     CartService,
     CheckoutService,
     PaymentWebhookService,
@@ -47,6 +52,6 @@ import { FulfilmentWebhookController } from '../fulfilment/fulfilment-webhook.co
         payments instanceof StripePaymentProvider && env.STRIPE_TAX_ENABLED ? new StripeTaxCalculator(payments.client) : new TableTaxCalculator(),
     },
   ],
-  exports: [PricingService, CartService, OrdersService, OrderStateService, EmailService, JobsService, PrintFilesService],
+  exports: [PricingService, KitsService, CartService, OrdersService, OrderStateService, EmailService, JobsService, PrintFilesService],
 })
 export class CommerceModule {}

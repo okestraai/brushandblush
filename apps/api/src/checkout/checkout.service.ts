@@ -3,6 +3,9 @@ import { HttpStatus, Inject, Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import {
   isAdultRating,
+  isChildLine,
+  isParentLine,
+  type CartLineType,
   type AddressInput,
   type CartDto,
   type CartLine,
@@ -34,8 +37,11 @@ export const CHECKOUT_COOKIE = 'bb_checkout';
 /** Everything the webhook needs to build the order (CHK-7): what the customer saw and agreed to pay. */
 export interface SnapshotLine {
   cartItemId: string;
-  lineType: 'single' | 'group_pack' | 'group_pack_child';
+  lineType: CartLineType;
   parentCartItemId: string | null;
+  /** BUN-1: the curated kit (null for build-your-own and plain lines) and the kit name shown on the order. */
+  bundleId?: string | null;
+  kitName?: string | null;
   headCount: number | null;
   destination: number;
   designId: string;
@@ -155,7 +161,7 @@ export class CheckoutService {
       const input = req.destinations[index];
       const lines = shippedLines.filter((l) => destOf(l) === index);
       const itemsSubtotal = lines.reduce((n, l) => n + l.lineTotalCents, 0);
-      const flat = lines.flatMap((l) => (l.lineType === 'group_pack' ? [l, ...l.children] : [l]));
+      const flat = lines.flatMap((l) => (isParentLine(l.lineType) ? [l, ...l.children] : [l]));
       const info = flat.map((l) => ({ sizeCode: l.sizeCode, mediumCode: computed.catalog.mediums.find((m) => m.id === l.mediumId)?.code ?? null, kitType: l.kitType as 'outline_only' | 'full_kit' }));
       if (!input) {
         destinations.push({ index, addressCheck: { status: 'invalid', message: 'Add a shipping address.', suggestion: null, poBoxOrMilitary: false }, methods: [], selectedMethod: null, shippingCents: 0, itemsSubtotalCents: itemsSubtotal, note: null });
@@ -228,7 +234,7 @@ export class CheckoutService {
 
     const cat = computed.catalog;
     const lines: SnapshotLine[] = [];
-    const flatten = (l: CartLine): CartLine[] => (l.lineType === 'group_pack' ? [l, ...l.children] : [l]);
+    const flatten = (l: CartLine): CartLine[] => (isParentLine(l.lineType) ? [l, ...l.children] : [l]);
     // CFG-5: within a "share" group only the first kit packs its set(s).
     const keepers = new Set<string>();
     for (const l of topLines) if (l.sharesSupplySet && ![...keepers].some((k) => topLines.find((x) => x.id === k)?.mediumId === l.mediumId)) keepers.add(l.id);
@@ -240,7 +246,8 @@ export class CheckoutService {
         let supplySkus: string[] = [];
         const set = l.kitType === 'full_kit' ? supplyFor(cat, design, l.mediumId, l.supplySet) : undefined;
         if (set && !(l.sharesSupplySet && !keepers.has(l.id))) {
-          const count = l.lineType === 'group_pack' ? Math.ceil((l.headCount ?? 2) / cat.settings.copiesPerSupplySet) : Math.ceil(l.copies / cat.settings.copiesPerSupplySet);
+          // A kit shares one set (BUN-1); a group pack one per N people; a single line one per N copies.
+          const count = l.lineType === 'bundle' ? 1 : l.lineType === 'group_pack' ? Math.ceil((l.headCount ?? 2) / cat.settings.copiesPerSupplySet) : Math.ceil(l.copies / cat.settings.copiesPerSupplySet);
           supplySkus = Array.from({ length: count }, () => set.sku);
         }
         // Extra sets were asked for explicitly: always packed, even when the included set is shared (CFG-5).
@@ -250,6 +257,8 @@ export class CheckoutService {
           cartItemId: l.id,
           lineType: l.lineType,
           parentCartItemId: l.parentId,
+          bundleId: (l.kit ?? top.kit)?.id ?? null,
+          kitName: (l.kit ?? top.kit)?.name ?? null,
           headCount: l.headCount,
           destination: l.kitType === 'download' ? 0 : destOf(top),
           designId: l.designId,
@@ -272,7 +281,7 @@ export class CheckoutService {
           addOns: l.addOns.filter((a) => !!a.sku).map((a) => ({ id: a.id, sku: a.sku, name: a.name, priceCents: a.unitPriceCents, qty: a.qty })),
           extraSupplySets,
           copies: l.copies,
-          lineTotalCents: l.lineType === 'group_pack' ? (computed.currentPrices.get(l.id) ?? 0) : l.lineTotalCents,
+          lineTotalCents: isParentLine(l.lineType) ? (computed.currentPrices.get(l.id) ?? 0) : l.lineTotalCents,
           sharesSupplySet: l.sharesSupplySet,
         });
       }
@@ -402,12 +411,13 @@ export class CheckoutService {
 
   /** One provider line per top-level cart line (a group pack is one line); the line price covers all copies. */
   providerLines(lines: SnapshotLine[]): CheckoutLine[] {
-    const top = lines.filter((l) => l.lineType !== 'group_pack_child');
+    const top = lines.filter((l) => !isChildLine(l.lineType));
     return top.map((l) => {
       const children = lines.filter((c) => c.parentCartItemId === l.cartItemId);
       const amount = l.lineTotalCents + children.reduce((n, c) => n + c.lineTotalCents, 0);
       const rating = [l, ...children].map((x) => x.rating).find((r) => isAdultRating(r)) ?? l.rating;
-      const name = l.lineType === 'group_pack' ? `Group pack for ${l.headCount}, ${l.sizeLabel}` : `${l.designTitle}, ${l.sizeLabel}${l.kitType === 'download' ? ', download' : `, ${l.copies} ${l.copies === 1 ? 'copy' : 'copies'}`}${l.addOns.length || (l.extraSupplySets ?? 0) > 0 ? ', with extras' : ''}`;
+      const kitFormat = l.kitType === 'download' ? 'downloads' : l.kitType === 'full_kit' ? 'full kit' : 'prints';
+      const name = l.lineType === 'bundle' ? `${l.kitName ?? 'Art bundle'}: ${children.length} designs, ${l.sizeLabel} ${kitFormat}` : l.lineType === 'group_pack' ? `${l.kitName ? `${l.kitName}, group` : 'Group pack'} for ${l.headCount}, ${l.sizeLabel}` : `${l.designTitle}, ${l.sizeLabel}${l.kitType === 'download' ? ', download' : `, ${l.copies} ${l.copies === 1 ? 'copy' : 'copies'}`}${l.addOns.length || (l.extraSupplySets ?? 0) > 0 ? ', with extras' : ''}`;
       return { name, rating, unitAmountCents: amount, quantity: 1 };
     });
   }

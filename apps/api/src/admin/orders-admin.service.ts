@@ -148,7 +148,7 @@ export class OrdersAdminService {
     const order = await this.prisma.order.findUnique({ where: { number }, include: ORDER_INCLUDE });
     if (!order) throw notFound();
     if (['cancelled', 'refunded'].includes(order.status)) throw new ApiException(HttpStatus.CONFLICT, 'illegal_transition', 'Cancelled or refunded orders are not reprinted');
-    const items = order.items.filter((i) => body.itemIds.includes(i.id) && i.lineType !== 'group_pack');
+    const items = order.items.filter((i) => body.itemIds.includes(i.id) && i.lineType !== 'group_pack' && i.lineType !== 'bundle');
     if (items.length !== body.itemIds.length) throw new ApiException(HttpStatus.BAD_REQUEST, 'validation_failed', 'Some items are not on this order');
     for (const item of items) {
       if (item.kitType === 'download') await this.prisma.orderItem.update({ where: { id: item.id }, data: { fileStatus: 'pending' } });

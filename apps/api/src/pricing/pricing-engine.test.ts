@@ -15,6 +15,11 @@ import {
   supplySavingCents,
   tierInfo,
   GroupPackError,
+  BundleError,
+  bundleTierPct,
+  nextBundleTier,
+  priceBundle,
+  spreadCopies,
   type PricingCatalog,
   type PricingDesign,
   type Selection,
@@ -36,6 +41,12 @@ function seedCatalog(): PricingCatalog {
         { minCopies: n('GROUP_TIER2_COPIES'), pct: n('GROUP_TIER2_PCT') },
         { minCopies: n('GROUP_TIER3_COPIES'), pct: n('GROUP_TIER3_PCT') },
       ],
+      bundleTiers: [
+        { minDesigns: n('BUNDLE_TIER1_DESIGNS'), pct: n('BUNDLE_TIER1_PCT') },
+        { minDesigns: n('BUNDLE_TIER2_DESIGNS'), pct: n('BUNDLE_TIER2_PCT') },
+        { minDesigns: n('BUNDLE_TIER3_DESIGNS'), pct: n('BUNDLE_TIER3_PCT') },
+      ],
+      bundleMaxDesigns: n('BUNDLE_MAX_DESIGNS'),
       copiesPerSupplySet: n('COPIES_PER_SUPPLY_SET'),
       maxCopies: n('MAX_COPIES'),
     },
@@ -306,5 +317,67 @@ describe('Supplies & extras in the order builder (CFG-2, CFG-3, CFG-4, CFG-6, FU
     const q = buildQuote(cat, couples, sel({ addOns: [{ id: 'ADD-APRON', qty: 2 }, { id: 'ADD-APRON', qty: 5 }] }));
     expect(q.selection.addOns).toEqual([{ id: 'ADD-APRON', qty: 2 }]);
     expect(q.selection.addOnIds).toEqual(['ADD-APRON']);
+  });
+});
+
+describe('BUN-6 kits and bundles: docs/pricing.md "Kits and bundles" worked examples (exact cents)', () => {
+  const cat = seedCatalog();
+  const kit = (n: number): PricingDesign[] => Array.from({ length: n }, (_, i) => ({ ...couples, id: `d-kit-${i}` }));
+
+  it('BUN-4 prints only: 4 designs at 8 x 10, coloured pencils, 15% off the art = $61.20 (saves $10.80)', () => {
+    const p = priceBundle(cat, { designs: kit(4), sizeId: '8x10', mediumId: 'coloured_pencils', kitType: 'outline_only', supplySet: null, copiesEach: 1 });
+    expect(p).toMatchObject({ tierPct: 15, parentCents: 0, totalCents: 6120, separateCents: 7200, savingCents: 1080, nextTier: { pct: 20, from: 6 } });
+    expect(p.children.map((c) => c.lineCents)).toEqual([1530, 1530, 1530, 1530]);
+  });
+
+  it('BUN-1 Full kit: the couple shares one supply set: 4 designs + one pencil set (12) = $70.20 (saves $37.80)', () => {
+    const p = priceBundle(cat, { designs: kit(4), sizeId: '8x10', mediumId: 'coloured_pencils', kitType: 'full_kit', supplySet: 12, copiesEach: 1 });
+    expect(p).toMatchObject({ supplySets: 1, supplySetUnitCents: 900, parentCents: 900, totalCents: 7020, separateCents: 10800, savingCents: 3780 });
+  });
+
+  it('BUN-4 download bundle: 6 designs at 8 x 10, 20% off = $28.80, no medium, no supplies', () => {
+    const p = priceBundle(cat, { designs: kit(6), sizeId: '8x10', mediumId: null, kitType: 'download', supplySet: null, copiesEach: 2 });
+    expect(p).toMatchObject({ tierPct: 20, totalCents: 2880, separateCents: 3600, supplySets: 0, nextTier: null });
+    expect(p.children.every((c) => c.copies === 1)).toBe(true);
+  });
+
+  it('BUN-2 two copies of each (side by side): 2 designs, watercolour Full kit = $78.80 (saves $21.20)', () => {
+    const p = priceBundle(cat, { designs: kit(2), sizeId: '8x10', mediumId: 'watercolour', kitType: 'full_kit', supplySet: 12, copiesEach: 2 });
+    expect(p).toMatchObject({ tierPct: 10, totalCents: 7880, separateCents: 10000, savingCents: 2120 });
+    expect(p.children.map((c) => [c.copies, c.artCents, c.lineCents])).toEqual([[2, 3600, 3240], [2, 3600, 3240]]);
+  });
+
+  it('BUN-7 a kit discount set in admin replaces the tier', () => {
+    expect(priceBundle(cat, { designs: kit(2), sizeId: '8x10', mediumId: null, kitType: 'download', supplySet: null, copiesEach: 1, discountPct: 25 })).toMatchObject({ tierPct: 25, totalCents: 900, nextTier: null });
+  });
+
+  it('BUN-6 tiers: best tier reached, next tier for the tray', () => {
+    expect([1, 2, 3, 4, 5, 6, 12].map((n) => bundleTierPct(cat.settings, n))).toEqual([0, 10, 10, 15, 15, 20, 20]);
+    expect(nextBundleTier(cat.settings, 3)).toEqual({ pct: 15, from: 4 });
+    expect(nextBundleTier(cat.settings, 6)).toBeNull();
+  });
+
+  it('BUN-8 / CAT-7: kids designs and custom outlines are refused; size limits hold', () => {
+    const base = { sizeId: '8x10', mediumId: 'coloured_pencils', kitType: 'outline_only' as const, supplySet: null, copiesEach: 1 };
+    const code = (designs: PricingDesign[]) => {
+      try {
+        priceBundle(cat, { ...base, designs });
+        return 'ok';
+      } catch (e) {
+        return e instanceof BundleError ? e.reasonCode : 'other';
+      }
+    };
+    expect(code([couples, kids])).toBe('couples_only');
+    expect(code([couples, custom])).toBe('couples_only');
+    expect(code([couples])).toBe('bundle_too_small');
+    expect(code([couples, couples])).toBe('bundle_duplicate');
+    expect(code(kit(13))).toBe('bundle_too_large');
+    expect(code(kit(12))).toBe('ok');
+  });
+
+  it('BUN-3 group kits spread the head count evenly over the designs', () => {
+    expect(spreadCopies(8, 3)).toEqual([3, 3, 2]);
+    expect(spreadCopies(2, 4)).toEqual([1, 1]);
+    expect(spreadCopies(30, 4)).toEqual([8, 8, 7, 7]);
   });
 });

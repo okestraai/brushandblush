@@ -4,6 +4,7 @@ import type { HeadTags } from '@bb/contracts';
 import { ENV, type Env } from '../config/env.module';
 import { PrismaService } from '../prisma/prisma.service';
 import { CatalogService } from './catalog.service';
+import { SettingsService } from '../settings/settings.service';
 import { publicDesignWhere } from './visibility';
 
 const SITE = 'Brush and Blush';
@@ -12,6 +13,8 @@ const DEFAULT_DESC = 'Pre-drawn colouring scenes with the right paper and paints
 const NOINDEX_PREFIXES = ['/search', '/cart', '/checkout', '/account', '/order', '/orders', '/sign-in', '/auth', '/wishlist', '/session'];
 const STATIC_PAGES: Record<string, { title: string; description: string }> = {
   '/custom': { title: 'Your photo as a colouring outline', description: 'Turn a favourite photo into a printed colouring outline or kit.' },
+  '/kits': { title: 'Curated colouring kits', description: 'Kits of several couples and group scenes, with the paints or art only. Better value than one by one.' },
+  '/kits/build': { title: 'Build your own art bundle', description: 'Pick couples scenes from any category as prints or downloads and save as you add.' },
   '/help': { title: 'Help', description: 'Shipping, downloads, returns and more.' },
   '/help/shipping': { title: 'Shipping', description: 'Delivery estimates and order cut-offs.' },
   '/help/downloads': { title: 'Downloads and printing', description: 'How to print your download at actual size.' },
@@ -47,7 +50,24 @@ export class SeoService {
     @Inject(ENV) private readonly env: Env,
     private readonly prisma: PrismaService,
     private readonly catalog: CatalogService,
+    private readonly settings: SettingsService,
   ) {}
+
+  /** BUN-1: the same test the kits API applies: kits switched on, published, and enough public couples designs left. */
+  private async liveKits(where: { slug?: string } = {}) {
+    if (!(await this.settings.get('KITS_ENABLED'))) return [];
+    const rows = await this.prisma.bundle.findMany({
+      where: { storefront: 'main', status: 'published', ...where },
+      include: { designs: { select: { designId: true } } },
+      orderBy: { sortOrder: 'asc' },
+    });
+    const out: typeof rows = [];
+    for (const k of rows) {
+      const live = await this.catalog.summariesByIds(k.designs.map((d) => d.designId), 'couples');
+      if (live.length >= (k.kind === 'couples' ? 2 : 1)) out.push(k);
+    }
+    return out;
+  }
 
   private abs(path: string): string {
     return `${this.env.PUBLIC_URL.replace(/\/+$/, '')}${path}`;
@@ -110,9 +130,17 @@ export class SeoService {
     if (NOINDEX_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`))) {
       return { ...this.page(path, segs[0] === 'search' ? 'Search' : SITE, DEFAULT_DESC), robots: 'noindex, nofollow', canonical: null };
     }
+    if ((path === '/kits' || path === '/kits/build') && !(await this.settings.get('KITS_ENABLED'))) return this.notFound();
     if (STATIC_PAGES[path]) return this.page(path, STATIC_PAGES[path].title, STATIC_PAGES[path].description);
 
     if (segs[0] === 'designs' && segs.length === 2) return this.designHead(segs[1]);
+
+    // BUN-1: published kits only; drafts, hidden and unknown slugs are 404.
+    if (segs[0] === 'kits' && segs.length === 2) {
+      const [kit] = await this.liveKits({ slug: segs[1] });
+      if (!kit) return this.notFound();
+      return this.page(path, kit.name, kit.description ?? '', { jsonLd: [this.crumbs([['Kits', '/kits'], [kit.name, path]])] });
+    }
 
     if (segs[0] === 'groups' && segs.length <= 2) {
       const view = await this.prisma.merchView.findUnique({ where: { storefront_slug: { storefront: 'main', slug: segs[1] ?? 'groups' } } });
@@ -212,10 +240,11 @@ export class SeoService {
 
   /** Sitemap: home, collections, categories, views and every published couples / kids design. */
   async sitemap(): Promise<string> {
-    const [collections, views, designs] = await Promise.all([
+    const [collections, views, designs, kits] = await Promise.all([
       this.prisma.collection.findMany({ where: { storefront: 'main' }, include: { categories: true }, orderBy: { sortOrder: 'asc' } }),
       this.prisma.merchView.findMany({ where: { storefront: 'main' } }),
       this.prisma.design.findMany({ where: publicDesignWhere(), select: { slug: true, updatedAt: true }, orderBy: { slug: 'asc' }, take: 45_000 }),
+      this.liveKits(),
     ]);
     const urls: Array<{ loc: string; lastmod?: string }> = [{ loc: this.abs('/') }];
     for (const c of collections) {
@@ -223,6 +252,8 @@ export class SeoService {
       for (const k of c.categories) urls.push({ loc: this.abs(`/${c.slug}/${k.slug}`) });
     }
     for (const v of views) urls.push({ loc: this.abs(v.slug === 'groups' ? '/groups' : `/groups/${v.slug}`) });
+    if (await this.settings.get('KITS_ENABLED')) urls.push({ loc: this.abs('/kits') }, { loc: this.abs('/kits/build') });
+    for (const k of kits) urls.push({ loc: this.abs(`/kits/${encodeURIComponent(k.slug)}`), lastmod: k.updatedAt.toISOString().slice(0, 10) });
     for (const d of designs) urls.push({ loc: this.abs(`/designs/${encodeURIComponent(d.slug)}`), lastmod: d.updatedAt.toISOString().slice(0, 10) });
     const body = urls.map((u) => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`).join('\n');
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;

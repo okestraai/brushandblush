@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { HttpStatus, Inject, Injectable, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { isAdultRating, type AddressInput, type OrderDto, type OrderStatus, type ProblemReportRequest, type ShipmentDto } from '@bb/contracts';
+import { isAdultRating, isChildLine, isParentLine, type AddressInput, type OrderDto, type OrderStatus, type ProblemReportRequest, type ShipmentDto } from '@bb/contracts';
 import { ENV, type Env } from '../config/env.module';
 import { PrismaService } from '../prisma/prisma.service';
 import { SettingsService } from '../settings/settings.service';
@@ -52,9 +52,9 @@ function sniffImage(buf: Buffer): { ext: string; contentType: string } | null {
 }
 
 /** Extras snapshot on an order item (`options.addOns` with qty, `options.extraSupplySets`). Old orders have no qty: 1. */
-export function orderItemExtras(options: unknown): { addOns: Array<{ name: string; qty: number }>; extraSupplySets: number } {
-  const o = (options ?? {}) as { addOns?: Array<{ name?: string; qty?: number }>; extraSupplySets?: number };
-  return { addOns: (o.addOns ?? []).map((a) => ({ name: a.name ?? 'Extra', qty: a.qty ?? 1 })), extraSupplySets: o.extraSupplySets ?? 0 };
+export function orderItemExtras(options: unknown): { addOns: Array<{ name: string; qty: number }>; extraSupplySets: number; kitName: string | null } {
+  const o = (options ?? {}) as { addOns?: Array<{ name?: string; qty?: number }>; extraSupplySets?: number; kitName?: string | null };
+  return { addOns: (o.addOns ?? []).map((a) => ({ name: a.name ?? 'Extra', qty: a.qty ?? 1 })), extraSupplySets: o.extraSupplySets ?? 0, kitName: o.kitName ?? null };
 }
 
 /** "Frame, 8 x 10 x 2", "2 extra supply sets": for emails and packing slips. */
@@ -148,6 +148,7 @@ export class OrdersService {
           lineType: l.lineType,
           parentItemId: l.parentCartItemId ? (idByCartItem.get(l.parentCartItemId) ?? null) : null,
           headCount: l.lineType === 'group_pack' ? l.headCount : null,
+          bundleId: l.bundleId ?? null,
           designId: l.designId,
           designTitle: l.designTitle,
           rating: l.rating,
@@ -172,15 +173,17 @@ export class OrdersService {
             extraSupplySets: l.extraSupplySets ?? 0,
             sharesSupplySet: l.sharesSupplySet,
             destination: l.destination,
+            kitName: l.kitName ?? null,
           },
-          downloadLimit: l.kitType === 'download' ? limit : null,
+          // BUN-4: a download kit's parent records the format only; its files are the child lines.
+          downloadLimit: l.kitType === 'download' && !isParentLine(l.lineType) ? limit : null,
         },
       });
       idByCartItem.set(l.cartItemId, item.id);
     }
     // CFG-8 / FUL-11: one shipment per destination, each with its own address, method, gift options and tracking.
     for (const d of snap.destinations) {
-      const shipLines = snap.lines.filter((l) => l.kitType !== 'download' && l.destination === d.index && l.lineType !== 'group_pack');
+      const shipLines = snap.lines.filter((l) => l.kitType !== 'download' && l.destination === d.index && !isParentLine(l.lineType));
       if (shipLines.length === 0) continue;
       await tx.shipment.create({
         data: {
@@ -234,9 +237,14 @@ export class OrdersService {
       number: order.number,
       hasShipped,
       lines: order.items
-        .filter((i) => i.lineType !== 'group_pack_child')
+        .filter((i) => !isChildLine(i.lineType))
         .map((i) => ({
-          title: i.lineType === 'group_pack' ? `Group pack for ${i.headCount}` : i.designTitle,
+          title:
+            i.lineType === 'bundle'
+              ? `${orderItemExtras(i.options).kitName ?? 'Art bundle'}: ${order.items.filter((c) => c.parentItemId === i.id).length} designs`
+              : i.lineType === 'group_pack'
+                ? `${orderItemExtras(i.options).kitName ?? 'Group pack'} for ${i.headCount}`
+                : i.designTitle,
           detail: [i.sizeLabel, i.mediumName, i.kitType === 'download' ? 'Download' : `${i.quantity} ${i.quantity === 1 ? 'copy' : 'copies'}`, ...extrasLabels(i.options)].filter(Boolean).join(', '),
           totalCents: i.lineTotalCents + order.items.filter((c) => c.parentItemId === i.id).reduce((n, c) => n + c.lineTotalCents, 0),
         })),
@@ -248,7 +256,7 @@ export class OrdersService {
       orderUrl: this.orderUrl(order),
     });
     // Files: every download, and the printed outline of every shipped line (group-pack parents print nothing).
-    for (const item of order.items.filter((i) => i.lineType !== 'group_pack')) {
+    for (const item of order.items.filter((i) => !isParentLine(i.lineType))) {
       await this.jobs.enqueue('print-files', { orderId: order.id, orderItemId: item.id, step: 'render' });
     }
     const stockShort = order.events.find((e) => e.reason?.startsWith('stock_short:'));
@@ -408,7 +416,7 @@ export class OrdersService {
       if (amount > 0 && order.status !== 'refunded' && order.status !== 'cancelled') await this.state.transition(order.id, 'refunded', { actorId, reason: `problem:${problem.kind}` });
       await this.email.queue('order.refunded', order.email, { number: order.number, refundCents: amount, reason: 'Sorry about the trouble with your order.' });
     } else if (problem.kind === 'faulty_file') {
-      for (const item of order.items.filter((i) => i.kitType === 'download')) {
+      for (const item of order.items.filter((i) => i.kitType === 'download' && !isParentLine(i.lineType))) {
         await this.prisma.orderItem.update({ where: { id: item.id }, data: { fileStatus: 'pending', downloadCount: 0 } });
         await this.jobs.enqueue('print-files', { orderId: order.id, orderItemId: item.id, step: 'render' });
       }
@@ -448,7 +456,7 @@ export class OrdersService {
   /** EC-DIG-02: support resets an item's download count after a check. Audited. */
   async resetDownloads(number: string, itemId: string, actorId: string, ip: string | null): Promise<void> {
     const order = await this.findByNumber(number);
-    const item = order?.items.find((i) => i.id === itemId && i.kitType === 'download');
+    const item = order?.items.find((i) => i.id === itemId && i.kitType === 'download' && !isParentLine(i.lineType));
     if (!order || !item) throw new ApiException(HttpStatus.NOT_FOUND, 'not_found', 'Item not found');
     await this.prisma.$transaction(async (tx) => {
       await tx.orderItem.update({ where: { id: item.id }, data: { downloadCount: 0 } });

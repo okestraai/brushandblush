@@ -8,6 +8,7 @@ import { Breadcrumbs, DesignCard, LoadError, NotFoundState, useTitle } from '../
 import { WishlistButton } from '../wishlist/WishlistButton';
 import { ReviewsSection } from './ReviewsSection';
 import { getConfigurator, onConfiguratorRegistered } from './slots';
+import { BundleNudge, DesignKitsStrip } from '../kits/DesignKits';
 
 const DETAIL: Record<string, string> = { simple: 'Simple', medium: 'Medium detail', intricate: 'Intricate detail' };
 const PAIRING: Record<string, string> = { woman_man: 'Woman & man', two_women: 'Two women', two_men: 'Two men' };
@@ -288,11 +289,17 @@ export function DesignPage() {
             )}
             <Divider variant="rule" className="my-8" />
             <ConfiguratorSlot design={d} />
+            <BundleNudge design={d} />
           </div>
         </div>
       </Container>
 
-      <Section tone="surface" className="mt-section">
+      {/* BUN-1: couples designs only; the strip renders nothing for kids designs (BUN-8, CAT-7). */}
+      <div className="mt-section">
+        <DesignKitsStrip design={d} />
+      </div>
+
+      <Section tone="surface">
         <Container size="content" className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeader

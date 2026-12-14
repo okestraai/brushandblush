@@ -69,13 +69,13 @@ export class FulfilmentService {
     const s = await this.prisma.shipment.findUniqueOrThrow({ where: { id: shipmentId }, include: { order: true, items: { include: { orderItem: true } } } });
     const address = s.addressSnapshot as unknown as ShipToAddress;
     const showPrices = !(s.isGift && s.hidePrices);
-    const parents = await this.prisma.orderItem.findMany({ where: { orderId: s.orderId, lineType: 'group_pack' } });
+    const parents = await this.prisma.orderItem.findMany({ where: { orderId: s.orderId, lineType: { in: ['group_pack', 'bundle'] } } });
     const lines: FulfilmentOrder['lines'] = [];
     for (const si of s.items) {
       const i = si.orderItem;
       const opts = i.options as ItemOptions;
       const parent = i.parentItemId ? parents.find((p) => p.id === i.parentItemId) : undefined;
-      // Group-pack shared supplies are packed with the first child of the pack.
+      // Group-pack and kit (BUN-1) shared supplies are packed with the first child of the pack.
       const firstChild = parent ? s.items.find((x) => x.orderItem.parentItemId === parent.id)?.orderItemId === i.id : false;
       const parentOpts = (parent?.options ?? {}) as ItemOptions;
       lines.push({

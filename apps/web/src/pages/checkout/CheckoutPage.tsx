@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronDown, Gift, Lock, MapPin, ShieldCheck } from 'lucide-react';
-import { POLICY_TEXT, type AddressInput, type CheckoutDestinationInput, type CheckoutQuoteResponse, type PriceChange, type ShippingMethodCode } from '@bb/contracts';
+import { POLICY_TEXT, isParentLine, type AddressInput, type CheckoutDestinationInput, type CheckoutQuoteResponse, type PriceChange, type ShippingMethodCode } from '@bb/contracts';
 import { Button, Card, Container, OptionCard, OptionGroup, PriceTag, Sheet, Skeleton, Stepper, cn, formatCents } from '@bb/ui';
 import { commerceApi, useCart, usePageTitle } from '../../lib/commerce';
 import { HttpError } from '../../lib/http';
 import { LineExtrasList, LineThumb, SummaryRow, inputClasses, prettySize, signedCents } from '../configurator/builderUi';
+import { cartLineTitle, cartLineTotal, parentLineSummary } from '../kits/kitLogic';
 
 const EMPTY: AddressInput = { name: '', line1: '', line2: '', city: '', region: '', postalCode: '', country: 'US' };
 
@@ -259,15 +260,16 @@ export function CheckoutPage() {
                     <LineThumb src={l.thumbnailUrl ?? l.children[0]?.thumbnailUrl} size="sm" />
                     <div className="min-w-0 flex-1 space-y-1.5">
                       <div className="flex items-start justify-between gap-3">
-                        <p className="min-w-0 text-small font-medium text-ink">{l.lineType === 'group_pack' ? `Group pack for ${l.headCount}` : l.designTitle}</p>
-                        <span className="text-small tabular-nums text-ink">{formatCents(l.lineTotalCents + l.children.reduce((n, c) => n + c.lineTotalCents, 0))}</span>
+                        <p className="min-w-0 text-small font-medium text-ink">{cartLineTitle(l)}</p>
+                        <span className="text-small tabular-nums text-ink">{formatCents(cartLineTotal(l))}</span>
                       </div>
-                      {l.lineType !== 'group_pack' && <p className="text-micro text-ink-muted">{`${prettySize(l.sizeLabel)}${l.kitType === 'download' ? ' · Download' : ` × ${l.copies}`}`}</p>}
+                      <p className="text-micro text-ink-muted">{isParentLine(l.lineType) ? parentLineSummary(l) : `${prettySize(l.sizeLabel)}${l.kitType === 'download' ? ' · Download' : ` × ${l.copies}`}`}</p>
+                      {(l.kitSavingCents ?? 0) > 0 && <p className="text-micro font-medium text-success">Kit saving {formatCents(l.kitSavingCents ?? 0)}</p>}
                       <LineExtrasList line={l} className="text-micro" />
                       {quote.twoAddressEnabled && l.kitType !== 'download' && (
                         <label className="flex items-center gap-2 text-micro text-ink-muted">
                           <MapPin aria-hidden className="h-3.5 w-3.5" />
-                          <select aria-label={`Send ${l.designTitle} to`} value={l.destination} onChange={(e) => void moveLine(l.id, Number(e.target.value) as 0 | 1)} className="min-h-[32px] rounded-[8px] border border-line-strong bg-surface px-2 text-small text-ink">
+                          <select aria-label={`Send ${cartLineTitle(l)} to`} value={l.destination} onChange={(e) => void moveLine(l.id, Number(e.target.value) as 0 | 1)} className="min-h-[32px] rounded-[8px] border border-line-strong bg-surface px-2 text-small text-ink">
                             <option value={0}>Address 1</option>
                             <option value={1}>Address 2</option>
                           </select>

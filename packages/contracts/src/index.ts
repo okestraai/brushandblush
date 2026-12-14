@@ -12,3 +12,4 @@ export * from './admin';
 export * from './commerce';
 export * from './custom';
 export * from './account';
+export * from './kits';

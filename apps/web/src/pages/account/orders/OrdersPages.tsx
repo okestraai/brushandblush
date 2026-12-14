@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Download, Package, ShoppingBag } from 'lucide-react';
 import type { OrderDto } from '@bb/contracts';
+import { topLevelItems } from '../../kits/kitLogic';
 import { Badge, Container, EmptyState, Skeleton, buttonClasses, cn, focusRing, formatCents } from '@bb/ui';
 import { commerceApi, usePageTitle } from '../../../lib/commerce';
 import { HttpError } from '../../../lib/http';
@@ -78,8 +79,8 @@ export function OrdersPage() {
                 <span className="flex flex-col gap-1">
                   <span className="font-display text-h3 font-normal text-ink">{o.number}</span>
                   <span className="text-small text-ink-muted">
-                    {new Date(o.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} · {o.items.filter((i) => i.lineType !== 'group_pack_child').length}{' '}
-                    {o.items.filter((i) => i.lineType !== 'group_pack_child').length === 1 ? 'item' : 'items'}
+                    {new Date(o.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} · {topLevelItems(o.items).length}{' '}
+                    {topLevelItems(o.items).length === 1 ? 'item' : 'items'}
                   </span>
                 </span>
                 <span className="flex items-center gap-4">

@@ -162,6 +162,21 @@ enum CartLineType {
   single
   group_pack
   group_pack_child
+  /// BUN-1: a curated or build-your-own couples kit: parent carries the shared supplies, children the art.
+  bundle
+  bundle_child
+}
+
+/// BUN-1: couples kits (even design counts) or group kits (people count chosen at purchase).
+enum BundleKind {
+  couples
+  group
+}
+
+enum BundleStatus {
+  draft
+  published
+  hidden
 }
 
 enum ReviewStatus {
@@ -229,19 +244,19 @@ model User {
   createdAt        DateTime  @default(now()) @map("created_at")
   updatedAt        DateTime  @updatedAt @map("updated_at")
 
-  addresses     Address[]
-  refreshTokens RefreshToken[]
-  carts         Cart[]
-  orders        Order[]
-  ownedDesigns  Design[]         @relation("CustomDesignOwner")
-  uploads       Upload[]
-  assignedCases ModerationCase[] @relation("CaseAssignee")
-  auditEntries  AuditLog[]
-  reviews       Review[]         @relation("ReviewAuthor")
-  moderatedReviews Review[]      @relation("ReviewModerator")
-  wishlists     Wishlist[]
-  designReviews DesignReview[] @relation("DesignReviewer")
-  orderNotes    OrderNote[]    @relation("OrderNoteAuthor")
+  addresses        Address[]
+  refreshTokens    RefreshToken[]
+  carts            Cart[]
+  orders           Order[]
+  ownedDesigns     Design[]         @relation("CustomDesignOwner")
+  uploads          Upload[]
+  assignedCases    ModerationCase[] @relation("CaseAssignee")
+  auditEntries     AuditLog[]
+  reviews          Review[]         @relation("ReviewAuthor")
+  moderatedReviews Review[]         @relation("ReviewModerator")
+  wishlists        Wishlist[]
+  designReviews    DesignReview[]   @relation("DesignReviewer")
+  orderNotes       OrderNote[]      @relation("OrderNoteAuthor")
 
   @@map("users")
 }
@@ -383,19 +398,20 @@ model Design {
   createdAt      DateTime           @default(now()) @map("created_at")
   updatedAt      DateTime           @updatedAt @map("updated_at")
 
-  collection Collection?       @relation(fields: [collectionId, audience], references: [id, audience], onDelete: Restrict, onUpdate: Cascade)
-  category   Category?         @relation(fields: [categoryId, collectionId], references: [id, collectionId], onDelete: Restrict, onUpdate: Cascade)
+  collection    Collection?       @relation(fields: [collectionId, audience], references: [id, audience], onDelete: Restrict, onUpdate: Cascade)
+  category      Category?         @relation(fields: [categoryId, collectionId], references: [id, collectionId], onDelete: Restrict, onUpdate: Cascade)
   /// Cascade (M1-F03a): a custom design is the customer's personal data and goes with a hard-deleted account.
-  owner      User?             @relation("CustomDesignOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
-  sourceJob  ConversionJob?    @relation(fields: [sourceJobId], references: [id], onDelete: SetNull)
-  reviews    Review[]
-  wishlisted WishlistItem[]
-  assets     DesignAsset[]
-  sizes      DesignSize[]
-  mediums    DesignMedium[]
-  cartItems  CartItem[]
-  orderItems OrderItem[]
-  merchViews MerchViewDesign[]
+  owner         User?             @relation("CustomDesignOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
+  sourceJob     ConversionJob?    @relation(fields: [sourceJobId], references: [id], onDelete: SetNull)
+  reviews       Review[]
+  wishlisted    WishlistItem[]
+  assets        DesignAsset[]
+  sizes         DesignSize[]
+  mediums       DesignMedium[]
+  cartItems     CartItem[]
+  orderItems    OrderItem[]
+  merchViews    MerchViewDesign[]
+  bundles       BundleDesign[]
   designReviews DesignReview[]
   generation    DesignGeneration?
 
@@ -481,28 +497,67 @@ model MerchViewDesign {
 
 // ─── Configuration (PRD §5) ────────────────────────────────────────────────────
 
-model SizeOption {
-  id                 String  @id @default(cuid())
-  code               String  @unique
-  label              String
-  widthIn            Decimal @map("width_in") @db.Decimal(5, 2)
-  heightIn           Decimal @map("height_in") @db.Decimal(5, 2)
-  aspectRatio        String  @map("aspect_ratio")
-  basePriceCents     Int     @map("base_price_cents")
-  downloadPriceCents Int     @map("download_price_cents")
-  /// docs/pricing.md: price of each additional copy at this size (ADM-6 editable).
-  additionalCopyCents Int    @default(0) @map("additional_copy_cents")
-  /// Legacy Duet-era column, back-filled into additional_copy_cents and unused (drop in a cleanup migration).
-  secondCopyCents     Int    @default(0) @map("second_copy_cents")
-  isDefault         Boolean @default(false) @map("is_default")
-  sortOrder          Int     @default(0) @map("sort_order")
-  active             Boolean @default(true)
+/// BUN-1/BUN-7: curated kits, made by the store and managed in admin. Couples-audience designs only (BUN-8, CAT-7).
+model Bundle {
+  id          String       @id @default(cuid())
+  storefront  Storefront   @default(main)
+  slug        String
+  name        String
+  description String       @default("")
+  kind        BundleKind
+  /// Couples kits: who is in every design of the kit (filters the kit listing). Null for mixed or group kits.
+  pairing     Pairing?
+  status      BundleStatus @default(draft)
+  sortOrder   Int          @default(0) @map("sort_order")
+  /// Overrides the BUNDLE_TIERS saving for this kit (0-50). Null = the tier for the chosen design count.
+  discountPct Int?         @map("discount_pct")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
 
-  designSizes DesignSize[]
-  assets      DesignAsset[]
-  rules       CompatibilityRule[]
-  cartItems   CartItem[]
-  fittingSupplies SupplyItem[] @relation("SupplyFitsSize")
+  designs    BundleDesign[]
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+
+  @@unique([storefront, slug])
+  @@map("bundles")
+}
+
+model BundleDesign {
+  bundleId  String @map("bundle_id")
+  designId  String @map("design_id")
+  /// Curator order: a smaller kit size takes the first N designs.
+  sortOrder Int    @default(0) @map("sort_order")
+
+  bundle Bundle @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  design Design @relation(fields: [designId], references: [id], onDelete: Cascade)
+
+  @@id([bundleId, designId])
+  @@index([designId])
+  @@map("bundle_designs")
+}
+
+model SizeOption {
+  id                  String  @id @default(cuid())
+  code                String  @unique
+  label               String
+  widthIn             Decimal @map("width_in") @db.Decimal(5, 2)
+  heightIn            Decimal @map("height_in") @db.Decimal(5, 2)
+  aspectRatio         String  @map("aspect_ratio")
+  basePriceCents      Int     @map("base_price_cents")
+  downloadPriceCents  Int     @map("download_price_cents")
+  /// docs/pricing.md: price of each additional copy at this size (ADM-6 editable).
+  additionalCopyCents Int     @default(0) @map("additional_copy_cents")
+  /// Legacy Duet-era column, back-filled into additional_copy_cents and unused (drop in a cleanup migration).
+  secondCopyCents     Int     @default(0) @map("second_copy_cents")
+  isDefault           Boolean @default(false) @map("is_default")
+  sortOrder           Int     @default(0) @map("sort_order")
+  active              Boolean @default(true)
+
+  designSizes     DesignSize[]
+  assets          DesignAsset[]
+  rules           CompatibilityRule[]
+  cartItems       CartItem[]
+  fittingSupplies SupplyItem[]        @relation("SupplyFitsSize")
 
   @@map("size_options")
 }
@@ -576,42 +631,42 @@ model CompatibilityRule {
 
 /// Stored in the private `uploads` container. Nothing converts until scans pass (MOD-8, MOD-9).
 model Upload {
-  id                String       @id @default(cuid())
-  userId            String       @map("user_id")
-  storageKey        String       @map("storage_key")
+  id                  String       @id @default(cuid())
+  userId              String       @map("user_id")
+  storageKey          String       @map("storage_key")
   /// Detected from content, never from the file name (NFR-7).
-  contentType       String       @map("content_type")
-  byteSize          Int          @map("byte_size")
-  sha256            String
-  perceptualHash    String?      @map("perceptual_hash")
-  status            UploadStatus @default(received)
-  consentAcceptedAt DateTime     @map("consent_accepted_at")
+  contentType         String       @map("content_type")
+  byteSize            Int          @map("byte_size")
+  sha256              String
+  perceptualHash      String?      @map("perceptual_hash")
+  status              UploadStatus @default(received)
+  consentAcceptedAt   DateTime     @map("consent_accepted_at")
   /// ContentClassifier + HashMatcher outputs (scores, labels, match refs). Never the image itself.
-  scanResults       Json?        @map("scan_results")
-  refusalReason     String?      @map("refusal_reason")
+  scanResults         Json?        @map("scan_results")
+  refusalReason       String?      @map("refusal_reason")
   /// Retention deadline (ACC-4). Ignored while status = frozen.
-  deleteAfter       DateTime     @map("delete_after")
-  frozenAt          DateTime?    @map("frozen_at")
-  deletedAt         DateTime?    @map("deleted_at")
-  createdAt         DateTime     @default(now()) @map("created_at")
-  updatedAt         DateTime     @updatedAt @map("updated_at")
+  deleteAfter         DateTime     @map("delete_after")
+  frozenAt            DateTime?    @map("frozen_at")
+  deletedAt           DateTime?    @map("deleted_at")
+  createdAt           DateTime     @default(now()) @map("created_at")
+  updatedAt           DateTime     @updatedAt @map("updated_at")
   // custom-outline-engineer (migration 20261213260000_custom_outlines). Trigger uploads_legal_hold_locked keeps a
   // frozen row's status, owner, storage key and deletion locked (MOD-10).
   /// MOD-12: which consent statement was accepted, and from where.
-  consentVersion       String?   @map("consent_version")
-  consentIp            String?   @map("consent_ip")
+  consentVersion      String?      @map("consent_version")
+  consentIp           String?      @map("consent_ip")
   /// Orientation-corrected, metadata-free working copy written by the imaging worker (CUS-1, NFR-7).
-  normalizedKey        String?   @map("normalized_key")
-  widthPx              Int?      @map("width_px")
-  heightPx             Int?      @map("height_px")
+  normalizedKey       String?      @map("normalized_key")
+  widthPx             Int?         @map("width_px")
+  heightPx            Int?         @map("height_px")
   /// Photo-quality metrics from the worker (blur, brightness, faces). Never image data.
-  quality              Json?
-  warnings             String[]  @default([])
-  regenerationsUsed    Int       @default(0) @map("regenerations_used")
+  quality             Json?
+  warnings            String[]     @default([])
+  regenerationsUsed   Int          @default(0) @map("regenerations_used")
   /// MOD-13: the one-business-day promise for an upload in review.
-  reviewReplyBy        DateTime? @map("review_reply_by")
-  outcomeEmailedAt     DateTime? @map("outcome_emailed_at")
-  deletionRequestedAt  DateTime? @map("deletion_requested_at")
+  reviewReplyBy       DateTime?    @map("review_reply_by")
+  outcomeEmailedAt    DateTime?    @map("outcome_emailed_at")
+  deletionRequestedAt DateTime?    @map("deletion_requested_at")
 
   /// Restrict (M1-F02, MOD-10): deleting a user never silently removes uploads; AccountService handles them and
   /// trigger uploads_frozen_no_delete refuses to delete a frozen (legal-hold) upload at all.
@@ -624,34 +679,34 @@ model Upload {
 }
 
 model ConversionJob {
-  id          String      @id @default(cuid())
-  uploadId    String      @map("upload_id")
-  detailLevel DetailLevel @map("detail_level")
-  status      JobStatus   @default(queued)
-  variantKeys String[]    @default([]) @map("variant_keys")
-  attempts    Int         @default(0)
-  error       String?
-  createdAt   DateTime    @default(now()) @map("created_at")
-  updatedAt   DateTime    @updatedAt @map("updated_at")
+  id               String      @id @default(cuid())
+  uploadId         String      @map("upload_id")
+  detailLevel      DetailLevel @map("detail_level")
+  status           JobStatus   @default(queued)
+  variantKeys      String[]    @default([]) @map("variant_keys")
+  attempts         Int         @default(0)
+  error            String?
+  createdAt        DateTime    @default(now()) @map("created_at")
+  updatedAt        DateTime    @updatedAt @map("updated_at")
   // custom-outline-engineer (migration 20261213260000_custom_outlines)
   /// Crop rectangle as fractions of the working copy.
   crop             Json?
-  orientation      String    @default("portrait")
-  seed             Int       @default(0)
-  isRegeneration   Boolean   @default(false) @map("is_regeneration")
+  orientation      String      @default("portrait")
+  seed             Int         @default(0)
+  isRegeneration   Boolean     @default(false) @map("is_regeneration")
   /// Worker result per variant + the MOD-11 rescan verdict. Keys only, never image data.
   variants         Json?
-  withheldCount    Int       @default(0) @map("withheld_count")
+  withheldCount    Int         @default(0) @map("withheld_count")
   /// retryable | service_down | policy | in_review
   failure          String?
-  startedAt        DateTime? @map("started_at")
-  finishedAt       DateTime? @map("finished_at")
-  durationMs       Int?      @map("duration_ms")
+  startedAt        DateTime?   @map("started_at")
+  finishedAt       DateTime?   @map("finished_at")
+  durationMs       Int?        @map("duration_ms")
   /// EC-CUS-09: email the customer when the conversion service is back.
-  notifyOnRecovery Boolean   @default(false) @map("notify_on_recovery")
-  notifiedAt       DateTime? @map("notified_at")
+  notifyOnRecovery Boolean     @default(false) @map("notify_on_recovery")
+  notifiedAt       DateTime?   @map("notified_at")
 
-  upload  Upload  @relation(fields: [uploadId], references: [id], onDelete: Cascade)
+  upload  Upload   @relation(fields: [uploadId], references: [id], onDelete: Cascade)
   designs Design[]
 
   @@index([uploadId])
@@ -661,17 +716,17 @@ model ConversionJob {
 // ─── Commerce ──────────────────────────────────────────────────────────────────
 
 model Cart {
-  id         String     @id @default(cuid())
-  storefront Storefront @default(main)
-  userId     String?    @map("user_id")
-  guestToken String?    @unique @map("guest_token")
+  id            String     @id @default(cuid())
+  storefront    Storefront @default(main)
+  userId        String?    @map("user_id")
+  guestToken    String?    @unique @map("guest_token")
   /// CHK-5: promo code entered on this cart (re-validated on every read).
-  promoCode  String?    @map("promo_code")
+  promoCode     String?    @map("promo_code")
   /// CFG-5: per-medium de-dup answers `{ [mediumId]: { choice: 'share' | 'each', lineCount } }`.
-  supplyChoices Json    @default("{}") @map("supply_choices")
-  expiresAt  DateTime?  @map("expires_at")
-  createdAt  DateTime   @default(now()) @map("created_at")
-  updatedAt  DateTime   @updatedAt @map("updated_at")
+  supplyChoices Json       @default("{}") @map("supply_choices")
+  expiresAt     DateTime?  @map("expires_at")
+  createdAt     DateTime   @default(now()) @map("created_at")
+  updatedAt     DateTime   @updatedAt @map("updated_at")
 
   user  User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
   items CartItem[]
@@ -681,82 +736,85 @@ model Cart {
 }
 
 model CartItem {
-  id             String       @id @default(cuid())
-  cartId         String       @map("cart_id")
+  id              String       @id @default(cuid())
+  cartId          String       @map("cart_id")
   /// CFG-7: `group_pack` parent (head count, shared supplies) with `group_pack_child` lines per design.
-  lineType       CartLineType @default(single) @map("line_type")
-  parentItemId   String?      @map("parent_item_id")
-  headCount      Int?         @map("head_count")
+  lineType        CartLineType @default(single) @map("line_type")
+  parentItemId    String?      @map("parent_item_id")
+  headCount       Int?         @map("head_count")
+  /// BUN-1: the curated kit this line came from (parent and children); null for build-your-own and single lines.
+  bundleId        String?      @map("bundle_id")
   /// CFG-8: which destination this line ships to (0 = first address, 1 = second). Ignored for downloads.
-  destination    Int          @default(0)
-  designId       String    @map("design_id")
-  sizeId         String    @map("size_id")
-  mediumId       String?   @map("medium_id")
-  kitType        KitType   @map("kit_type")
+  destination     Int          @default(0)
+  designId        String       @map("design_id")
+  sizeId          String       @map("size_id")
+  mediumId        String?      @map("medium_id")
+  kitType         KitType      @map("kit_type")
   /// Legacy (DECISIONS "Copies replace the Duet/Shared formats"): always null for new lines; `quantity` = copies.
-  format         KitFormat?
-  quantity       Int       @default(1)
-  addOnIds       String[]  @default([]) @map("add_on_ids")
+  format          KitFormat?
+  quantity        Int          @default(1)
+  addOnIds        String[]     @default([]) @map("add_on_ids")
   /// Quantity per add-on id in add_on_ids, `{ [supplyItemId]: qty }`; a missing id means 1 (commerce, 2026-12-13).
-  addOnQty       Json      @default("{}") @map("add_on_qty")
+  addOnQty        Json         @default("{}") @map("add_on_qty")
   /// Full kit only: supply sets on top of the included ones (one per COPIES_PER_SUPPLY_SET copies).
-  extraSupplySets Int      @default(0) @map("extra_supply_sets")
-  unitPriceCents Int       @map("unit_price_cents")
-  createdAt      DateTime  @default(now()) @map("created_at")
+  extraSupplySets Int          @default(0) @map("extra_supply_sets")
+  unitPriceCents  Int          @map("unit_price_cents")
+  createdAt       DateTime     @default(now()) @map("created_at")
   /// Full kit only: 12 or 24 colours.
-  supplySet      Int?      @map("supply_set")
+  supplySet       Int?         @map("supply_set")
   /// EC-CART-07: last write wins per item.
-  updatedAt      DateTime  @default(now()) @updatedAt @map("updated_at")
+  updatedAt       DateTime     @default(now()) @updatedAt @map("updated_at")
 
   cart     Cart       @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  bundle   Bundle?    @relation(fields: [bundleId], references: [id], onDelete: SetNull)
   parent   CartItem?  @relation("CartGroupPack", fields: [parentItemId], references: [id], onDelete: Cascade)
   children CartItem[] @relation("CartGroupPack")
   design   Design     @relation(fields: [designId], references: [id], onDelete: Restrict)
-  size   SizeOption @relation(fields: [sizeId], references: [id], onDelete: Restrict)
-  medium Medium?    @relation(fields: [mediumId], references: [id], onDelete: Restrict)
+  size     SizeOption @relation(fields: [sizeId], references: [id], onDelete: Restrict)
+  medium   Medium?    @relation(fields: [mediumId], references: [id], onDelete: Restrict)
 
   @@index([cartId])
   @@map("cart_items")
 }
 
 model Order {
-  id              String      @id @default(cuid())
-  storefront      Storefront  @default(main)
-  number          String      @unique
-  userId          String?     @map("user_id")
-  email           String
+  id                String      @id @default(cuid())
+  storefront        Storefront  @default(main)
+  number            String      @unique
+  userId            String?     @map("user_id")
+  email             String
   /// CHK-7: created only after payment succeeds, so the first status is `paid`.
-  status          OrderStatus @default(paid)
-  currency        String      @default("USD")
-  subtotalCents   Int         @map("subtotal_cents")
-  discountCents   Int         @default(0) @map("discount_cents")
-  shippingCents   Int         @default(0) @map("shipping_cents")
-  taxCents        Int         @default(0) @map("tax_cents")
-  totalCents      Int         @map("total_cents")
-  promoCodeId     String?     @map("promo_code_id")
+  status            OrderStatus @default(paid)
+  currency          String      @default("USD")
+  subtotalCents     Int         @map("subtotal_cents")
+  discountCents     Int         @default(0) @map("discount_cents")
+  shippingCents     Int         @default(0) @map("shipping_cents")
+  taxCents          Int         @default(0) @map("tax_cents")
+  totalCents        Int         @map("total_cents")
+  promoCodeId       String?     @map("promo_code_id")
   /// CHK-10 gifting. Per-destination overrides live on Shipment.
-  isGift          Boolean     @default(false) @map("is_gift")
-  giftMessage     String?     @map("gift_message")
-  hidePricesOnSlip Boolean    @default(false) @map("hide_prices_on_slip")
+  isGift            Boolean     @default(false) @map("is_gift")
+  giftMessage       String?     @map("gift_message")
+  hidePricesOnSlip  Boolean     @default(false) @map("hide_prices_on_slip")
   /// Legacy single address; with two-address shipping (CFG-8) each Shipment carries its own address.
-  shippingAddress Json?       @map("shipping_address")
-  billingAddress  Json?       @map("billing_address")
-  notes           String?
-  createdAt       DateTime    @default(now()) @map("created_at")
-  updatedAt       DateTime    @updatedAt @map("updated_at")
+  shippingAddress   Json?       @map("shipping_address")
+  billingAddress    Json?       @map("billing_address")
+  notes             String?
+  createdAt         DateTime    @default(now()) @map("created_at")
+  updatedAt         DateTime    @updatedAt @map("updated_at")
   /// CHK-7: the checkout session whose verified webhook created this order (one order per session).
-  checkoutSessionId String?   @unique @map("checkout_session_id")
+  checkoutSessionId String?     @unique @map("checkout_session_id")
   /// sha256 of the guest order-view token (`/order/:number?t=`), ACC-3.
-  accessTokenHash   String?   @map("access_token_hash")
+  accessTokenHash   String?     @map("access_token_hash")
 
-  user      User?              @relation(fields: [userId], references: [id], onDelete: SetNull)
-  promoCode PromoCode?         @relation(fields: [promoCodeId], references: [id], onDelete: SetNull)
-  items     OrderItem[]
-  payments  Payment[]
-  shipments Shipment[]
-  events    OrderStatusEvent[]
+  user       User?              @relation(fields: [userId], references: [id], onDelete: SetNull)
+  promoCode  PromoCode?         @relation(fields: [promoCodeId], references: [id], onDelete: SetNull)
+  items      OrderItem[]
+  payments   Payment[]
+  shipments  Shipment[]
+  events     OrderStatusEvent[]
   adminNotes OrderNote[]
-  problems  OrderProblem[]
+  problems   OrderProblem[]
 
   @@index([storefront, status])
   @@index([email])
@@ -765,43 +823,46 @@ model Order {
 
 /// Snapshot of design, options and price at purchase (PRD §12). Later catalog edits never change it.
 model OrderItem {
-  id             String       @id @default(cuid())
-  orderId        String       @map("order_id")
-  lineType       CartLineType @default(single) @map("line_type")
-  parentItemId   String?      @map("parent_item_id")
-  headCount      Int?         @map("head_count")
-  designId       String?      @map("design_id")
-  designTitle    String       @map("design_title")
-  rating         DesignRating
-  sizeLabel      String       @map("size_label")
-  mediumName     String?      @map("medium_name")
-  kitType        KitType      @map("kit_type")
+  id                 String       @id @default(cuid())
+  orderId            String       @map("order_id")
+  lineType           CartLineType @default(single) @map("line_type")
+  parentItemId       String?      @map("parent_item_id")
+  headCount          Int?         @map("head_count")
+  /// BUN-1: the kit this line came from; the kit name and size are snapshotted in `options`.
+  bundleId           String?      @map("bundle_id")
+  designId           String?      @map("design_id")
+  designTitle        String       @map("design_title")
+  rating             DesignRating
+  sizeLabel          String       @map("size_label")
+  mediumName         String?      @map("medium_name")
+  kitType            KitType      @map("kit_type")
   /// Legacy: null for new orders; `quantity` = copies.
-  format         KitFormat?
-  quantity       Int
-  unitPriceCents Int          @map("unit_price_cents")
-  lineTotalCents Int          @map("line_total_cents")
-  options        Json         @default("{}")
+  format             KitFormat?
+  quantity           Int
+  unitPriceCents     Int          @map("unit_price_cents")
+  lineTotalCents     Int          @map("line_total_cents")
+  options            Json         @default("{}")
   /// DIG-5: per-item download limit (admin can reset) and count.
-  downloadLimit  Int?         @map("download_limit")
-  downloadCount  Int          @default(0) @map("download_count")
+  downloadLimit      Int?         @map("download_limit")
+  downloadCount      Int          @default(0) @map("download_count")
   /// FUL-1 / DIG-2 rendered files in the `print-files` container (vector PDF + 300 DPI PNG).
-  printFileKey   String?      @map("print_file_key")
-  pngFileKey     String?      @map("png_file_key")
+  printFileKey       String?      @map("print_file_key")
+  pngFileKey         String?      @map("png_file_key")
   /// pending | rendering | ready | failed
-  fileStatus     String       @default("pending") @map("file_status")
-  filesReadyAt   DateTime?    @map("files_ready_at")
+  fileStatus         String       @default("pending") @map("file_status")
+  filesReadyAt       DateTime?    @map("files_ready_at")
   /// DIG-9: the first successful file request makes a download non-refundable.
-  firstDownloadedAt DateTime? @map("first_downloaded_at")
+  firstDownloadedAt  DateTime?    @map("first_downloaded_at")
   /// EC-FUL-01: a rejected print file is regenerated once automatically.
-  printRegenerations Int      @default(0) @map("print_regenerations")
+  printRegenerations Int          @default(0) @map("print_regenerations")
 
-  order         Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  parent        OrderItem?     @relation("OrderGroupPack", fields: [parentItemId], references: [id], onDelete: Cascade)
-  children      OrderItem[]    @relation("OrderGroupPack")
-  design        Design?        @relation(fields: [designId], references: [id], onDelete: SetNull)
-  shipmentItems ShipmentItem[]
-  reviews       Review[]
+  order          Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  bundle         Bundle?         @relation(fields: [bundleId], references: [id], onDelete: SetNull)
+  parent         OrderItem?      @relation("OrderGroupPack", fields: [parentItemId], references: [id], onDelete: Cascade)
+  children       OrderItem[]     @relation("OrderGroupPack")
+  design         Design?         @relation(fields: [designId], references: [id], onDelete: SetNull)
+  shipmentItems  ShipmentItem[]
+  reviews        Review[]
   downloadEvents DownloadEvent[]
 
   @@index([orderId])
@@ -894,20 +955,20 @@ model ShipmentItem {
 
 /// Moderated before display (CAT-10). Photos live in the private `uploads` container.
 model Review {
-  id           String       @id @default(cuid())
-  designId     String       @map("design_id")
-  userId       String       @map("user_id")
-  orderItemId  String?      @map("order_item_id")
+  id            String       @id @default(cuid())
+  designId      String       @map("design_id")
+  userId        String       @map("user_id")
+  orderItemId   String?      @map("order_item_id")
   /// 1-5 (CHECK reviews_rating_range).
-  rating       Int
-  title        String?
-  body         String       @default("")
-  photoKeys    String[]     @default([]) @map("photo_keys")
-  status       ReviewStatus @default(pending)
-  moderatedById String?     @map("moderated_by_id")
-  moderatedAt  DateTime?    @map("moderated_at")
-  createdAt    DateTime     @default(now()) @map("created_at")
-  updatedAt    DateTime     @updatedAt @map("updated_at")
+  rating        Int
+  title         String?
+  body          String       @default("")
+  photoKeys     String[]     @default([]) @map("photo_keys")
+  status        ReviewStatus @default(pending)
+  moderatedById String?      @map("moderated_by_id")
+  moderatedAt   DateTime?    @map("moderated_at")
+  createdAt     DateTime     @default(now()) @map("created_at")
+  updatedAt     DateTime     @updatedAt @map("updated_at")
 
   design      Design     @relation(fields: [designId], references: [id], onDelete: Cascade)
   user        User       @relation("ReviewAuthor", fields: [userId], references: [id], onDelete: Cascade)

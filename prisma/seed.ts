@@ -22,6 +22,7 @@ import {
   EXTRA_SCENES,
   KIDS_AGE_BANDS,
   KIDS_DETAIL,
+  LAUNCH_KITS,
   MEDIUMS,
   ORIENTATIONS,
   SAMPLE_SCENES,
@@ -45,6 +46,7 @@ export interface SeedSummary {
   categories: number;
   designs: number;
   merchViews: number;
+  kitsCreated: number;
 }
 
 function storageFor(env: Env): StorageService {
@@ -335,6 +337,33 @@ export async function runSeed(prisma: PrismaClient, env: Env, opts: SeedOptions 
     await prisma.merchViewDesign.createMany({ data: picks.map((d, idx) => ({ viewId: view.id, designId: d.id, sortOrder: idx })) });
   }
 
+  // ── Curated kits (BUN-1): create missing kits only, so admin edits (BUN-7) survive a reseed ──
+  let kitsCreated = 0;
+  for (const [i, k] of LAUNCH_KITS.entries()) {
+    const exists = await prisma.bundle.findUnique({ where: { storefront_slug: { storefront: 'main', slug: k.slug } } });
+    if (exists) continue;
+    const designs = await prisma.design.findMany({ where: { storefront: 'main', slug: { in: k.designs }, audience: 'couples', isCustom: false }, select: { id: true, slug: true, status: true } });
+    const ordered = k.designs.map((s) => designs.find((d) => d.slug === s)).filter((d): d is (typeof designs)[number] => !!d);
+    const live = ordered.filter((d) => d.status === 'published').length;
+    // Publish only a complete kit (every design live; couples kits even); otherwise keep it as a draft to fix in admin.
+    const publishable = live === k.designs.length && live >= 2 && (k.kind === 'group' || live % 2 === 0);
+    await prisma.bundle.create({
+      data: {
+        storefront: 'main',
+        slug: k.slug,
+        name: k.name,
+        description: k.description,
+        kind: k.kind,
+        pairing: k.pairing,
+        status: publishable ? 'published' : 'draft',
+        sortOrder: i * 10,
+        designs: { create: ordered.map((d, idx) => ({ designId: d.id, sortOrder: idx })) },
+      },
+    });
+    kitsCreated++;
+    if (!publishable) log(`kit ${k.slug} saved as a draft: ${live} of ${k.designs.length} designs are published`);
+  }
+
   return {
     sizes: SIZES.length,
     mediums: MEDIUMS.length,
@@ -344,6 +373,7 @@ export async function runSeed(prisma: PrismaClient, env: Env, opts: SeedOptions 
     categories: categoryCount,
     designs: designCount,
     merchViews: LAUNCH_MERCH_VIEWS.length,
+    kitsCreated,
   };
 }
 

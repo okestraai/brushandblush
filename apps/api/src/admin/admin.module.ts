@@ -4,6 +4,7 @@ import { AdminConsoleController, CatalogAdminController, CommerceAdminController
 import { DesignAdminService } from './design-admin.service';
 import { OrdersAdminService } from './orders-admin.service';
 import { PrintPackageService } from './print-package.service';
+import { KitsAdminController, KitsAdminService } from './kits-admin';
 
 /**
  * M6 admin console API (admin-pipeline-engineer), under /api/admin. Orders use commerce's services; settings
@@ -12,8 +13,8 @@ import { PrintPackageService } from './print-package.service';
  */
 @Module({
   imports: [CommerceModule],
-  controllers: [AdminConsoleController, ReviewQueueController, CatalogAdminController, CommerceAdminController],
-  providers: [DesignAdminService, OrdersAdminService, PrintPackageService],
+  controllers: [AdminConsoleController, ReviewQueueController, CatalogAdminController, CommerceAdminController, KitsAdminController],
+  providers: [DesignAdminService, OrdersAdminService, PrintPackageService, KitsAdminService],
   exports: [DesignAdminService],
 })
 export class AdminModule {}

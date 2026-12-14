@@ -44,7 +44,7 @@ interface NavEntry {
   to: string;
   label: string;
   /** Mega-menu content key (desktop). */
-  menu?: 'couples' | 'groups' | 'kids';
+  menu?: 'couples' | 'groups' | 'kids' | 'kits';
 }
 
 const MAIN_NAV: NavEntry[] = [
@@ -52,6 +52,13 @@ const MAIN_NAV: NavEntry[] = [
   { to: '/groups', label: 'Groups', menu: 'groups' },
   { to: '/kids', label: 'Kids', menu: 'kids' },
   { to: '/custom', label: 'Custom' },
+  { to: '/kits', label: 'Kits', menu: 'kits' },
+];
+/** BUN-1, BUN-5: kits menu (desktop mega-menu and the phone menu). Couples and groups only; not in the kids nav (the shared footer links kits, as it links "For two"). */
+const KITS_LINKS: Array<{ to: string; label: string }> = [
+  { to: '/kits?kind=couples', label: 'Couples kits' },
+  { to: '/kits?kind=group', label: 'Group kits' },
+  { to: '/kits/build', label: 'Art only (build your own)' },
 ];
 const KIDS_NAV: NavEntry[] = [
   { to: '/kids', label: 'All kids designs' },
@@ -69,6 +76,8 @@ const FOOTER_COLUMNS: Array<{ title: string; links: Array<{ to: string; label: s
       { to: '/kids', label: 'Kids' },
       { to: '/custom', label: 'From your photo' },
       { to: '/groups/pack', label: 'Build a group pack' },
+      { to: '/kits', label: 'Curated kits' },
+      { to: '/kits/build', label: 'Build an art bundle' },
     ],
   },
   {
@@ -237,6 +246,7 @@ const MENU_FEATURE: Record<NonNullable<NavEntry['menu']>, { image: LifestyleImag
   couples: { image: 'for-two', eyebrow: 'The couples collection', title: 'An evening for two', to: '/couples', cta: 'Shop all couples scenes' },
   groups: { image: 'groups', eyebrow: 'Parties & get-togethers', title: 'One host, everyone paints', to: '/groups/pack', cta: 'Build a group pack' },
   kids: { image: 'kids', eyebrow: 'For little artists', title: 'Washable, kid-safe kits', to: '/kids', cta: 'Shop all kids designs' },
+  kits: { image: 'kit-flatlay', eyebrow: 'Curated kits', title: 'Several scenes, one box', to: '/kits', cta: 'See all kits' },
 };
 
 function MegaPanel({ menu, nav, id, onNavigate }: { menu: NonNullable<NavEntry['menu']>; nav: CatalogNav | null; id: string; onNavigate: () => void }) {
@@ -248,7 +258,9 @@ function MegaPanel({ menu, nav, id, onNavigate }: { menu: NonNullable<NavEntry['
           { to: '/groups/pack', label: 'Build a group pack' },
           { to: '/groups/events', label: 'Events for 30+' },
         ]
-      : [
+      : menu === 'kits'
+        ? KITS_LINKS
+        : [
           { to: `/${menu}`, label: menu === 'kids' ? 'All kids designs' : 'All couples scenes' },
           ...(nav?.collections.find((c) => c.slug === menu)?.categories ?? []).map((c) => ({ to: `/${menu}/${c.slug}`, label: c.name })),
         ];
@@ -256,7 +268,7 @@ function MegaPanel({ menu, nav, id, onNavigate }: { menu: NonNullable<NavEntry['
     <div id={id} className="absolute inset-x-0 top-full border-t border-line bg-surface shadow-e3 motion-safe:animate-fade-in">
       <Container size="wide" className="grid grid-cols-12 gap-10 py-10">
         <div className="col-span-7 xl:col-span-8">
-          <Eyebrow rule>{menu === 'groups' ? 'Groups' : menu === 'kids' ? 'Kids' : 'Couples'}</Eyebrow>
+          <Eyebrow rule>{menu === 'groups' ? 'Groups' : menu === 'kids' ? 'Kids' : menu === 'kits' ? 'Kits' : 'Couples'}</Eyebrow>
           <ul className={cn('mt-6 grid gap-x-10 gap-y-1', links.length > 6 ? 'grid-cols-3' : 'grid-cols-2')}>
             {links.map((l) => (
               <li key={l.to}>
@@ -433,14 +445,26 @@ export function Layout() {
             {variant === 'kids' ? 'Kids' : 'Shop'}
           </Eyebrow>
           {nav.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              className={cn('flex min-h-[56px] items-center justify-between gap-3 rounded-[8px] font-display text-h2 font-normal text-ink hover:text-primary', focusRing)}
-            >
-              {n.label}
-              {n.to === '/custom' ? <CustomBadge /> : <ArrowRight aria-hidden strokeWidth={1.25} className="h-5 w-5 text-ink-muted" />}
-            </Link>
+            <div key={n.to}>
+              <Link
+                to={n.to}
+                className={cn('flex min-h-[56px] items-center justify-between gap-3 rounded-[8px] font-display text-h2 font-normal text-ink hover:text-primary', focusRing)}
+              >
+                {n.label}
+                {n.to === '/custom' ? <CustomBadge /> : <ArrowRight aria-hidden strokeWidth={1.25} className="h-5 w-5 text-ink-muted" />}
+              </Link>
+              {n.menu === 'kits' && (
+                <ul aria-label="Kits" className="mb-2 flex flex-wrap gap-x-4 gap-y-1">
+                  {KITS_LINKS.map((k) => (
+                    <li key={k.to}>
+                      <Link to={k.to} className={cn('inline-flex min-h-tap items-center rounded-[8px] text-small text-ink-muted hover:text-ink', focusRing)}>
+                        {k.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           ))}
           <Divider variant="rule" className="my-6" />
           {[

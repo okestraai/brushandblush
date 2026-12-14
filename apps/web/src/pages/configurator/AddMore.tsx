@@ -9,6 +9,7 @@ import { useSceneQuote } from './useSceneQuote';
 import { Adjustments, DeliverySizeFields, MediumFields } from './SelectionFields';
 import { ExtrasEditor } from './ExtrasEditor';
 import { LineThumb, inputClasses, prettySize } from './builderUi';
+import { cartLineTitle } from '../kits/kitLogic';
 
 const toScene = (d: DesignSummary): SceneDesign => ({ id: d.id, slug: d.slug, title: d.title, audience: d.audience, previewUrl: d.previewUrl });
 
@@ -241,7 +242,7 @@ export function InCartList({ lines }: { lines: CartLine[] }) {
           <li key={l.id} className="flex items-center gap-3 py-2.5 text-small first:pt-0 last:pb-0">
             <LineThumb src={l.thumbnailUrl} size="sm" className="!w-10" />
             <span className="min-w-0 flex-1 text-ink">
-              {l.lineType === 'group_pack' ? `Group pack for ${l.headCount}` : l.designTitle}
+              {cartLineTitle(l)}
               {l.isCustom ? ' (your photo)' : ''}
               {extrasSummary(l) ? <span className="text-ink-muted">{` · ${extrasSummary(l)}`}</span> : ''}
             </span>

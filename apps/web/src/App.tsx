@@ -8,6 +8,7 @@ import { Layout } from './layout/Layout';
 import { ScrollToTop } from './layout/ScrollToTop';
 import { commerceRoutes } from './pages/commerce-routes';
 import { customRoutes } from './pages/custom/routes';
+import { kitsRoutes } from './pages/kits/routes';
 
 /**
  * Routes. Layout / nav belong to commerce-engineer (wrap these in a layout route); other lanes append routes only.
@@ -26,6 +27,7 @@ export function App() {
                 {catalogRoutes()}
                 {commerceRoutes()}
                 {customRoutes()}
+                {kitsRoutes()}
                 <Route path="status" element={<HealthCheck />} />
               </Route>
             </Routes>

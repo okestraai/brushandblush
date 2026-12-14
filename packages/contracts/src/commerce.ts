@@ -21,6 +21,8 @@ export const COMMERCE_ROUTES = {
   cartSupplyChoices: '/api/cart/supply-choices',
   cartAcceptPrices: '/api/cart/accept-prices',
   groupPacks: '/api/cart/group-packs',
+  /** BUN-1: add a kit (curated or build-your-own); see KIT_ROUTES. */
+  kits: '/api/cart/bundles',
   eventEnquiries: '/api/events/enquiries',
   checkoutQuote: '/api/checkout/quote',
   checkoutSessions: '/api/checkout/sessions',
@@ -237,6 +239,10 @@ export interface CartLine {
   promoEligible: boolean | null;
   /** CFG-5: this kit shares one supply set with the other kits of its medium. */
   sharesSupplySet: boolean;
+  /** BUN-1: kit and group-pack lines from a curated kit (slug null for a build-your-own bundle). */
+  kit: { id: string | null; slug: string | null; name: string } | null;
+  /** BUN-6: kit parent lines: what the kit saves against buying its designs one by one. */
+  kitSavingCents?: number;
   children: CartLine[];
 }
 
@@ -485,6 +491,8 @@ export interface OrderItemDto {
   /** Extras snapshot (commerce, 2026-12-13). */
   addOns: Array<{ name: string; qty: number }>;
   extraSupplySets: number;
+  /** BUN-1: the kit this line came from (snapshot), on parent and child lines. */
+  kitName: string | null;
 }
 
 export interface ShipmentDto {

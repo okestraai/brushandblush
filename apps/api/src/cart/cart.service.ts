@@ -12,6 +12,9 @@ import {
   type CartPreviewRequest,
   type CartPromo,
   type GroupPackRequest,
+  type AddKitRequest,
+  isChildLine,
+  isParentLine,
   type SupplyChoice,
   type SupplyPrompt,
   type UpdateCartItemRequest,
@@ -22,13 +25,16 @@ import { REDIS } from '../redis/redis.module';
 import { ApiException } from '../common/api-exception';
 import { PricingService, type LoadedDesign, type Viewer } from '../pricing/pricing.service';
 import { AssetService } from '../assets/asset.service';
+import { KitsService } from '../kits/kits.service';
 import {
   addOnById,
   addOnsOf,
   blocksFor,
   EXTRA_SETS_MAX,
   GroupPackError,
+  BundleError,
   linePrice,
+  priceBundle,
   priceGroupPack,
   supplyFor,
   supplySavingCents,
@@ -76,6 +82,7 @@ export class CartService {
     private readonly settings: SettingsService,
     @Inject(REDIS) private readonly redis: Redis,
     private readonly assets: AssetService,
+    private readonly kits: KitsService,
   ) {}
 
   // ── identity and persistence ────────────────────────────────────────────────
@@ -170,8 +177,8 @@ export class CartService {
         for (const row of updates.values()) await tx.cartItem.update({ where: { id: row.id }, data: rowData(row) });
         if (moves.length) await tx.cartItem.updateMany({ where: { id: { in: moves } }, data: { cartId: cart.id } });
         if (drops.length) await tx.cartItem.deleteMany({ where: { id: { in: drops } } });
-        // Group packs move whole (parent + children).
-        await tx.cartItem.updateMany({ where: { cartId: guest.id, lineType: { in: ['group_pack', 'group_pack_child'] } }, data: { cartId: cart.id } });
+        // Group packs and kits move whole (parent + children).
+        await tx.cartItem.updateMany({ where: { cartId: guest.id, lineType: { in: ['group_pack', 'group_pack_child', 'bundle', 'bundle_child'] } }, data: { cartId: cart.id } });
         await tx.cart.delete({ where: { id: guest.id } });
       });
       return true;
@@ -214,6 +221,14 @@ export class CartService {
       else thumbs.set(d.id, purchasable.get(d.id) ? (await this.assets.signPrivate(a.container as Parameters<AssetService['signPrivate']>[0], a.storageKey, { ttlSeconds: 3600 })).url : null);
     }
     const currentPrices = new Map<string, number>();
+    // BUN-1: kit names for kit and group-pack lines that came from a curated kit.
+    const kitIds = [...new Set(cart.items.map((i) => i.bundleId).filter((x): x is string => !!x))];
+    const kitRows = new Map((kitIds.length ? await this.prisma.bundle.findMany({ where: { id: { in: kitIds } } }) : []).map((b) => [b.id, b]));
+    const kitOf = (item: ItemRow): CartLine['kit'] => {
+      const k = item.bundleId ? kitRows.get(item.bundleId) : undefined;
+      if (k) return { id: k.id, slug: k.slug, name: k.name };
+      return item.lineType === 'bundle' ? { id: null, slug: null, name: 'Your art bundle' } : null;
+    };
 
     const toLine = (
       item: ItemRow,
@@ -271,6 +286,7 @@ export class CartService {
         alternatives,
         promoEligible: null,
         sharesSupplySet: false,
+        kit: kitOf(item),
         children: [],
       };
     };
@@ -365,6 +381,48 @@ export class CartService {
       }
       lines.push(parentLine);
     }
+    // Kits (BUN-1): parent carries the one shared supply set (Full kit), children the art after the kit saving.
+    for (const parent of cart.items.filter((i) => i.lineType === 'bundle')) {
+      const children = cart.items.filter((i) => i.parentItemId === parent.id).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id));
+      const childDesigns = children.map((c) => ({ c, design: designs.get(c.designId) }));
+      let bp: ReturnType<typeof priceBundle> | null = null;
+      let reason = 'A design in this kit is no longer available.';
+      const kitType = parent.kitType;
+      if (!childDesigns.some((x) => !x.design || !purchasable.get(x.c.designId)) && (kitType === 'download' || catalog.mediums.some((m) => m.id === parent.mediumId))) {
+        try {
+          const blocked = childDesigns
+            .map((x) => blocksFor(catalog, x.design!, { designId: x.c.designId, sizeId: parent.sizeId, mediumId: parent.mediumId, kitType, supplySet: kitType === 'full_kit' ? ((parent.supplySet as 12 | 24 | null) ?? 12) : null, copies: x.c.quantity, addOnIds: [], addOns: [], extraSupplySets: 0 }))
+            .find((b) => b.length);
+          if (blocked) reason = blocked[0].reason;
+          else
+            bp = priceBundle(catalog, {
+              designs: childDesigns.map((x) => x.design!),
+              sizeId: parent.sizeId,
+              mediumId: parent.mediumId,
+              kitType,
+              supplySet: kitType === 'full_kit' ? ((parent.supplySet as 12 | 24 | null) ?? 12) : null,
+              copiesEach: children[0]?.quantity ?? 1,
+              discountPct: parent.bundleId ? (kitRows.get(parent.bundleId)?.discountPct ?? null) : null,
+            });
+        } catch (e) {
+          if (!(e instanceof BundleError)) throw e;
+          reason = e.reason;
+        }
+      }
+      let parentLine: CartLine;
+      if (!bp) {
+        parentLine = toLine(parent, parent.unitPriceCents, 'unavailable', reason, null);
+        parentLine.children = children.map((c) => toLine(c, c.unitPriceCents, 'unavailable', null, null));
+      } else {
+        const changed = bp.parentCents !== parent.unitPriceCents || children.some((c, i) => bp.children[i].lineCents !== c.unitPriceCents);
+        parentLine = toLine(parent, bp.parentCents, changed ? 'price_changed' : 'ok', changed ? 'Price updated since you added it.' : null, null);
+        parentLine.children = children.map((c, i) => toLine(c, bp.children[i].lineCents, changed ? 'price_changed' : 'ok', null, null));
+        parentLine.lineTotalCents = bp.totalCents;
+        parentLine.kitSavingCents = bp.savingCents;
+        if (changed) parentLine.previousLineTotalCents = parent.unitPriceCents + children.reduce((n, c) => n + c.unitPriceCents, 0);
+      }
+      lines.push(parentLine);
+    }
 
     // CFG-5 supply de-dup across Full-kit lines of one medium.
     const choices = (cart.supplyChoices ?? {}) as Record<string, { choice: SupplyChoice; lineCount: number }>;
@@ -404,6 +462,7 @@ export class CartService {
         if (!set) continue;
         let n: number;
         if (l.lineType === 'group_pack') n = supplySetsNeeded(catalog.settings, l.headCount ?? 2);
+        else if (l.lineType === 'bundle') n = 1;
         else {
           const packsIncluded = !l.sharesSupplySet || !keptShare.has(l.mediumId ?? '');
           if (l.sharesSupplySet) keptShare.add(l.mediumId ?? '');
@@ -444,7 +503,7 @@ export class CartService {
         shippedSubtotalCents: shippedSubtotal,
         downloadSubtotalCents: subtotal - shippedSubtotal,
       },
-      itemCount: lines.reduce((n, l) => n + (l.lineType === 'group_pack' ? l.children.reduce((m, c) => m + c.copies, 0) : l.copies), 0),
+      itemCount: lines.reduce((n, l) => n + (isParentLine(l.lineType) ? l.children.reduce((m, c) => m + c.copies, 0) : l.copies), 0),
       hasShipped: lines.some((l) => l.kitType !== 'download'),
       hasDownload: lines.some((l) => l.kitType === 'download'),
       checkoutBlocked: blockers.length > 0,
@@ -611,6 +670,7 @@ export class CartService {
         lineType: 'single',
         parentItemId: null,
         headCount: null,
+        bundleId: null,
         destination,
         designId: design.id,
         format: null,
@@ -657,12 +717,12 @@ export class CartService {
     const item = cart.items.find((i) => i.id === itemId);
     if (!item) throw new ApiException(HttpStatus.NOT_FOUND, 'not_found', 'That item is not in your cart');
     if (item.lineType !== 'single') {
-      if (item.lineType === 'group_pack' && patch.destination !== undefined && Object.keys(patch).length === 1) {
+      if (isParentLine(item.lineType) && patch.destination !== undefined && Object.keys(patch).length === 1) {
         const destination = await this.destinationFor(patch.destination);
         await this.prisma.cartItem.updateMany({ where: { OR: [{ id: item.id }, { parentItemId: item.id }] }, data: { destination } });
         return;
       }
-      throw new ApiException(HttpStatus.CONFLICT, 'group_pack_line', 'Change a group pack by removing it and building it again');
+      throw new ApiException(HttpStatus.CONFLICT, 'group_pack_line', item.lineType === 'bundle' || item.lineType === 'bundle_child' ? 'Change a kit by removing it and choosing it again' : 'Change a group pack by removing it and building it again');
     }
     const [design, catalog] = await Promise.all([this.pricing.loadDesign(item.designId, viewer), this.pricing.catalog()]);
     const sel = selectionOf(item);
@@ -704,7 +764,7 @@ export class CartService {
   async removeItem(cart: CartRow, itemId: string): Promise<void> {
     const item = cart.items.find((i) => i.id === itemId);
     if (!item) throw new ApiException(HttpStatus.NOT_FOUND, 'not_found', 'That item is not in your cart');
-    if (item.lineType === 'group_pack_child') throw new ApiException(HttpStatus.CONFLICT, 'group_pack_line', 'Remove the whole group pack instead');
+    if (isChildLine(item.lineType)) throw new ApiException(HttpStatus.CONFLICT, 'group_pack_line', item.lineType === 'bundle_child' ? 'Remove the whole kit instead' : 'Remove the whole group pack instead');
     await this.prisma.cartItem.delete({ where: { id: item.id } });
   }
 
@@ -729,7 +789,7 @@ export class CartService {
   }
 
   /** CFG-7 group pack: head count, one design or a mix, shared supplies sized to the head count. */
-  async addGroupPack(cart: CartRow, req: GroupPackRequest, viewer: Viewer | null): Promise<void> {
+  async addGroupPack(cart: CartRow, req: GroupPackRequest, viewer: Viewer | null, bundleId: string | null = null): Promise<void> {
     if (!(await this.settings.get('GROUP_PACKS_ENABLED'))) throw new ApiException(HttpStatus.FORBIDDEN, 'group_packs_disabled', 'Group packs are not available right now');
     const catalog = await this.pricing.catalog();
     const copies = req.designs.reduce((n, d) => n + d.copies, 0);
@@ -764,11 +824,68 @@ export class CartService {
     const destination = await this.destinationFor(req.destination);
     await this.prisma.$transaction(async (tx) => {
       const parent = await tx.cartItem.create({
-        data: { cartId: cart.id, lineType: 'group_pack', headCount: req.headCount, designId: designs[0].design.id, sizeId: size.id, mediumId: medium.id, kitType: req.kitType, supplySet, quantity: 1, unitPriceCents: gp.parentCents, destination },
+        data: { cartId: cart.id, lineType: 'group_pack', bundleId, headCount: req.headCount, designId: designs[0].design.id, sizeId: size.id, mediumId: medium.id, kitType: req.kitType, supplySet, quantity: 1, unitPriceCents: gp.parentCents, destination },
       });
       for (const [i, d] of designs.entries()) {
         await tx.cartItem.create({
-          data: { cartId: cart.id, lineType: 'group_pack_child', parentItemId: parent.id, designId: d.design.id, sizeId: size.id, mediumId: medium.id, kitType: 'outline_only', quantity: d.copies, unitPriceCents: gp.children[i].lineCents, destination },
+          data: { cartId: cart.id, lineType: 'group_pack_child', bundleId, parentItemId: parent.id, designId: d.design.id, sizeId: size.id, mediumId: medium.id, kitType: 'outline_only', quantity: d.copies, unitPriceCents: gp.children[i].lineCents, destination },
+        });
+      }
+    });
+  }
+
+  /**
+   * BUN-1..6: add a kit (curated or build-your-own) as one parent line and a child line per design. Group kits are
+   * group packs (shared supplies per head count). The request must resolve exactly: anything the quote had to change
+   * (a size not offered by every design, a sold-out set) is refused with its reason instead of bought silently.
+   */
+  async addKit(cart: CartRow, req: AddKitRequest, viewer: Viewer | null): Promise<void> {
+    const { quote, resolved, picked } = await this.kits.quote(req, viewer);
+    const changed = quote.adjustments.find((a) => a.field !== 'kitSize' || req.kitSize !== undefined);
+    if (changed) throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, 'option_unavailable', changed.message, { field: changed.field });
+    if (resolved.kind === 'group') {
+      if (picked.kitType === 'download' || !picked.mediumId) throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, 'option_unavailable', 'Group kits are printed and shipped');
+      return this.addGroupPack(
+        cart,
+        {
+          headCount: resolved.headCount ?? 2,
+          sizeId: picked.sizeId,
+          mediumId: picked.mediumId,
+          kitType: picked.kitType,
+          supplySet: picked.kitType === 'full_kit' ? picked.supplySet : null,
+          designs: resolved.designs.map((d, i) => ({ designId: d.id, copies: resolved.copies[i] })),
+          destination: req.destination,
+        },
+        viewer,
+        resolved.kit?.id ?? null,
+      );
+    }
+    const kitType = quote.selection.kitType;
+    const destination = kitType === 'download' ? 0 : await this.destinationFor(req.destination);
+    const supplySet = kitType === 'full_kit' ? quote.selection.supplySet : null;
+    const parentCents = quote.supplies ? quote.supplies.count * quote.supplies.unitCents : 0;
+    await this.prisma.$transaction(async (tx) => {
+      const parent = await tx.cartItem.create({
+        data: { cartId: cart.id, lineType: 'bundle', bundleId: resolved.kit?.id ?? null, designId: quote.designs[0].design.id, sizeId: picked.sizeId, mediumId: kitType === 'download' ? null : picked.mediumId, kitType, supplySet, quantity: 1, unitPriceCents: parentCents, destination },
+      });
+      // createdAt can tie inside one transaction: stamp increasing times so the kit keeps its curator order.
+      const t0 = Date.now();
+      for (const [i, d] of quote.designs.entries()) {
+        await tx.cartItem.create({
+          data: {
+            cartId: cart.id,
+            lineType: 'bundle_child',
+            bundleId: resolved.kit?.id ?? null,
+            parentItemId: parent.id,
+            designId: d.design.id,
+            sizeId: picked.sizeId,
+            mediumId: kitType === 'download' ? null : picked.mediumId,
+            kitType: kitType === 'download' ? 'download' : 'outline_only',
+            quantity: d.copies,
+            unitPriceCents: d.lineCents,
+            destination,
+            createdAt: new Date(t0 + i),
+          },
         });
       }
     });

@@ -58,6 +58,31 @@ Extra brush set $6 · Apron $12 · Table cover $8 · Frame 8 x 10 $18 · Frame 1
 - Custom download: **$14** at any size.
 - Regenerations within the cap are free.
 
+## Kits and bundles (BUN-1..8, 2026-12-14)
+
+Curated by the store and managed in admin. Couples designs only (never kids). Every design in a kit has the same size,
+medium and format.
+
+```
+couples kit / build-your-own = Σ art(design) × (1 − kit saving) + one supply set (Full kit only: the couple shares it)
+art(design)                  = outline(size) + additional copy(size) × (copies − 1) + surface(medium) × copies   (prints)
+                             = download(size)                                                                  (download)
+group kit                    = a group pack (below): head count spread over the kit's scenes, volume tier, shared supplies
+```
+
+- **Formats:** Full kit (prints + one shared supply set), **Prints only** and **Download**. The last two are the art-only pathway.
+- **Kit saving on the art** by number of different designs (admin "Kits" settings): **2 designs 10%, 4 designs 15%, 6+ designs 20%**. A curated kit can carry its own % instead (admin).
+- **Couples kits** come in even sizes (2, 4, 6 designs; the first N in curator order). "Copies of each": 1, or 2 to paint side by side.
+- **Build your own** (art only): any 2 to 12 designs across categories, same tiers.
+- **Group kits** ask for the number of people (2–30); priced exactly as a group pack.
+
+| Kit (8 x 10) | Price | One by one | Saves |
+|---|---|---|---|
+| 4 designs, prints only, coloured pencils | 4 × 18 × 0.85 = **$61.20** | $72 | $10.80 |
+| 4 designs, Full kit, coloured pencils (12) | 61.20 + 9 = **$70.20** | $108 | $37.80 |
+| 6 designs, download | 6 × 6 × 0.80 = **$28.80** | $36 | $7.20 |
+| 2 designs, 2 copies each, watercolour Full kit | 2 × (18 + 10 + 4 × 2) × 0.90 + 14 = **$78.80** | $100 | $21.20 |
+
 ## Group packs (CFG-7)
 
 - Group packs are the copies control at higher numbers. Volume discount on outline prints only: 6–11 sheets 10% off, 12–19 sheets 15% off, 20–30 sheets 20% off.

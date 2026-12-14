@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import type { OrderDto } from '@bb/contracts';
+import { isParentLine, type OrderDto } from '@bb/contracts';
 import { Badge, Button, Card, PriceTag, buttonClasses, cn, formatCents } from '@bb/ui';
 import { commerceApi } from '../../../lib/commerce';
 import { extrasSummary } from '../../configurator/builderLogic';
+import { orderItemTitle, orderKitSummary, topLevelItems } from '../../kits/kitLogic';
 
 const STATUS: Record<string, string> = {
   paid: 'Paid',
@@ -120,13 +121,23 @@ export function OrderView({ order: initial, viewToken }: { order: OrderDto; view
       <Card tone="elevated" padding="lg" as="section" aria-label="Order summary" className="space-y-4">
         <h2 className="text-eyebrow uppercase text-ink-muted">In this order</h2>
         <ul className="divide-y divide-line">
-          {order.items
-            .filter((i) => i.lineType !== 'group_pack_child')
-            .map((i) => (
+          {topLevelItems(order.items).map((i) => {
+            const kids = order.items.filter((c) => c.parentId === i.id);
+            const parent = isParentLine(i.lineType);
+            return (
               <li key={i.id} className={cn(rowCls, 'py-3')}>
-                <span>
-                  <span className="font-display text-[1.0625rem] font-normal text-ink">{i.lineType === 'group_pack' ? 'Group pack' : i.designTitle}</span>
-                  {i.lineType !== 'group_pack' && (
+                <span className="min-w-0">
+                  <span className="font-display text-[1.0625rem] font-normal text-ink">{orderItemTitle(i)}</span>
+                  {parent ? (
+                    <>
+                      <span className="block text-small text-ink-muted">{orderKitSummary(i, kids.length)}</span>
+                      {kids.length > 0 && (
+                        <span className="mt-1 block text-small text-ink-muted">
+                          {kids.map((c) => (i.lineType === 'group_pack' || c.copies > 1) && c.kitType !== 'download' ? `${c.designTitle} × ${c.copies}` : c.designTitle).join(', ')}
+                        </span>
+                      )}
+                    </>
+                  ) : (
                     <span className="block text-small text-ink-muted">
                       {i.sizeLabel}
                       {i.kitType === 'download' ? ' · Download' : ` × ${i.copies}`}
@@ -136,9 +147,10 @@ export function OrderView({ order: initial, viewToken }: { order: OrderDto; view
                     <span className="block text-small text-ink-muted">Extras: {extrasSummary({ addOns: i.addOns ?? [], extraSupplySets: i.extraSupplySets ?? 0 })}</span>
                   )}
                 </span>
-                <span className="shrink-0 text-small tabular-nums">{formatCents(i.lineTotalCents + order.items.filter((c) => c.parentId === i.id).reduce((n, c) => n + c.lineTotalCents, 0))}</span>
+                <span className="shrink-0 text-small tabular-nums">{formatCents(i.lineTotalCents + kids.reduce((n, c) => n + c.lineTotalCents, 0))}</span>
               </li>
-            ))}
+            );
+          })}
         </ul>
         <dl className="space-y-2 border-t border-line pt-4 text-small">
           {order.discountCents > 0 && (

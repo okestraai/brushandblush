@@ -143,7 +143,7 @@ export function Console() {
       case 'review':
         return <ReviewQueuePage user={user} onChanged={refreshCounts} />;
       case 'catalog':
-        return <CatalogPage user={user} />;
+        return <CatalogPage user={user} path={path} go={go} />;
       case 'prices':
         return <PricesPage />;
       case 'orders':

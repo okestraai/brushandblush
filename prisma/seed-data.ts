@@ -169,3 +169,44 @@ export const SAMPLE_DESIGN_SLUGS: string[] = [
   ...SAMPLE_SCENES.flatMap((c) => Object.values(c.scenes).flat().map(slugify)),
   ...EXTRA_SCENES.map((e) => slugify(e.title)),
 ];
+
+// ─── Curated kits (BUN-1..8, 2026-12-14) ─────────────────────────────────────
+// The starter curation. The seed creates a kit only when its slug is missing, so edits made in admin (BUN-7) survive
+// a reseed. Couples kits list an even number of designs (BUN-2) in curator order: the 2-design kit takes the first two,
+// so those lead with designs that also print at 5 x 7. Group kits ask for the head count at purchase (BUN-3).
+export interface LaunchKit {
+  slug: string;
+  name: string;
+  description: string;
+  kind: 'couples' | 'group';
+  pairing: 'woman_man' | 'two_women' | 'two_men' | null;
+  designs: string[];
+}
+
+export const LAUNCH_KITS: LaunchKit[] = [
+  // Mixed-category couples kits.
+  { slug: 'sunset-lovers', name: 'Sunset lovers', description: 'Six golden-hour scenes, from the dunes to the lighthouse cliffs. Made for warm palettes and slow evenings.', kind: 'couples', pairing: 'woman_man', designs: ['sunset-over-the-dunes', 'lavender-fields-at-sunset', 'firefly-field', 'skyline-at-sundown', 'treehouse-sunset', 'cliffside-lighthouse'] },
+  { slug: 'date-night-in', name: 'Date night in', description: 'Blanket forts, puzzles and a flour fight: cosy scenes for a night at home together.', kind: 'couples', pairing: 'woman_man', designs: ['blanket-fort', 'puzzle-night', 'flour-fight', 'candlelit-dinner', 'first-letter', 'sunroom-nap'] },
+  { slug: 'around-the-world', name: 'Around the world', description: 'Paris rooftops, night markets and a balloon over the fields. Travel together, one page at a time.', kind: 'couples', pairing: 'woman_man', designs: ['rooftop-in-paris', 'hot-air-balloon-ride', 'night-market', 'scooter-stop-kiss', 'lantern-festival-kiss', 'cable-car-views'] },
+  { slug: 'seasons-of-love', name: 'Seasons of love', description: 'A scene for every season: blossom, sunflowers, autumn leaves and a snowball ambush.', kind: 'couples', pairing: 'woman_man', designs: ['valentines-picnic', 'snowball-ambush', 'cherry-blossom-rowboat', 'autumn-stroll', 'sunflower-field-kiss', 'halloween-porch'] },
+  { slug: 'milestones-and-memories', name: 'Milestones & memories', description: 'The proposal, the first home, the nursery and a golden anniversary dance. Your story so far.', kind: 'couples', pairing: 'woman_man', designs: ['the-proposal', 'over-the-threshold', 'painting-the-nursery', 'paper-boats', 'planting-our-tree', 'golden-anniversary-dance'] },
+  // Two women and two men, collected across categories.
+  { slug: 'two-women-favourites', name: 'Two women: our favourites', description: 'Six of our favourite scenes with two women, from a forehead kiss to a gondola in Venice.', kind: 'couples', pairing: 'two_women', designs: ['forehead-kiss', 'slow-dance', 'shoreline-footprints', 'sunday-sofa', 'venice-gondola', 'wedding-day'] },
+  { slug: 'two-men-favourites', name: 'Two men: our favourites', description: 'Six of our favourite scenes with two men, from Tokyo lanterns to the keys to a first home.', kind: 'couples', pairing: 'two_men', designs: ['midnight-kiss', 'cooking-side-by-side', 'reading-together', 'tokyo-lanterns', 'lakeside-evening', 'keys-to-our-first-home'] },
+  // One kit per couples category.
+  { slug: 'golden-hour-together', name: 'Golden hour together', description: 'Nature and sunsets: dunes, fireflies, a treehouse and a kayak among the lilies.', kind: 'couples', pairing: 'woman_man', designs: ['sunset-over-the-dunes', 'firefly-field', 'treehouse-sunset', 'kayak-among-the-lilies'] },
+  { slug: 'our-love-story', name: 'Our love story', description: 'Love stories: a first letter, spilled oranges, paper boats and a tree planted together.', kind: 'couples', pairing: 'woman_man', designs: ['first-letter', 'spilled-oranges', 'paper-boats', 'planting-our-tree'] },
+  { slug: 'stolen-kisses', name: 'Stolen kisses', description: 'Kisses in the rain, under lanterns, by a scooter and in a field of sunflowers.', kind: 'couples', pairing: 'woman_man', designs: ['kiss-in-the-rain', 'lantern-festival-kiss', 'scooter-stop-kiss', 'sunflower-field-kiss'] },
+  { slug: 'wander-with-me', name: 'Wander with me', description: 'Walks and strolls: autumn leaves, the flower market, puddles and two tangled leashes.', kind: 'couples', pairing: 'woman_man', designs: ['autumn-stroll', 'flower-market-stroll', 'puddle-jumping', 'tangled-leashes'] },
+  { slug: 'beach-days', name: 'Beach days', description: 'At the beach: sandcastles, a kite on the dunes, tide pools and a hammock between palms.', kind: 'couples', pairing: 'woman_man', designs: ['sandcastle-builders', 'kite-on-the-dunes', 'tidepool-explorers', 'hammock-between-palms'] },
+  { slug: 'cosy-at-home', name: 'Cosy at home', description: 'Cuddling at home: a blanket fort, a flour fight, puzzle night and a sunroom nap.', kind: 'couples', pairing: 'woman_man', designs: ['blanket-fort', 'flour-fight', 'puzzle-night', 'sunroom-nap'] },
+  { slug: 'date-night-out', name: 'Date night out', description: 'Date night: candlelight, the roller rink, a drive-in movie and the pottery wheel.', kind: 'couples', pairing: 'woman_man', designs: ['candlelit-dinner', 'roller-rink', 'drive-in-movie', 'pottery-wheel-date'] },
+  { slug: 'passport-for-two', name: 'Passport for two', description: 'Travel and cities: a Paris rooftop, a hot air balloon, a night market and a cable car.', kind: 'couples', pairing: 'woman_man', designs: ['rooftop-in-paris', 'hot-air-balloon-ride', 'night-market', 'cable-car-views'] },
+  { slug: 'big-moments', name: 'Big moments', description: 'Milestones: the proposal, painting the nursery, over the threshold and a golden anniversary.', kind: 'couples', pairing: 'woman_man', designs: ['the-proposal', 'painting-the-nursery', 'over-the-threshold', 'golden-anniversary-dance'] },
+  { slug: 'through-the-seasons', name: 'Through the seasons', description: 'Seasonal: a Valentine picnic, a snowball ambush, a blossom rowboat and a Halloween porch.', kind: 'couples', pairing: 'woman_man', designs: ['valentines-picnic', 'snowball-ambush', 'cherry-blossom-rowboat', 'halloween-porch'] },
+  { slug: 'paint-night-at-home', name: 'Paint night at home', description: 'Paint night scenery: a skyline at sundown, northern lights, lavender fields and a lighthouse.', kind: 'couples', pairing: 'woman_man', designs: ['skyline-at-sundown', 'northern-lights-cabin', 'lavender-fields-at-sunset', 'cliffside-lighthouse'] },
+  // Group kits: the head count is chosen at purchase; copies are spread across the scenes.
+  { slug: 'paint-night-party', name: 'Paint night party', description: 'Scenery-led canvases for a group paint night: skylines, palms, moonlit bays and lavender fields.', kind: 'group', pairing: null, designs: ['skyline-at-sundown', 'palms-at-golden-hour', 'moon-over-the-bay', 'lavender-fields-at-sunset', 'northern-lights-cabin', 'cliffside-lighthouse'] },
+  { slug: 'celebration', name: 'Celebration', description: 'Engagements, weddings and anniversaries: romantic scenes for a party that paints together.', kind: 'group', pairing: null, designs: ['the-proposal', 'wedding-day', 'slow-dance', 'lantern-festival-kiss', 'candlelit-dinner', 'golden-anniversary-dance'] },
+  { slug: 'team-social', name: 'Team social', description: 'Easy-going travel and outdoor scenes for a team or friends night: gondolas, kites and old oaks.', kind: 'group', pairing: null, designs: ['venice-gondola', 'tokyo-lanterns', 'hot-air-balloon-ride', 'sandcastle-builders', 'kite-on-the-dunes', 'under-the-old-oak'] },
+];
