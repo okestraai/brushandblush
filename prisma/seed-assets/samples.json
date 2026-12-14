@@ -43,6 +43,7 @@
    },
    "outlineJobId": "cf87dec4-15b8-4c55-a1e8-9af01146528d",
    "outlineTemplate": 3,
+   "colouredJobId": "5751ea3b-ed8c-40ef-8f41-500018e742b3",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -54,8 +55,7 @@
     "phash": "bba4e033396bf601",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "5751ea3b-ed8c-40ef-8f41-500018e742b3"
+   }
   },
   {
    "slug": "sandcastle-builders",
@@ -99,6 +99,7 @@
    },
    "outlineJobId": "c6878fb2-d52f-46eb-8f99-61fc22b4d950",
    "outlineTemplate": 3,
+   "colouredJobId": "6f86cfe5-0fe9-4583-8460-181cce6ce9f9",
    "gate": {
     "passed": false,
     "reasons": [
@@ -114,8 +115,7 @@
     "phash": "8ce88fd0b706793a",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "6f86cfe5-0fe9-4583-8460-181cce6ce9f9"
+   }
   },
   {
    "slug": "shoreline-footprints",
@@ -159,6 +159,7 @@
    },
    "outlineJobId": "a972cdbc-3b36-483c-8722-b76d09c90f4f",
    "outlineTemplate": 3,
+   "colouredJobId": "aeefef96-7f93-41b2-a9e8-d86294b12c8b",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -171,8 +172,7 @@
     "phash": "a402d0cbdbcf899e",
     "duplicateOf": null,
     "bridgeLevel": 1
-   },
-   "colouredJobId": "aeefef96-7f93-41b2-a9e8-d86294b12c8b"
+   }
   },
   {
    "slug": "blanket-fort",
@@ -216,6 +216,7 @@
    },
    "outlineJobId": "65f9e47f-7d5a-4c40-8325-63191e6b47e6",
    "outlineTemplate": 3,
+   "colouredJobId": "5f045943-daf5-4798-8895-322ff5c5ca47",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -228,8 +229,7 @@
     "phash": "b7ae8091d2e28f1b",
     "duplicateOf": null,
     "bridgeLevel": 0.5
-   },
-   "colouredJobId": "5f045943-daf5-4798-8895-322ff5c5ca47"
+   }
   },
   {
    "slug": "reading-together",
@@ -273,6 +273,7 @@
    },
    "outlineJobId": "5f9f4b19-eb98-4c9d-96de-add2f5a15d89",
    "outlineTemplate": 3,
+   "colouredJobId": "98c8a840-870a-4750-92c2-59bb8a7e6ed4",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -284,8 +285,7 @@
     "phash": "9094b8cb7e46c277",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "98c8a840-870a-4750-92c2-59bb8a7e6ed4"
+   }
   },
   {
    "slug": "sunday-sofa",
@@ -329,6 +329,7 @@
    },
    "outlineJobId": "563eb2a0-6e82-4cea-a37d-b6a34d68ca7d",
    "outlineTemplate": 3,
+   "colouredJobId": "af318dab-8bf8-4def-ac92-870e194679a6",
    "gate": {
     "passed": false,
     "reasons": [
@@ -344,8 +345,7 @@
     "phash": "ad05decae0d26e64",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "af318dab-8bf8-4def-ac92-870e194679a6"
+   }
   },
   {
    "slug": "candlelit-dinner",
@@ -389,6 +389,7 @@
    },
    "outlineJobId": "ed433b03-b549-45f0-b315-1ab478f72658",
    "outlineTemplate": 3,
+   "colouredJobId": "e420b9dd-dc8e-4f0b-a6dc-4317498360bf",
    "gate": {
     "passed": false,
     "reasons": [
@@ -403,8 +404,7 @@
     "phash": "aef28dd124826e6d",
     "duplicateOf": null,
     "bridgeLevel": 1
-   },
-   "colouredJobId": "e420b9dd-dc8e-4f0b-a6dc-4317498360bf"
+   }
   },
   {
    "slug": "cooking-side-by-side",
@@ -448,6 +448,7 @@
    },
    "outlineJobId": "0ff2362b-6cd3-4d29-b02b-ce7a0bba7f96",
    "outlineTemplate": 3,
+   "colouredJobId": "30bcd061-b19c-42c0-9028-42edd6675d0d",
    "gate": {
     "passed": false,
     "reasons": [
@@ -462,8 +463,7 @@
     "phash": "a9ac2ac3c649fc33",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "30bcd061-b19c-42c0-9028-42edd6675d0d"
+   }
   },
   {
    "slug": "slow-dance",
@@ -507,6 +507,7 @@
    },
    "outlineJobId": "136672fa-c551-439d-948a-3d74737be10d",
    "outlineTemplate": 3,
+   "colouredJobId": "89fe46eb-f20a-49fd-8552-1aa9cb16dbe1",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -519,8 +520,7 @@
     "phash": "f233a04cd6c7f60c",
     "duplicateOf": null,
     "bridgeLevel": 1
-   },
-   "colouredJobId": "89fe46eb-f20a-49fd-8552-1aa9cb16dbe1"
+   }
   },
   {
    "slug": "kiss-in-the-rain",
@@ -563,8 +563,8 @@
     ],
     "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
    },
-   "referenceMediaId": "e00c64d5-cc5b-4930-9870-f33146ca903f",
-   "colouredJobId": "6fd913ca-f2a9-4ad5-abb6-bdebdedff803"
+   "colouredJobId": "6fd913ca-f2a9-4ad5-abb6-bdebdedff803",
+   "referenceMediaId": "e00c64d5-cc5b-4930-9870-f33146ca903f"
   },
   {
    "slug": "forehead-kiss",
@@ -607,8 +607,8 @@
     ],
     "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
    },
-   "referenceMediaId": "ef8cf366-6415-48cd-9d5e-0cd2910a9909",
-   "colouredJobId": "dfc1aaf9-5060-4e59-9aca-f93c5ea2e88b"
+   "colouredJobId": "dfc1aaf9-5060-4e59-9aca-f93c5ea2e88b",
+   "referenceMediaId": "ef8cf366-6415-48cd-9d5e-0cd2910a9909"
   },
   {
    "slug": "midnight-kiss",
@@ -652,6 +652,7 @@
    },
    "outlineJobId": "2cb133a4-cbb5-4e25-bc5a-3aa77712795b",
    "outlineTemplate": 4,
+   "colouredJobId": "5a2535ca-05e7-43f0-8295-d43780124c17",
    "gate": {
     "passed": false,
     "reasons": [
@@ -667,8 +668,7 @@
     "phash": "b6701047bd1de2b6",
     "duplicateOf": null,
     "bridgeLevel": 0.5
-   },
-   "colouredJobId": "5a2535ca-05e7-43f0-8295-d43780124c17"
+   }
   },
   {
    "slug": "first-letter",
@@ -711,8 +711,8 @@
     ],
     "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
    },
-   "referenceMediaId": "05e1286f-5a16-4b0e-837f-254bf1438b25",
-   "colouredJobId": "f7213df4-a08f-4bae-ba77-a07c214c5e58"
+   "colouredJobId": "f7213df4-a08f-4bae-ba77-a07c214c5e58",
+   "referenceMediaId": "05e1286f-5a16-4b0e-837f-254bf1438b25"
   },
   {
    "slug": "pages-of-us",
@@ -755,8 +755,8 @@
     ],
     "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
    },
-   "referenceMediaId": "3a020135-60eb-46ec-b073-de54f66c7261",
-   "colouredJobId": "1fb7bd89-48e5-4f08-987e-378b70f02bbe"
+   "colouredJobId": "1fb7bd89-48e5-4f08-987e-378b70f02bbe",
+   "referenceMediaId": "3a020135-60eb-46ec-b073-de54f66c7261"
   },
   {
    "slug": "the-long-way-home",
@@ -799,8 +799,8 @@
     ],
     "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
    },
-   "referenceMediaId": "bed87a23-a0de-49c2-9f3c-6bcd77c068e1",
-   "colouredJobId": "57d5d117-99be-45e9-afd5-782785f1e908"
+   "colouredJobId": "57d5d117-99be-45e9-afd5-782785f1e908",
+   "referenceMediaId": "bed87a23-a0de-49c2-9f3c-6bcd77c068e1"
   },
   {
    "slug": "the-proposal",
@@ -844,6 +844,7 @@
    },
    "outlineJobId": "b05976fe-d32e-411f-90b8-49156f473e7b",
    "outlineTemplate": 3,
+   "colouredJobId": "31007bc8-50b5-46e0-90b3-fe93c4206748",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -856,8 +857,7 @@
     "phash": "aa99c7e17cc8e246",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "31007bc8-50b5-46e0-90b3-fe93c4206748"
+   }
   },
   {
    "slug": "keys-to-our-first-home",
@@ -901,6 +901,7 @@
    },
    "outlineJobId": "998365ef-418a-4adc-abe2-7637e2cd1113",
    "outlineTemplate": 3,
+   "colouredJobId": "50f164f2-8ffc-46fb-9213-8b84306bd79c",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -912,8 +913,7 @@
     "phash": "b2b39dca69c8892e",
     "duplicateOf": null,
     "bridgeLevel": 1
-   },
-   "colouredJobId": "50f164f2-8ffc-46fb-9213-8b84306bd79c"
+   }
   },
   {
    "slug": "wedding-day",
@@ -957,6 +957,7 @@
    },
    "outlineJobId": "98403bc0-935a-41ca-a53c-430df76f6523",
    "outlineTemplate": 3,
+   "colouredJobId": "22dff1aa-07fa-437a-ac22-1fe8ee2b06de",
    "gate": {
     "passed": false,
     "reasons": [
@@ -972,8 +973,7 @@
     "phash": "ae3cd5a4a19236f1",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "22dff1aa-07fa-437a-ac22-1fe8ee2b06de"
+   }
   },
   {
    "slug": "lakeside-evening",
@@ -1016,8 +1016,8 @@
     ],
     "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
    },
-   "referenceMediaId": "10c62bc2-f6f1-4739-bb9d-2ac820fe8d4f",
-   "colouredJobId": "7a13119a-5839-40d8-99aa-96e073f65224"
+   "colouredJobId": "7a13119a-5839-40d8-99aa-96e073f65224",
+   "referenceMediaId": "10c62bc2-f6f1-4739-bb9d-2ac820fe8d4f"
   },
   {
    "slug": "sunset-over-the-dunes",
@@ -1060,8 +1060,8 @@
     ],
     "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
    },
-   "referenceMediaId": "15c4f37f-9889-4357-b218-2ea89718ffbd",
-   "colouredJobId": "45b97eb9-fe9f-474b-a3f9-53c48d8470c8"
+   "colouredJobId": "45b97eb9-fe9f-474b-a3f9-53c48d8470c8",
+   "referenceMediaId": "15c4f37f-9889-4357-b218-2ea89718ffbd"
   },
   {
    "slug": "under-the-old-oak",
@@ -1104,8 +1104,8 @@
     ],
     "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
    },
-   "referenceMediaId": "29546f5b-d90b-4f25-b69c-a2059c50cef3",
-   "colouredJobId": "c8127bb7-e1fa-4f55-b0d4-9a864217fd31"
+   "colouredJobId": "c8127bb7-e1fa-4f55-b0d4-9a864217fd31",
+   "referenceMediaId": "29546f5b-d90b-4f25-b69c-a2059c50cef3"
   },
   {
    "slug": "moon-over-the-bay",
@@ -1148,8 +1148,8 @@
     ],
     "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
    },
-   "referenceMediaId": "681ef4c7-83fd-4c82-b220-06a8f70d0d06",
-   "colouredJobId": "d0b28743-9ab6-4342-9c13-f5badb011496"
+   "colouredJobId": "d0b28743-9ab6-4342-9c13-f5badb011496",
+   "referenceMediaId": "681ef4c7-83fd-4c82-b220-06a8f70d0d06"
   },
   {
    "slug": "palms-at-golden-hour",
@@ -1192,8 +1192,8 @@
     ],
     "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
    },
-   "referenceMediaId": "ce0592cc-2d49-4317-ae6c-d6f29762040a",
-   "colouredJobId": "a2756120-e899-4e2b-a92d-273f4958fc89"
+   "colouredJobId": "a2756120-e899-4e2b-a92d-273f4958fc89",
+   "referenceMediaId": "ce0592cc-2d49-4317-ae6c-d6f29762040a"
   },
   {
    "slug": "skyline-at-sundown",
@@ -1236,8 +1236,8 @@
     ],
     "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
    },
-   "referenceMediaId": "bd812171-56c7-4c6b-88f8-b5a58f9b205d",
-   "colouredJobId": "39422e9c-7807-443a-9272-868b2cece405"
+   "colouredJobId": "39422e9c-7807-443a-9272-868b2cece405",
+   "referenceMediaId": "bd812171-56c7-4c6b-88f8-b5a58f9b205d"
   },
   {
    "slug": "holiday-lights",
@@ -1281,6 +1281,7 @@
    },
    "outlineJobId": "7263ab1d-e23c-4291-87a6-ab2640d2e25d",
    "outlineTemplate": 3,
+   "colouredJobId": "0fe90a2a-18f7-466d-862b-a6296850f305",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -1293,8 +1294,7 @@
     "phash": "bc82b7cb48d1ad2c",
     "duplicateOf": null,
     "bridgeLevel": 0.5
-   },
-   "colouredJobId": "0fe90a2a-18f7-466d-862b-a6296850f305"
+   }
   },
   {
    "slug": "pumpkin-patch",
@@ -1338,6 +1338,7 @@
    },
    "outlineJobId": "2c802aa0-e887-4cde-a945-cefcf5f1a3a0",
    "outlineTemplate": 3,
+   "colouredJobId": "25819327-93cc-4fd2-bcdc-df095a341812",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -1349,8 +1350,7 @@
     "phash": "8cc98f83bf3084db",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "25819327-93cc-4fd2-bcdc-df095a341812"
+   }
   },
   {
    "slug": "valentines-picnic",
@@ -1394,6 +1394,7 @@
    },
    "outlineJobId": "70f2f02f-03ab-4549-a57c-872040bc7831",
    "outlineTemplate": 3,
+   "colouredJobId": "1d758658-b98f-49a3-b0b8-525a411a0fe0",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -1406,8 +1407,7 @@
     "phash": "eb98e6cc0d33328d",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "1d758658-b98f-49a3-b0b8-525a411a0fe0"
+   }
   },
   {
    "slug": "rooftop-in-paris",
@@ -1451,6 +1451,7 @@
    },
    "outlineJobId": "94b7f7f7-5996-4b26-a4fd-4e9fb2c40509",
    "outlineTemplate": 3,
+   "colouredJobId": "8ef04ca5-439d-4690-b5a0-57ef0e9534f1",
    "gate": {
     "passed": false,
     "reasons": [
@@ -1466,8 +1467,7 @@
     "phash": "aed6810933dc3ae6",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "8ef04ca5-439d-4690-b5a0-57ef0e9534f1"
+   }
   },
   {
    "slug": "tokyo-lanterns",
@@ -1511,6 +1511,7 @@
    },
    "outlineJobId": "303a871f-6544-4a73-bdbc-d3c294585c2b",
    "outlineTemplate": 3,
+   "colouredJobId": "f5586965-3ce4-4e33-8603-6f2ef49dd5ed",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -1522,8 +1523,7 @@
     "phash": "bc5b902bfa1fb410",
     "duplicateOf": null,
     "bridgeLevel": 0.5
-   },
-   "colouredJobId": "f5586965-3ce4-4e33-8603-6f2ef49dd5ed"
+   }
   },
   {
    "slug": "venice-gondola",
@@ -1567,6 +1567,7 @@
    },
    "outlineJobId": "465a5db4-bab8-4e40-a4b0-e1ff777b441f",
    "outlineTemplate": 3,
+   "colouredJobId": "30171e2f-43b1-4c4a-97ac-00f07ac99445",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -1579,8 +1580,7 @@
     "phash": "bfe9d3009642d987",
     "duplicateOf": null,
     "bridgeLevel": 0.5
-   },
-   "colouredJobId": "30171e2f-43b1-4c4a-97ac-00f07ac99445"
+   }
   },
   {
    "slug": "autumn-stroll",
@@ -1624,6 +1624,7 @@
    },
    "outlineJobId": "e9d97d50-6b0e-428b-bab6-aa7c5482f24c",
    "outlineTemplate": 3,
+   "colouredJobId": "81cd897f-f7d5-40ae-8cda-380eea7049d2",
    "gate": {
     "passed": false,
     "reasons": [
@@ -1638,8 +1639,7 @@
     "phash": "b205eacdcda9d072",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "81cd897f-f7d5-40ae-8cda-380eea7049d2"
+   }
   },
   {
    "slug": "hand-in-hand-on-the-pier",
@@ -1683,6 +1683,7 @@
    },
    "outlineJobId": "eb4bd21b-d88d-401d-9d9a-d05488c25147",
    "outlineTemplate": 3,
+   "colouredJobId": "3107dc8a-4d5a-426f-bffa-f8f937bbb033",
    "gate": {
     "passed": false,
     "reasons": [
@@ -1697,8 +1698,7 @@
     "phash": "eefe948385a43c34",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "3107dc8a-4d5a-426f-bffa-f8f937bbb033"
+   }
   },
   {
    "slug": "park-bench-pause",
@@ -1742,6 +1742,7 @@
    },
    "outlineJobId": "369bb092-191f-43b1-a21c-4d74caf78eee",
    "outlineTemplate": 3,
+   "colouredJobId": "22f7e935-cb6e-47d1-aef7-344a6249835f",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -1753,8 +1754,7 @@
     "phash": "bcf98bcd892ecc10",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "22f7e935-cb6e-47d1-aef7-344a6249835f"
+   }
   },
   {
    "slug": "1-to-10-garden",
@@ -1798,6 +1798,7 @@
    },
    "outlineJobId": "1163cefa-3eb5-4a8f-ad57-c41abd89eedc",
    "outlineTemplate": 3,
+   "colouredJobId": "a2647f00-60b2-4eac-86dd-93d093d56494",
    "gate": {
     "passed": false,
     "reasons": [
@@ -1811,8 +1812,7 @@
     "phash": "afb5e0f0830cafa2",
     "duplicateOf": null,
     "bridgeLevel": 0.5
-   },
-   "colouredJobId": "a2647f00-60b2-4eac-86dd-93d093d56494"
+   }
   },
   {
    "slug": "a-is-for-apple",
@@ -1857,6 +1857,7 @@
    },
    "outlineJobId": "a7c1a9b5-d428-4790-85c6-23f8a222869d",
    "outlineTemplate": 4,
+   "colouredJobId": "8e11e970-607c-4aaa-a93c-6681a63a4265",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -1869,8 +1870,7 @@
     "phash": "c3cd82b0372f684f",
     "duplicateOf": null,
     "bridgeLevel": 0.5
-   },
-   "colouredJobId": "8e11e970-607c-4aaa-a93c-6681a63a4265"
+   }
   },
   {
    "slug": "counting-ducks",
@@ -1914,6 +1914,7 @@
    },
    "outlineJobId": "c421adf2-39f8-4b83-b3e3-eac0814e44bb",
    "outlineTemplate": 3,
+   "colouredJobId": "01e381a1-52d1-4ae4-a5f9-4cf3b6d5563c",
    "gate": {
     "passed": false,
     "reasons": [
@@ -1929,8 +1930,7 @@
     "phash": "83ed8039f6932f0d",
     "duplicateOf": null,
     "bridgeLevel": 1
-   },
-   "colouredJobId": "01e381a1-52d1-4ae4-a5f9-4cf3b6d5563c"
+   }
   },
   {
    "slug": "friendly-fox",
@@ -1973,8 +1973,8 @@
     ],
     "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
    },
-   "referenceMediaId": "bc132cca-47c7-4fb9-90f2-2a7757e14587",
-   "colouredJobId": "e7875de8-8958-4788-aac8-d0d440a912da"
+   "colouredJobId": "e7875de8-8958-4788-aac8-d0d440a912da",
+   "referenceMediaId": "bc132cca-47c7-4fb9-90f2-2a7757e14587"
   },
   {
    "slug": "busy-beavers",
@@ -2018,6 +2018,7 @@
    },
    "outlineJobId": "42549ef4-6f48-4200-b427-244a0fe7fa9f",
    "outlineTemplate": 3,
+   "colouredJobId": "573c2a98-9cfd-4f7d-910c-5281de6d2f5e",
    "gate": {
     "passed": false,
     "reasons": [
@@ -2032,8 +2033,7 @@
     "phash": "c98f962a057dea89",
     "duplicateOf": null,
     "bridgeLevel": 0.5
-   },
-   "colouredJobId": "573c2a98-9cfd-4f7d-910c-5281de6d2f5e"
+   }
   },
   {
    "slug": "jungle-parade",
@@ -2077,6 +2077,7 @@
    },
    "outlineJobId": "c91c3cb3-35f7-491b-9a3d-a9cb2df439a9",
    "outlineTemplate": 3,
+   "colouredJobId": "55a71afb-a2e8-4706-9133-818858e798dd",
    "gate": {
     "passed": false,
     "reasons": [
@@ -2092,8 +2093,7 @@
     "phash": "cfa49c599a12936d",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "55a71afb-a2e8-4706-9133-818858e798dd"
+   }
   },
   {
    "slug": "castle-in-the-clouds",
@@ -2136,8 +2136,8 @@
     ],
     "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
    },
-   "referenceMediaId": "51aff250-ea50-4066-a566-6f97afdbae0f",
-   "colouredJobId": "0ee776df-1ed2-4145-b75f-d95393339c09"
+   "colouredJobId": "0ee776df-1ed2-4145-b75f-d95393339c09",
+   "referenceMediaId": "51aff250-ea50-4066-a566-6f97afdbae0f"
   },
   {
    "slug": "fairy-garden",
@@ -2181,6 +2181,7 @@
    },
    "outlineJobId": "679a5cc2-12af-4cac-b03b-3cfb1c881d45",
    "outlineTemplate": 3,
+   "colouredJobId": "1574e68f-b496-422f-93e4-4aadd1d62a40",
    "gate": {
     "passed": false,
     "reasons": [
@@ -2196,8 +2197,7 @@
     "phash": "aae44ca1eaccb393",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "1574e68f-b496-422f-93e4-4aadd1d62a40"
+   }
   },
   {
    "slug": "friendly-dragon",
@@ -2241,6 +2241,7 @@
    },
    "outlineJobId": "0c793b19-6c5e-47be-9259-086d5ac9c618",
    "outlineTemplate": 3,
+   "colouredJobId": "03b9e735-709f-4de5-83a0-1691c62389b2",
    "gate": {
     "passed": false,
     "reasons": [
@@ -2254,8 +2255,7 @@
     "phash": "baf6c1c7c1528f06",
     "duplicateOf": null,
     "bridgeLevel": 1
-   },
-   "colouredJobId": "03b9e735-709f-4de5-83a0-1691c62389b2"
+   }
   },
   {
    "slug": "baby-t-rex-hatching",
@@ -2299,6 +2299,7 @@
    },
    "outlineJobId": "729156c4-dd02-4d42-abbb-307e447c3753",
    "outlineTemplate": 3,
+   "colouredJobId": "b5b089bc-2897-4e91-badf-13206114a3d0",
    "gate": {
     "passed": false,
     "reasons": [
@@ -2312,8 +2313,7 @@
     "phash": "82b6994e3457e173",
     "duplicateOf": null,
     "bridgeLevel": 0.5
-   },
-   "colouredJobId": "b5b089bc-2897-4e91-badf-13206114a3d0"
+   }
   },
   {
    "slug": "dino-volcano",
@@ -2357,6 +2357,7 @@
    },
    "outlineJobId": "83cbc1f5-2a12-4668-b338-828b6e1d9d0d",
    "outlineTemplate": 3,
+   "colouredJobId": "9b975452-ab99-49b2-b3e2-0423144a5023",
    "gate": {
     "passed": false,
     "reasons": [
@@ -2372,8 +2373,7 @@
     "phash": "ebec94029af2ca1e",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "9b975452-ab99-49b2-b3e2-0423144a5023"
+   }
   },
   {
    "slug": "stegosaurus-stroll",
@@ -2417,6 +2417,7 @@
    },
    "outlineJobId": "0cc96f98-3b7d-42c8-8703-50930771c41f",
    "outlineTemplate": 3,
+   "colouredJobId": "52a76f63-3ce1-4386-9da7-75efab843151",
    "gate": {
     "passed": false,
     "reasons": [
@@ -2431,8 +2432,7 @@
     "phash": "9abca588b561d63c",
     "duplicateOf": null,
     "bridgeLevel": 1
-   },
-   "colouredJobId": "52a76f63-3ce1-4386-9da7-75efab843151"
+   }
   },
   {
    "slug": "fruit-friends",
@@ -2476,6 +2476,7 @@
    },
    "outlineJobId": "d9b7fb99-bee2-48d9-86c4-4b75d2d85cd5",
    "outlineTemplate": 3,
+   "colouredJobId": "b1eabdf2-8610-49af-bb45-93b1e2b2e9f9",
    "gate": {
     "passed": false,
     "reasons": [
@@ -2491,8 +2492,7 @@
     "phash": "bbc0a692e807f91b",
     "duplicateOf": null,
     "bridgeLevel": 1
-   },
-   "colouredJobId": "b1eabdf2-8610-49af-bb45-93b1e2b2e9f9"
+   }
   },
   {
    "slug": "pancake-stack",
@@ -2536,6 +2536,7 @@
    },
    "outlineJobId": "d9dfa001-e785-4b49-9d91-4ec740a9d581",
    "outlineTemplate": 3,
+   "colouredJobId": "b9dec494-16b7-47dd-b036-8e68dc4af825",
    "gate": {
     "passed": false,
     "reasons": [
@@ -2551,8 +2552,7 @@
     "phash": "aa9650d6ae84afc5",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "b9dec494-16b7-47dd-b036-8e68dc4af825"
+   }
   },
   {
    "slug": "pizza-party",
@@ -2596,6 +2596,7 @@
    },
    "outlineJobId": "cda0952e-6fe0-4c67-a6b4-af503d2a38fa",
    "outlineTemplate": 4,
+   "colouredJobId": "e6008d71-0251-4f7c-852b-fbf298ca7c0e",
    "gate": {
     "passed": false,
     "reasons": [
@@ -2609,8 +2610,7 @@
     "phash": "a9918d80de3acf72",
     "duplicateOf": null,
     "bridgeLevel": 1
-   },
-   "colouredJobId": "e6008d71-0251-4f7c-852b-fbf298ca7c0e"
+   }
   },
   {
    "slug": "autumn-leaves",
@@ -2654,6 +2654,7 @@
    },
    "outlineJobId": "c6b39987-30a6-40ce-9417-6ad63e520a18",
    "outlineTemplate": 4,
+   "colouredJobId": "65390ca1-341a-4e3d-9e51-e714f664278a",
    "gate": {
     "passed": false,
     "reasons": [
@@ -2669,8 +2670,7 @@
     "phash": "a2a81a0f97b99de8",
     "duplicateOf": null,
     "bridgeLevel": 1
-   },
-   "colouredJobId": "65390ca1-341a-4e3d-9e51-e714f664278a"
+   }
   },
   {
    "slug": "snowman-family",
@@ -2714,6 +2714,7 @@
    },
    "outlineJobId": "3d7d45f4-b00c-4617-9e78-905961570796",
    "outlineTemplate": 3,
+   "colouredJobId": "e4902af5-1425-412c-929e-f9bbc3b56c79",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -2726,8 +2727,7 @@
     "phash": "ab9d98b2acc268f2",
     "duplicateOf": null,
     "bridgeLevel": 1
-   },
-   "colouredJobId": "e4902af5-1425-412c-929e-f9bbc3b56c79"
+   }
   },
   {
    "slug": "spring-chicks",
@@ -2771,6 +2771,7 @@
    },
    "outlineJobId": "4f401697-7aad-45b7-a480-1f5cf845d446",
    "outlineTemplate": 3,
+   "colouredJobId": "8a16c5f2-542b-4252-99c0-94972769a29e",
    "gate": {
     "passed": false,
     "reasons": [
@@ -2786,8 +2787,7 @@
     "phash": "8ab4b5c2f5a3a3e0",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "8a16c5f2-542b-4252-99c0-94972769a29e"
+   }
   },
   {
    "slug": "rocket-launch",
@@ -2830,8 +2830,8 @@
     ],
     "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
    },
-   "referenceMediaId": "15614c90-3b1e-4a1c-bdde-8adc20ff497f",
-   "colouredJobId": "68f84436-120e-446c-9048-573cc9470e5f"
+   "colouredJobId": "68f84436-120e-446c-9048-573cc9470e5f",
+   "referenceMediaId": "15614c90-3b1e-4a1c-bdde-8adc20ff497f"
   },
   {
    "slug": "moon-picnic",
@@ -2875,6 +2875,7 @@
    },
    "outlineJobId": "ab237522-26a6-4c69-8a71-bbd45365fe9a",
    "outlineTemplate": 3,
+   "colouredJobId": "08a356ac-d730-48e1-bb04-e1a4baa97cd2",
    "gate": {
     "passed": false,
     "reasons": [
@@ -2890,8 +2891,7 @@
     "phash": "ebcde47802b9c48b",
     "duplicateOf": null,
     "bridgeLevel": 1
-   },
-   "colouredJobId": "08a356ac-d730-48e1-bb04-e1a4baa97cd2"
+   }
   },
   {
    "slug": "planet-parade",
@@ -2935,6 +2935,7 @@
    },
    "outlineJobId": "8147c70c-5cb1-4362-8f30-7be978baddf6",
    "outlineTemplate": 4,
+   "colouredJobId": "fa6a1f3f-c39f-4881-b28d-212b71bf7111",
    "gate": {
     "passed": false,
     "reasons": [
@@ -2950,8 +2951,7 @@
     "phash": "e1a560b9166178fe",
     "duplicateOf": null,
     "bridgeLevel": 1
-   },
-   "colouredJobId": "fa6a1f3f-c39f-4881-b28d-212b71bf7111"
+   }
   },
   {
    "slug": "coral-reef-friends",
@@ -2995,6 +2995,7 @@
    },
    "outlineJobId": "25dbe223-da5a-4a3b-864e-e889683da51a",
    "outlineTemplate": 3,
+   "colouredJobId": "93007a25-cacb-43c7-99d3-fe549b941542",
    "gate": {
     "passed": false,
     "reasons": [
@@ -3010,8 +3011,7 @@
     "phash": "afecb3b0d432a245",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "93007a25-cacb-43c7-99d3-fe549b941542"
+   }
   },
   {
    "slug": "octopus-garden",
@@ -3055,6 +3055,7 @@
    },
    "outlineJobId": "975f0493-51cf-4d5e-a2e4-b163b5b0fd73",
    "outlineTemplate": 3,
+   "colouredJobId": "0a43788f-e687-49bb-9491-f1f96ffc4612",
    "gate": {
     "passed": false,
     "reasons": [
@@ -3070,8 +3071,7 @@
     "phash": "828fee469087c9f6",
     "duplicateOf": null,
     "bridgeLevel": 1
-   },
-   "colouredJobId": "0a43788f-e687-49bb-9491-f1f96ffc4612"
+   }
   },
   {
    "slug": "treasure-chest",
@@ -3115,6 +3115,7 @@
    },
    "outlineJobId": "b7b3b6ca-e5ad-45cb-85ce-a6bfdd845af1",
    "outlineTemplate": 3,
+   "colouredJobId": "9a74250f-6d6f-4e2a-a77e-f4bcd3008cc9",
    "gate": {
     "passed": false,
     "reasons": [
@@ -3129,8 +3130,7 @@
     "phash": "aff0ed1681c07c36",
     "duplicateOf": null,
     "bridgeLevel": 1
-   },
-   "colouredJobId": "9a74250f-6d6f-4e2a-a77e-f4bcd3008cc9"
+   }
   },
   {
    "slug": "fire-engine",
@@ -3174,6 +3174,7 @@
    },
    "outlineJobId": "e468028a-3f98-4d82-a28f-8b1b3eee0c18",
    "outlineTemplate": 3,
+   "colouredJobId": "450dbd13-cb70-40b1-b634-e15eff7ad254",
    "gate": {
     "passed": false,
     "reasons": [
@@ -3189,8 +3190,7 @@
     "phash": "bee19311e684ce39",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "450dbd13-cb70-40b1-b634-e15eff7ad254"
+   }
   },
   {
    "slug": "hot-air-balloon",
@@ -3234,6 +3234,7 @@
    },
    "outlineJobId": "0d956c62-1977-49b0-853e-6cfa97502104",
    "outlineTemplate": 3,
+   "colouredJobId": "faca5d25-5b6f-4f4d-9141-5ba129ad5ca6",
    "gate": {
     "passed": true,
     "reasons": [],
@@ -3246,8 +3247,7 @@
     "phash": "e8abc67124fae530",
     "duplicateOf": null,
     "bridgeLevel": 0
-   },
-   "colouredJobId": "faca5d25-5b6f-4f4d-9141-5ba129ad5ca6"
+   }
   },
   {
    "slug": "steam-train",
@@ -3291,6 +3291,7 @@
    },
    "outlineJobId": "366c23e4-c1c0-4741-9967-bda82cdf6aef",
    "outlineTemplate": 4,
+   "colouredJobId": "8c91916f-9ba7-44e8-a880-61bc32fe74ea",
    "gate": {
     "passed": false,
     "reasons": [
@@ -3304,8 +3305,1968 @@
     "phash": "c8cb943afad0fb08",
     "duplicateOf": null,
     "bridgeLevel": 0.5
+   }
+  },
+  {
+   "slug": "firefly-field",
+   "title": "Firefly field",
+   "collection": "couples",
+   "category": "nature-and-sunsets",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "catching fireflies in glass jars in a tall-grass meadow at dusk, a crescent moon and a few round trees behind them",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, catching fireflies in glass jars in a tall-grass meadow at dusk, a crescent moon and a few round trees behind them. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, catching fireflies in glass jars in a tall-grass meadow at dusk, a crescent moon and a few round trees behind them. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Apricot glow (#F2B880), Dusk rose (#D98C8C), Sunset coral (#E8735A), Plum shadow (#5B3A55), Twilight blue (#3E4C7A), Gold leaf (#C9A15B). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Apricot glow",
+      "hex": "#F2B880"
+     },
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Sunset coral",
+      "hex": "#E8735A"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Twilight blue",
+      "hex": "#3E4C7A"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     }
+    ],
+    "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
    },
-   "colouredJobId": "8c91916f-9ba7-44e8-a880-61bc32fe74ea"
+   "outlineJobId": "de86834f-39b4-49be-ab12-38eb7f16f6c2",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "c8bc87a4a6aeb3e0",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "fb9cff65-029c-4543-95d9-7116b7bcdcb9"
+  },
+  {
+   "slug": "treehouse-sunset",
+   "title": "Treehouse sunset",
+   "collection": "couples",
+   "category": "nature-and-sunsets",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "sitting with their legs dangling from a wooden treehouse porch, watching the sun set over rolling hills, a rope ladder below",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, sitting with their legs dangling from a wooden treehouse porch, watching the sun set over rolling hills, a rope ladder below. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, sitting with their legs dangling from a wooden treehouse porch, watching the sun set over rolling hills, a rope ladder below. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Apricot glow (#F2B880), Dusk rose (#D98C8C), Sunset coral (#E8735A), Plum shadow (#5B3A55), Twilight blue (#3E4C7A), Gold leaf (#C9A15B). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Apricot glow",
+      "hex": "#F2B880"
+     },
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Sunset coral",
+      "hex": "#E8735A"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Twilight blue",
+      "hex": "#3E4C7A"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     }
+    ],
+    "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
+   },
+   "outlineJobId": "4c9c9010-5b20-4cbc-8b04-693cb33405ba",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "size_not_colourable:5x7"
+    ],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "b081c9372ff889e9",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "254282a7-153e-46a8-9f5c-5f328f05e64c"
+  },
+  {
+   "slug": "kayak-among-the-lilies",
+   "title": "Kayak among the lilies",
+   "collection": "couples",
+   "category": "nature-and-sunsets",
+   "detail": "intricate",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "paddling a tandem kayak through a lake of large lily pads and water lilies, reeds and a willow tree on the shore, sun low on the horizon",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, paddling a tandem kayak through a lake of large lily pads and water lilies, reeds and a willow tree on the shore, sun low on the horizon. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, paddling a tandem kayak through a lake of large lily pads and water lilies, reeds and a willow tree on the shore, sun low on the horizon. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Apricot glow (#F2B880), Dusk rose (#D98C8C), Sunset coral (#E8735A), Plum shadow (#5B3A55), Twilight blue (#3E4C7A), Gold leaf (#C9A15B). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Apricot glow",
+      "hex": "#F2B880"
+     },
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Sunset coral",
+      "hex": "#E8735A"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Twilight blue",
+      "hex": "#3E4C7A"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     }
+    ],
+    "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
+   },
+   "outlineJobId": "9b47b13f-4933-43b3-ac98-83668d69376c",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "c0efc2327b019ef8",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "b37ee20e-d1b2-4d85-83f2-e6762d5ae06f"
+  },
+  {
+   "slug": "spilled-oranges",
+   "title": "Spilled oranges",
+   "collection": "couples",
+   "category": "love-stories",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "a meet-cute on a city sidewalk: oranges tumbling from a paper grocery bag, both kneeling to catch them and laughing, a corner shop awning behind",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, a meet-cute on a city sidewalk: oranges tumbling from a paper grocery bag, both kneeling to catch them and laughing, a corner shop awning behind. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, a meet-cute on a city sidewalk: oranges tumbling from a paper grocery bag, both kneeling to catch them and laughing, a corner shop awning behind. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "59183611-f64a-47fb-b5d9-4ab7167cb52e",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "ecd1c613993ee06c",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "af7f464f-b66a-4d75-a686-b6555f9f3e58"
+  },
+  {
+   "slug": "paper-boats",
+   "title": "Paper boats",
+   "collection": "couples",
+   "category": "love-stories",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "floating hand-folded paper boats down a gentle canal from a small stone bridge, flower boxes on the railing",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, floating hand-folded paper boats down a gentle canal from a small stone bridge, flower boxes on the railing. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, floating hand-folded paper boats down a gentle canal from a small stone bridge, flower boxes on the railing. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "a5395e42-cf64-47c8-9ec5-7b97e2900a26",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "ef6cc694465398e4",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "bf8e3eb6-3339-4511-aa44-ce1880df8c3f"
+  },
+  {
+   "slug": "planting-our-tree",
+   "title": "Planting our tree",
+   "collection": "couples",
+   "category": "love-stories",
+   "detail": "intricate",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "planting a young tree together in their garden, one holding the sapling and one with a spade, a watering can and a little picket fence",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, planting a young tree together in their garden, one holding the sapling and one with a spade, a watering can and a little picket fence. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, planting a young tree together in their garden, one holding the sapling and one with a spade, a watering can and a little picket fence. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "07701807-6b14-4848-a479-c5b824429a77",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "adecc953b948bc24",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "ab11aa61-1c46-4ab3-9233-bb714607e22c"
+  },
+  {
+   "slug": "lantern-festival-kiss",
+   "title": "Lantern festival kiss",
+   "collection": "couples",
+   "category": "kisses",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "sharing a kiss while releasing a glowing paper sky lantern together, more large lanterns floating up into the night sky",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, sharing a kiss while releasing a glowing paper sky lantern together, more large lanterns floating up into the night sky. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, sharing a kiss while releasing a glowing paper sky lantern together, more large lanterns floating up into the night sky. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "68258d20-a8a7-4a0b-acb4-909ceb78e3f9",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "bc8e8d39e413a6e2",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "b90abaa0-e6d8-4199-bf60-f52404b7f6fb"
+  },
+  {
+   "slug": "scooter-stop-kiss",
+   "title": "Scooter stop kiss",
+   "collection": "couples",
+   "category": "kisses",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "leaning in for a kiss beside a vintage scooter parked on a quiet cobbled street, flower pots and a café table nearby",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, leaning in for a kiss beside a vintage scooter parked on a quiet cobbled street, flower pots and a café table nearby. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, leaning in for a kiss beside a vintage scooter parked on a quiet cobbled street, flower pots and a café table nearby. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "a816e4f8-7581-438d-8690-58d5ff4cef12",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "a3b2b84cd3d1f12c",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "7eb70b4c-d412-47e3-93ef-2189838db8fa"
+  },
+  {
+   "slug": "sunflower-field-kiss",
+   "title": "Sunflower field kiss",
+   "collection": "couples",
+   "category": "kisses",
+   "detail": "intricate",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "kissing in the middle of a field of giant sunflowers taller than them, wide sky with a few big clouds",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, kissing in the middle of a field of giant sunflowers taller than them, wide sky with a few big clouds. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, kissing in the middle of a field of giant sunflowers taller than them, wide sky with a few big clouds. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "352bc41d-24f9-4be7-b54e-95cc62f61668",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "98f3cd9ab868698c",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "b952a3fd-b3f7-4546-9460-7422594800d8"
+  },
+  {
+   "slug": "flower-market-stroll",
+   "title": "Flower market stroll",
+   "collection": "couples",
+   "category": "walks-and-strolls",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "walking arm in arm through an open-air flower market, carrying a bouquet and a baguette, buckets of big blooms on wooden stalls",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, walking arm in arm through an open-air flower market, carrying a bouquet and a baguette, buckets of big blooms on wooden stalls. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, walking arm in arm through an open-air flower market, carrying a bouquet and a baguette, buckets of big blooms on wooden stalls. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "b6322946-92f0-4c51-bbf5-d941da2c7aa3",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "8d2be4c7f41b9b08",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "7e1f0871-2da4-49ce-a0af-6b4d05794869"
+  },
+  {
+   "slug": "puddle-jumping",
+   "title": "Puddle jumping",
+   "collection": "couples",
+   "category": "walks-and-strolls",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "jumping into a big rain puddle together in wellington boots and raincoats, holding hands mid-leap, a clearing sky behind",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, jumping into a big rain puddle together in wellington boots and raincoats, holding hands mid-leap, a clearing sky behind. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, jumping into a big rain puddle together in wellington boots and raincoats, holding hands mid-leap, a clearing sky behind. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "8c7cd9f1-96e4-4510-81ee-f41529d4fd28",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "acc4cc8f83b39a0f",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "2257bd6d-1725-4382-8cd0-1d33f85aab2d"
+  },
+  {
+   "slug": "tangled-leashes",
+   "title": "Tangled leashes",
+   "collection": "couples",
+   "category": "walks-and-strolls",
+   "detail": "intricate",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "laughing while walking two playful dogs whose leashes have wrapped around both their legs, a park path and lamppost",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, laughing while walking two playful dogs whose leashes have wrapped around both their legs, a park path and lamppost. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, laughing while walking two playful dogs whose leashes have wrapped around both their legs, a park path and lamppost. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "88e47007-484c-499c-b869-5de9a7396218",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "baacc5c78c33c2b4",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "55ead7ec-65ab-4ebf-8396-53612dbb5fe1"
+  },
+  {
+   "slug": "tidepool-explorers",
+   "title": "Tidepool explorers",
+   "collection": "couples",
+   "category": "at-the-beach",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "crouching over rocky tide pools with a bucket, spotting a crab and starfish, waves and a distant sailboat",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, crouching over rocky tide pools with a bucket, spotting a crab and starfish, waves and a distant sailboat. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, crouching over rocky tide pools with a bucket, spotting a crab and starfish, waves and a distant sailboat. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "e9c4666e-0ada-4722-bf91-1993e3b90aa6",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "size_not_colourable:11x14"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "16x20"
+    ],
+    "phash": "bcc7b3cab8256158",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "8f95334e-3be6-45f1-8d2a-4c47cefa3ad1"
+  },
+  {
+   "slug": "kite-on-the-dunes",
+   "title": "Kite on the dunes",
+   "collection": "couples",
+   "category": "at-the-beach",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "flying a big diamond kite with a long ribbon tail over grassy sand dunes, a beach fence and gulls",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, flying a big diamond kite with a long ribbon tail over grassy sand dunes, a beach fence and gulls. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, flying a big diamond kite with a long ribbon tail over grassy sand dunes, a beach fence and gulls. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "1e7163ce-13d9-4723-9534-773adc20c44f",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "9be9e3609902bd6a",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "a3e7f992-727f-4aaf-8b04-d51f5d8ea5b2"
+  },
+  {
+   "slug": "hammock-between-palms",
+   "title": "Hammock between palms",
+   "collection": "couples",
+   "category": "at-the-beach",
+   "detail": "intricate",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "relaxing together in a hammock strung between two palm trees, a straw hat and sandals on the sand, calm sea beyond",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, relaxing together in a hammock strung between two palm trees, a straw hat and sandals on the sand, calm sea beyond. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, relaxing together in a hammock strung between two palm trees, a straw hat and sandals on the sand, calm sea beyond. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "59fe9b2b-4fa6-40c3-ae6b-eefb59a9c233",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "d4cb983b6704bcaa",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "83747eb5-d0d3-4f29-9741-027d57767a75"
+  },
+  {
+   "slug": "flour-fight",
+   "title": "Flour fight",
+   "collection": "couples",
+   "category": "cuddling-at-home",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "baking cookies in a cosy kitchen with a playful puff of flour between them, mixing bowl, rolling pin and cookie cutters on the counter",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, baking cookies in a cosy kitchen with a playful puff of flour between them, mixing bowl, rolling pin and cookie cutters on the counter. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, baking cookies in a cosy kitchen with a playful puff of flour between them, mixing bowl, rolling pin and cookie cutters on the counter. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "7a5c6535-de33-4b12-8170-4b18d8595c23",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "9fd9e384b61b0e06",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "3464e57f-a0a8-46cd-a51d-ed7a81cb2c9e"
+  },
+  {
+   "slug": "puzzle-night",
+   "title": "Puzzle night",
+   "collection": "couples",
+   "category": "cuddling-at-home",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "lying on a rug piecing together a big jigsaw puzzle, mugs of cocoa and a sleeping cat beside them, a lamp glowing",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, lying on a rug piecing together a big jigsaw puzzle, mugs of cocoa and a sleeping cat beside them, a lamp glowing. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, lying on a rug piecing together a big jigsaw puzzle, mugs of cocoa and a sleeping cat beside them, a lamp glowing. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "73f9f04c-24de-4be9-b481-8677f51d5245",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "bc87c393e906faa0",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "58f2b526-26f5-427d-901f-823a3a6b598c"
+  },
+  {
+   "slug": "sunroom-nap",
+   "title": "Sunroom nap",
+   "collection": "couples",
+   "category": "cuddling-at-home",
+   "detail": "intricate",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "napping curled up on a wicker daybed in a sunroom full of large potted plants and hanging ferns, a book resting on a chest",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, napping curled up on a wicker daybed in a sunroom full of large potted plants and hanging ferns, a book resting on a chest. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, napping curled up on a wicker daybed in a sunroom full of large potted plants and hanging ferns, a book resting on a chest. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "e73a76a1-e43e-4fa6-912d-0461a447c69f",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "8a5ce959987487e3",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "b17ee6db-f094-453c-87ee-dd66bdefbc14"
+  },
+  {
+   "slug": "roller-rink",
+   "title": "Roller rink",
+   "collection": "couples",
+   "category": "date-night",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "roller-skating hand in hand at a retro roller rink, a disco ball overhead and simple neon-style star shapes on the wall",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, roller-skating hand in hand at a retro roller rink, a disco ball overhead and simple neon-style star shapes on the wall. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, roller-skating hand in hand at a retro roller rink, a disco ball overhead and simple neon-style star shapes on the wall. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "502a2376-0cb5-4b2d-8acc-c70579268b6f",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "abc582a632ad7867",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "4ea84cfd-d62a-4af2-8644-434c7178d879"
+  },
+  {
+   "slug": "drive-in-movie",
+   "title": "Drive-in movie",
+   "collection": "couples",
+   "category": "date-night",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "sitting on the hood of a classic car at a drive-in cinema, sharing popcorn, a big blank screen and stars above",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, sitting on the hood of a classic car at a drive-in cinema, sharing popcorn, a big blank screen and stars above. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, sitting on the hood of a classic car at a drive-in cinema, sharing popcorn, a big blank screen and stars above. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "26631617-4cf7-4de8-8288-d5d27f1b09fb",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "size_not_colourable:5x7"
+    ],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "bcd9a74232bec930",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "56cbad56-6c57-4075-974b-1f24e5134138"
+  },
+  {
+   "slug": "pottery-wheel-date",
+   "title": "Pottery wheel date",
+   "collection": "couples",
+   "category": "date-night",
+   "detail": "intricate",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "shaping a clay pot together at a pottery wheel, his hands over hers, shelves of handmade bowls and vases behind",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, shaping a clay pot together at a pottery wheel, his hands over hers, shelves of handmade bowls and vases behind. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, shaping a clay pot together at a pottery wheel, his hands over hers, shelves of handmade bowls and vases behind. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "986319d9-c101-4cc1-9313-0d6a105de47d",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "a421c99f967ca6c3",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "89ba1fea-79a8-4200-bdcf-401e57ffc0ec"
+  },
+  {
+   "slug": "hot-air-balloon-ride",
+   "title": "Hot air balloon ride",
+   "collection": "couples",
+   "category": "travel-and-cities",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "waving from the basket of a striped hot air balloon floating over patchwork fields and a winding river",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, waving from the basket of a striped hot air balloon floating over patchwork fields and a winding river. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, waving from the basket of a striped hot air balloon floating over patchwork fields and a winding river. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "37272aa3-5825-4faf-a9c2-5384fedf4398",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "fc83cb34a48bb469",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "52b8469a-bf17-4f3e-b3fc-2a28210b33c3"
+  },
+  {
+   "slug": "night-market",
+   "title": "Night market",
+   "collection": "couples",
+   "category": "travel-and-cities",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "sharing street food at a busy night market, strings of round lanterns, food stall awnings and steaming bowls",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, sharing street food at a busy night market, strings of round lanterns, food stall awnings and steaming bowls. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, sharing street food at a busy night market, strings of round lanterns, food stall awnings and steaming bowls. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "3090a821-24b9-475c-a12d-a2705a537109",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "a886df6e8239ae1a",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "a4467b44-d983-40c9-a8cd-63b391806132"
+  },
+  {
+   "slug": "cable-car-views",
+   "title": "Cable car views",
+   "collection": "couples",
+   "category": "travel-and-cities",
+   "detail": "intricate",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "riding a small cable car gondola high above pine-covered mountains, pointing at a snowy peak and a lake far below",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, riding a small cable car gondola high above pine-covered mountains, pointing at a snowy peak and a lake far below. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, riding a small cable car gondola high above pine-covered mountains, pointing at a snowy peak and a lake far below. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Pine green (#3F6B54), Berry red (#B3404A), Candle gold (#E3B65B), Snow blue (#C9DCEB), Cocoa (#7A5240), Warm ivory (#F3E6D3). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Pine green",
+      "hex": "#3F6B54"
+     },
+     {
+      "name": "Berry red",
+      "hex": "#B3404A"
+     },
+     {
+      "name": "Candle gold",
+      "hex": "#E3B65B"
+     },
+     {
+      "name": "Snow blue",
+      "hex": "#C9DCEB"
+     },
+     {
+      "name": "Cocoa",
+      "hex": "#7A5240"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     }
+    ],
+    "notes": "Light the scene with candle gold first, then the greens and reds. Leave some white for snow and highlights."
+   },
+   "outlineJobId": "5ed52128-8310-4fc8-b3dc-f31507603548",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "9f9aee829c4b8c15",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "65901150-64ba-4111-8bf4-09641ba2ed17"
+  },
+  {
+   "slug": "painting-the-nursery",
+   "title": "Painting the nursery",
+   "collection": "couples",
+   "category": "milestones",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "painting a nursery wall together in overalls, a crib, paint rollers and a ladder, a small cloud mural started on the wall",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, painting a nursery wall together in overalls, a crib, paint rollers and a ladder, a small cloud mural started on the wall. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, painting a nursery wall together in overalls, a crib, paint rollers and a ladder, a small cloud mural started on the wall. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "61b35eaa-9ad3-46dc-8d48-ba7ba3f53e4d",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "cacef2688319393d",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "102e9d5f-edb6-4c45-915d-759633e46091"
+  },
+  {
+   "slug": "over-the-threshold",
+   "title": "Over the threshold",
+   "collection": "couples",
+   "category": "milestones",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "he carries her over the threshold of their new front door, a welcome mat, potted plants and a moving box by the steps",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, he carries her over the threshold of their new front door, a welcome mat, potted plants and a moving box by the steps. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, he carries her over the threshold of their new front door, a welcome mat, potted plants and a moving box by the steps. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "8cf5c110-531f-4ed9-a6d5-a35f3884fc53",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "fab010cf4eb88aae",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "8023e465-964f-4531-bcf9-399f261c414b"
+  },
+  {
+   "slug": "golden-anniversary-dance",
+   "title": "Golden anniversary dance",
+   "collection": "couples",
+   "category": "milestones",
+   "detail": "intricate",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "an older grey-haired couple dancing at their golden anniversary party, a cake with candles, balloons and fairy lights",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, an older grey-haired couple dancing at their golden anniversary party, a cake with candles, balloons and fairy lights. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, an older grey-haired couple dancing at their golden anniversary party, a cake with candles, balloons and fairy lights. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "fac39377-1101-4d16-995f-9f18c5d5b82b",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "b646e95a8e0f6839",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "f0cb061e-e742-478c-ac9c-0f915eb95a37"
+  },
+  {
+   "slug": "snowball-ambush",
+   "title": "Snowball ambush",
+   "collection": "couples",
+   "category": "seasonal",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "a playful snowball fight beside a half-built snowman, scarves flying, snow-covered pine trees and a cottage",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, a playful snowball fight beside a half-built snowman, scarves flying, snow-covered pine trees and a cottage. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, a playful snowball fight beside a half-built snowman, scarves flying, snow-covered pine trees and a cottage. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Pine green (#3F6B54), Berry red (#B3404A), Candle gold (#E3B65B), Snow blue (#C9DCEB), Cocoa (#7A5240), Warm ivory (#F3E6D3). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Pine green",
+      "hex": "#3F6B54"
+     },
+     {
+      "name": "Berry red",
+      "hex": "#B3404A"
+     },
+     {
+      "name": "Candle gold",
+      "hex": "#E3B65B"
+     },
+     {
+      "name": "Snow blue",
+      "hex": "#C9DCEB"
+     },
+     {
+      "name": "Cocoa",
+      "hex": "#7A5240"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     }
+    ],
+    "notes": "Light the scene with candle gold first, then the greens and reds. Leave some white for snow and highlights."
+   },
+   "outlineJobId": "c4859f2b-f076-43e6-8c7b-9b16e16e4ed0",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "9a13a4c9cf0ea7d1",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "600f340e-9fa0-42ac-8fd5-d5107cffb209"
+  },
+  {
+   "slug": "cherry-blossom-rowboat",
+   "title": "Cherry blossom rowboat",
+   "collection": "couples",
+   "category": "seasonal",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "rowing a small wooden boat on a pond under arching cherry blossom trees, petals drifting onto the water",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, rowing a small wooden boat on a pond under arching cherry blossom trees, petals drifting onto the water. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, rowing a small wooden boat on a pond under arching cherry blossom trees, petals drifting onto the water. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "c0de6bb7-829e-4c63-b94a-f24b02606032",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "bc10cb3bb4a6c794",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "5b1939c6-634c-49f8-8846-494be7f5c09d"
+  },
+  {
+   "slug": "halloween-porch",
+   "title": "Halloween porch",
+   "collection": "couples",
+   "category": "seasonal",
+   "detail": "intricate",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "sitting on a front porch steps in matching costumes handing out sweets, carved lanterns, a bowl of treats and a full moon",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, sitting on a front porch steps in matching costumes handing out sweets, carved lanterns, a bowl of treats and a full moon. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, sitting on a front porch steps in matching costumes handing out sweets, carved lanterns, a bowl of treats and a full moon. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "bac534f3-769b-4357-a289-906da0a0f16e",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "aea4cbcb3102b733",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "2ffcb289-8b8e-4163-a29a-e80746d710c0"
+  },
+  {
+   "slug": "northern-lights-cabin",
+   "title": "Northern lights cabin",
+   "collection": "couples",
+   "category": "paint-night-scenery",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "seen from behind, sitting on the deck of a log cabin under sweeping ribbons of northern lights, snowy pines and a frozen lake",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, seen from behind, sitting on the deck of a log cabin under sweeping ribbons of northern lights, snowy pines and a frozen lake. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, seen from behind, sitting on the deck of a log cabin under sweeping ribbons of northern lights, snowy pines and a frozen lake. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Apricot glow (#F2B880), Dusk rose (#D98C8C), Sunset coral (#E8735A), Plum shadow (#5B3A55), Twilight blue (#3E4C7A), Gold leaf (#C9A15B). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Apricot glow",
+      "hex": "#F2B880"
+     },
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Sunset coral",
+      "hex": "#E8735A"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Twilight blue",
+      "hex": "#3E4C7A"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     }
+    ],
+    "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
+   },
+   "outlineJobId": "a1d4ebf3-3f95-453d-8a91-d8c57f2150b3",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "8784f970e49bf00f",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "a1abcb4b-0536-4784-a46a-bc59eca09280"
+  },
+  {
+   "slug": "lavender-fields-at-sunset",
+   "title": "Lavender fields at sunset",
+   "collection": "couples",
+   "category": "paint-night-scenery",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "seen from behind, walking down long rows of lavender toward a farmhouse and a setting sun",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, seen from behind, walking down long rows of lavender toward a farmhouse and a setting sun. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, seen from behind, walking down long rows of lavender toward a farmhouse and a setting sun. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Apricot glow (#F2B880), Dusk rose (#D98C8C), Sunset coral (#E8735A), Plum shadow (#5B3A55), Twilight blue (#3E4C7A), Gold leaf (#C9A15B). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Apricot glow",
+      "hex": "#F2B880"
+     },
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Sunset coral",
+      "hex": "#E8735A"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Twilight blue",
+      "hex": "#3E4C7A"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     }
+    ],
+    "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
+   },
+   "outlineJobId": "61b923db-bd12-4576-bfeb-bb0f8549b669",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "f4ca86a2314e67f4",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "ca2ca790-d276-41ec-861a-828cb157d679"
+  },
+  {
+   "slug": "cliffside-lighthouse",
+   "title": "Cliffside lighthouse",
+   "collection": "couples",
+   "category": "paint-night-scenery",
+   "detail": "intricate",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "extra": true,
+   "scene": "seen from behind, sitting on a grassy cliff beside a tall lighthouse, waves below and a sunset over the sea",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, seen from behind, sitting on a grassy cliff beside a tall lighthouse, waves below and a sunset over the sea. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, seen from behind, sitting on a grassy cliff beside a tall lighthouse, waves below and a sunset over the sea. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Apricot glow (#F2B880), Dusk rose (#D98C8C), Sunset coral (#E8735A), Plum shadow (#5B3A55), Twilight blue (#3E4C7A), Gold leaf (#C9A15B). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Apricot glow",
+      "hex": "#F2B880"
+     },
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Sunset coral",
+      "hex": "#E8735A"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Twilight blue",
+      "hex": "#3E4C7A"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     }
+    ],
+    "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
+   },
+   "outlineJobId": "0e30940d-28e4-4991-895f-6c0bc9c3a5f7",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "9cbfcc8c3ac28cd4",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "bbaa62b2-9422-46b5-9e20-864b6c78e06a"
   }
  ]
 }

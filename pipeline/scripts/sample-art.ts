@@ -188,8 +188,10 @@ function manifest() {
   });
   const perCat = new Map<string, number>();
   for (const d of designs) perCat.set(`${d.collection}/${d.category}`, (perCat.get(`${d.collection}/${d.category}`) ?? 0) + 1);
-  const off = [...perCat].filter(([, n]) => n !== 3);
-  if (off.length) throw new Error(`each category needs exactly 3 showcase designs: ${off.map(([k, n]) => `${k}=${n}`).join(', ')}`);
+  // Couples: the 3 original designs (one per pairing) + 3 extra man+woman designs (owner, 2026-12-14); kids: 3.
+  const expected = (key: string) => (key.startsWith('couples/') ? 6 : 3);
+  const off = [...perCat].filter(([k, n]) => n !== expected(k));
+  if (off.length) throw new Error(`showcase count off (couples 6, kids 3 per category): ${off.map(([k, n]) => `${k}=${n}`).join(', ')}`);
   saveManifest(designs);
   console.log(`samples.json: ${designs.length} designs in ${perCat.size} categories; ${designs.filter((d) => !hasMaster(d.slug) && !d.existing).length} outlines and ${designs.filter((d) => !d.colouredJobId).length} coloured samples outstanding`);
 }

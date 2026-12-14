@@ -30,10 +30,13 @@ describe('Seed integrity (PRD §4, §5)', () => {
     expect(collections.every((c) => c.storefront === 'main')).toBe(true);
   });
 
-  it('publishes the showcase: 3 sample designs with real art in every category, the rest held', async () => {
-    const categories = await prisma.category.findMany({ include: { designs: { where: { ...seeded, status: 'published' }, include: { assets: true } } } });
+  it('publishes the showcase with real art: 3 per kids category, 6 per couples category (4 man+woman), the rest held', async () => {
+    const categories = await prisma.category.findMany({ include: { collection: true, designs: { where: { ...seeded, status: 'published' }, include: { assets: true } } } });
     for (const c of categories) {
-      expect(c.designs, c.slug).toHaveLength(3);
+      const couples = c.collection.audience === 'couples';
+      expect(c.designs, c.slug).toHaveLength(couples ? 6 : 3);
+      // CAT-6: every pairing stays represented; the extra designs are man+woman (owner, 2026-12-14).
+      if (couples) expect(c.designs.map((d) => d.pairing).sort(), c.slug).toEqual(['two_men', 'two_women', 'woman_man', 'woman_man', 'woman_man', 'woman_man']);
       // Real art: a traced master in git, and the coloured PNG once pulled from Azure Blob (sample-art pull).
       for (const d of c.designs) {
         const dir = join(__dirname, '../../../prisma/seed-assets', d.slug);

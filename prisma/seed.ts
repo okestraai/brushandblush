@@ -8,7 +8,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import bcrypt from 'bcryptjs';
-import { PrismaClient, type DetailLevel, type Prisma } from '@prisma/client';
+import { PrismaClient, type AgeBand, type DetailLevel, type Orientation, type Pairing, type Prisma } from '@prisma/client';
 import { DEFAULT_SEED_OWNER_PASSWORD, loadEnv, type Env } from '@bb/config';
 import { LAUNCH_MERCH_VIEWS, LAUNCH_TAXONOMY, type StorageContainer } from '@bb/contracts';
 import { placeholderSvg } from '../apps/api/src/providers/image/placeholder';
@@ -19,6 +19,7 @@ import {
   COMPATIBILITY_RULES,
   COUPLE_PAIRINGS,
   COUPLES_DETAIL,
+  EXTRA_SCENES,
   KIDS_AGE_BANDS,
   KIDS_DETAIL,
   MEDIUMS,
@@ -211,81 +212,100 @@ export async function runSeed(prisma: PrismaClient, env: Env, opts: SeedOptions 
   const allSizeCodes = SIZES.map((s) => s.code);
   const showcase = loadShowcase();
   let held = 0;
+  // One row per design with resolved attributes: SAMPLE_SCENES derive theirs from position (n % 3, n % 2, as
+  // always), then EXTRA_SCENES carry explicit ones and continue the per-collection index (so they rank after).
+  type Row = { collectionSlug: string; categorySlug: string; title: string; detail: DetailLevel; orientation: Orientation; pairing: Pairing; ageBand: AgeBand | null; n: number };
+  const rows: Row[] = [];
+  const nextIndex: Record<string, number> = {};
   for (const { slug: collectionSlug, scenes } of SAMPLE_SCENES) {
-    const collection = collectionRows[collectionSlug];
-    const isKids = collection.audience === 'kids';
+    const isKids = collectionRows[collectionSlug].audience === 'kids';
     let n = 0;
     for (const [categorySlug, titles] of Object.entries(scenes)) {
       for (const title of titles) {
-        const detail: DetailLevel = (isKids ? KIDS_DETAIL : COUPLES_DETAIL)[n % 3];
-        const orientation = ORIENTATIONS[n % 2];
-        const slug = slugify(title);
-        // SIZE-1: a gated master is sold only at the sizes it passed; intricate never at 5 x 7.
-        const gated = gatedSizes(slug);
-        const sizeCodes = allSizeCodes.filter((code) => (!gated || gated.includes(code)) && !(code === '5x7' && detail === 'intricate'));
-        const featured = showcase ? showcase.get(slug) : undefined;
-        const live = !showcase || featured !== undefined;
-        if (!live) held++;
-        const mediums = isKids
-          ? ['crayons', 'markers', 'coloured_pencils']
-          : detail === 'intricate'
-            ? ['coloured_pencils', 'markers']
-            : detail === 'simple'
-              ? ['watercolour', 'acrylic', 'coloured_pencils']
-              : ['coloured_pencils', 'watercolour', 'markers'];
-        // Designs with real sample art rank first so the storefront shows real outlines before placeholders.
-        const hasRealArt = existsSync(join(SEED_ASSETS_DIR, slug, 'master.svg'));
-        const data: Omit<Prisma.DesignUncheckedCreateInput, 'slug' | 'storefront'> = {
+        rows.push({
+          collectionSlug,
+          categorySlug,
           title,
-          description: `${title}: a ${detail} ${isKids ? 'kids' : 'couples'} colouring outline.${hasRealArt ? '' : ' Placeholder art for development.'}`,
-          collectionId: collection.id,
-          categoryId: categoryIds[collectionSlug][categorySlug],
-          audience: collection.audience,
-          rating: isKids ? 'kids' : 'general',
-          detailLevel: detail,
-          ageBand: isKids ? KIDS_AGE_BANDS[n % 3] : null,
-          orientation,
+          detail: (isKids ? KIDS_DETAIL : COUPLES_DETAIL)[n % 3],
+          orientation: ORIENTATIONS[n % 2],
           pairing: isKids ? 'not_applicable' : COUPLE_PAIRINGS[n % 3],
-          tags: [categorySlug, detail, ...(isKids ? ['kids'] : ['couples'])],
-          status: live ? 'published' : 'approved',
-          popularity: (hasRealArt ? 1000 : 100) - n,
-          colourGuide: featured?.colourGuide ?? sampleColourGuide(isKids, categorySlug),
-          publishedAt: live ? new Date(Date.UTC(2026, 11, 1) + n * 3_600_000) : null,
-        };
-        const design = await prisma.design.upsert({
-          where: { storefront_slug: { storefront: 'main', slug } },
-          create: { storefront: 'main', slug, ...data },
-          update: data,
+          ageBand: isKids ? KIDS_AGE_BANDS[n % 3] : null,
+          n: n++,
         });
-        await prisma.designSize.deleteMany({ where: { designId: design.id } });
-        await prisma.designSize.createMany({ data: sizeCodes.map((code) => ({ designId: design.id, sizeId: sizeIds[code] })) });
-        await prisma.designMedium.deleteMany({ where: { designId: design.id } });
-        await prisma.designMedium.createMany({ data: mediums.map((code) => ({ designId: design.id, mediumId: mediumIds[code] })) });
-
-        const assets: Array<{ kind: 'preview' | 'coloured_example' | 'master'; container: StorageContainer; key: string }> = [
-          { kind: 'preview', container: 'previews', key: `designs/${slug}/preview.svg` },
-          { kind: 'coloured_example', container: 'previews', key: `designs/${slug}/coloured.svg` },
-          { kind: 'master', container: 'masters', key: `designs/${slug}/master.svg` },
-        ];
-        await prisma.designAsset.deleteMany({ where: { designId: design.id } });
-        // Real sample art (vector master + coloured example from the imaging worker) when prisma/seed-assets/<slug>
-        // has it; otherwise placeholder art drawn from the title.
-        const real = realSampleArt(slug, title);
-        const { svg, w, h } = real ?? placeholderSvg(title, orientation, n + 1);
-        for (const a of assets) {
-          const colouredPng = a.kind === 'coloured_example' && real?.colouredPng;
-          const key = colouredPng ? a.key.replace(/\.svg$/, '.png') : a.key;
-          const contentType = colouredPng ? 'image/png' : 'image/svg+xml';
-          const dims = colouredPng ? real!.colouredDims : { w, h };
-          await prisma.designAsset.create({
-            data: { designId: design.id, kind: a.kind, container: a.container, storageKey: key, contentType, widthPx: dims.w, heightPx: dims.h },
-          });
-          if (storage) await storage.put({ container: a.container, key, body: colouredPng ? real!.colouredPng! : Buffer.from(svg), contentType });
-        }
-        n++;
-        designCount++;
       }
     }
+    nextIndex[collectionSlug] = n;
+  }
+  for (const e of EXTRA_SCENES) {
+    rows.push({ collectionSlug: e.collection, categorySlug: e.category, title: e.title, detail: e.detail, orientation: e.orientation, pairing: e.pairing, ageBand: null, n: nextIndex[e.collection]++ });
+  }
+  for (const { collectionSlug, categorySlug, title, detail, orientation, pairing, ageBand, n } of rows) {
+    const collection = collectionRows[collectionSlug];
+    const isKids = collection.audience === 'kids';
+    const slug = slugify(title);
+    // SIZE-1: a gated master is sold only at the sizes it passed; intricate never at 5 x 7.
+    const gated = gatedSizes(slug);
+    const sizeCodes = allSizeCodes.filter((code) => (!gated || gated.includes(code)) && !(code === '5x7' && detail === 'intricate'));
+    const featured = showcase ? showcase.get(slug) : undefined;
+    const live = !showcase || featured !== undefined;
+    if (!live) held++;
+    const mediums = isKids
+      ? ['crayons', 'markers', 'coloured_pencils']
+      : detail === 'intricate'
+        ? ['coloured_pencils', 'markers']
+        : detail === 'simple'
+          ? ['watercolour', 'acrylic', 'coloured_pencils']
+          : ['coloured_pencils', 'watercolour', 'markers'];
+    // Designs with real sample art rank first so the storefront shows real outlines before placeholders.
+    const hasRealArt = existsSync(join(SEED_ASSETS_DIR, slug, 'master.svg'));
+    const data: Omit<Prisma.DesignUncheckedCreateInput, 'slug' | 'storefront'> = {
+      title,
+      description: `${title}: a ${detail} ${isKids ? 'kids' : 'couples'} colouring outline.${hasRealArt ? '' : ' Placeholder art for development.'}`,
+      collectionId: collection.id,
+      categoryId: categoryIds[collectionSlug][categorySlug],
+      audience: collection.audience,
+      rating: isKids ? 'kids' : 'general',
+      detailLevel: detail,
+      ageBand,
+      orientation,
+      pairing,
+      tags: [categorySlug, detail, ...(isKids ? ['kids'] : ['couples'])],
+      status: live ? 'published' : 'approved',
+      popularity: (hasRealArt ? 1000 : 100) - n,
+      colourGuide: featured?.colourGuide ?? sampleColourGuide(isKids, categorySlug),
+      publishedAt: live ? new Date(Date.UTC(2026, 11, 1) + n * 3_600_000) : null,
+    };
+    const design = await prisma.design.upsert({
+      where: { storefront_slug: { storefront: 'main', slug } },
+      create: { storefront: 'main', slug, ...data },
+      update: data,
+    });
+    await prisma.designSize.deleteMany({ where: { designId: design.id } });
+    await prisma.designSize.createMany({ data: sizeCodes.map((code) => ({ designId: design.id, sizeId: sizeIds[code] })) });
+    await prisma.designMedium.deleteMany({ where: { designId: design.id } });
+    await prisma.designMedium.createMany({ data: mediums.map((code) => ({ designId: design.id, mediumId: mediumIds[code] })) });
+
+    const assets: Array<{ kind: 'preview' | 'coloured_example' | 'master'; container: StorageContainer; key: string }> = [
+      { kind: 'preview', container: 'previews', key: `designs/${slug}/preview.svg` },
+      { kind: 'coloured_example', container: 'previews', key: `designs/${slug}/coloured.svg` },
+      { kind: 'master', container: 'masters', key: `designs/${slug}/master.svg` },
+    ];
+    await prisma.designAsset.deleteMany({ where: { designId: design.id } });
+    // Real sample art (vector master + coloured example from the imaging worker) when prisma/seed-assets/<slug>
+    // has it; otherwise placeholder art drawn from the title.
+    const real = realSampleArt(slug, title);
+    const { svg, w, h } = real ?? placeholderSvg(title, orientation, n + 1);
+    for (const a of assets) {
+      const colouredPng = a.kind === 'coloured_example' && real?.colouredPng;
+      const key = colouredPng ? a.key.replace(/\.svg$/, '.png') : a.key;
+      const contentType = colouredPng ? 'image/png' : 'image/svg+xml';
+      const dims = colouredPng ? real!.colouredDims : { w, h };
+      await prisma.designAsset.create({
+        data: { designId: design.id, kind: a.kind, container: a.container, storageKey: key, contentType, widthPx: dims.w, heightPx: dims.h },
+      });
+      if (storage) await storage.put({ container: a.container, key, body: colouredPng ? real!.colouredPng! : Buffer.from(svg), contentType });
+    }
+    designCount++;
   }
   log(`designs: ${designCount} (${held} held for later)`);
 

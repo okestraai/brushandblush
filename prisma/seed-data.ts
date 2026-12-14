@@ -102,6 +102,55 @@ export const SAMPLE_SCENES: CollectionScenes[] = [
   },
 ];
 
+/**
+ * Extra couples designs with explicit attributes (owner, 2026-12-14: 3 more man+woman designs per couples category).
+ * Kept apart from SAMPLE_SCENES, whose detail/orientation/pairing come from position: appending there would change
+ * the existing designs' attributes.
+ */
+export interface ExtraScene {
+  collection: 'couples';
+  category: string;
+  title: string;
+  detail: DetailLevel;
+  orientation: Orientation;
+  pairing: Pairing;
+}
+export const EXTRA_SCENES: ExtraScene[] = [
+  { collection: 'couples', category: 'nature-and-sunsets', title: "Firefly field", detail: 'simple', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'nature-and-sunsets', title: "Treehouse sunset", detail: 'medium', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'nature-and-sunsets', title: "Kayak among the lilies", detail: 'intricate', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'love-stories', title: "Spilled oranges", detail: 'simple', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'love-stories', title: "Paper boats", detail: 'medium', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'love-stories', title: "Planting our tree", detail: 'intricate', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'kisses', title: "Lantern festival kiss", detail: 'simple', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'kisses', title: "Scooter stop kiss", detail: 'medium', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'kisses', title: "Sunflower field kiss", detail: 'intricate', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'walks-and-strolls', title: "Flower market stroll", detail: 'simple', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'walks-and-strolls', title: "Puddle jumping", detail: 'medium', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'walks-and-strolls', title: "Tangled leashes", detail: 'intricate', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'at-the-beach', title: "Tidepool explorers", detail: 'simple', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'at-the-beach', title: "Kite on the dunes", detail: 'medium', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'at-the-beach', title: "Hammock between palms", detail: 'intricate', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'cuddling-at-home', title: "Flour fight", detail: 'simple', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'cuddling-at-home', title: "Puzzle night", detail: 'medium', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'cuddling-at-home', title: "Sunroom nap", detail: 'intricate', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'date-night', title: "Roller rink", detail: 'simple', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'date-night', title: "Drive-in movie", detail: 'medium', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'date-night', title: "Pottery wheel date", detail: 'intricate', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'travel-and-cities', title: "Hot air balloon ride", detail: 'simple', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'travel-and-cities', title: "Night market", detail: 'medium', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'travel-and-cities', title: "Cable car views", detail: 'intricate', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'milestones', title: "Painting the nursery", detail: 'simple', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'milestones', title: "Over the threshold", detail: 'medium', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'milestones', title: "Golden anniversary dance", detail: 'intricate', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'seasonal', title: "Snowball ambush", detail: 'simple', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'seasonal', title: "Cherry blossom rowboat", detail: 'medium', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'seasonal', title: "Halloween porch", detail: 'intricate', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'paint-night-scenery', title: "Northern lights cabin", detail: 'simple', orientation: 'portrait', pairing: 'woman_man' },
+  { collection: 'couples', category: 'paint-night-scenery', title: "Lavender fields at sunset", detail: 'medium', orientation: 'landscape', pairing: 'woman_man' },
+  { collection: 'couples', category: 'paint-night-scenery', title: "Cliffside lighthouse", detail: 'intricate', orientation: 'portrait', pairing: 'woman_man' },
+];
+
 export const COUPLE_PAIRINGS: Pairing[] = ['woman_man', 'two_women', 'two_men'];
 export const KIDS_AGE_BANDS: AgeBand[] = ['age_3_5', 'age_6_8', 'age_9_12'];
 export const ORIENTATIONS: Orientation[] = ['portrait', 'landscape'];
@@ -116,4 +165,7 @@ export const slugify = (s: string): string =>
     .replace(/^-|-$/g, '');
 
 /** Slugs of every sample design the seed writes (tests scope their assertions to these). */
-export const SAMPLE_DESIGN_SLUGS: string[] = SAMPLE_SCENES.flatMap((c) => Object.values(c.scenes).flat().map(slugify));
+export const SAMPLE_DESIGN_SLUGS: string[] = [
+  ...SAMPLE_SCENES.flatMap((c) => Object.values(c.scenes).flat().map(slugify)),
+  ...EXTRA_SCENES.map((e) => slugify(e.title)),
+];
