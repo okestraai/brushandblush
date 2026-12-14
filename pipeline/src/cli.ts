@@ -85,9 +85,13 @@ async function main(): Promise<void> {
     if (cmd === 'trial') {
       const candidates = flags['candidates-file'] ? loadCandidates(flags['candidates-file']) : candidatesFromSettings(settings);
       const n = int(flags.prompts, 'prompts') ?? 6;
-      const cat = matrix.collections[0].categories.find((c) => c.slug === (flags.category ?? '')) ?? matrix.collections[0].categories[0];
+      // --category may name a category in any collection (couples or kids); default is the first couples category.
+      const catCollection = matrix.collections.find((col) => col.categories.some((c) => c.slug === (flags.category ?? ''))) ?? matrix.collections[0];
+      const cat = catCollection.categories.find((c) => c.slug === (flags.category ?? '')) ?? catCollection.categories[0];
+      // Kids categories are measured against the kids minimum region, as the runner does.
+      const minRegionTenths = catCollection.audience === 'kids' ? settings.get('MIN_REGION_KIDS_TENTHS_MM') : settings.get('MIN_REGION_TENTHS_MM');
       const scenes = cat.scenes.slice(0, n);
-      const cells = await runTrial({ candidates, generators: candidates.map((c) => generatorFor(c, env, settings)), scenes, imaging, templates, sizes, minRegionMm: settings.get('MIN_REGION_TENTHS_MM') / 10, log });
+      const cells = await runTrial({ candidates, generators: candidates.map((c) => generatorFor(c, env, settings)), scenes, imaging, templates, sizes, minRegionMm: minRegionTenths / 10, log });
       const out = flags.out ?? join(findRepoRoot(), '.data', 'pipeline', `trial-${Date.now()}.html`);
       mkdirSync(dirname(out), { recursive: true });
       writeFileSync(out, contactSheetHtml(candidates, scenes, cells));

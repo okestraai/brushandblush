@@ -88,7 +88,8 @@ export async function runTrial(input: {
         if (clean.passed) {
           const check = await input.imaging.check(clean.cleanedB64, { phash: clean.phash, existingHashes: [] });
           cell.reasons.push(...check.reasons);
-          const trace = await input.imaging.trace(clean.cleanedB64, { sizes: input.sizes, minRegionMm: input.minRegionMm, title: scene });
+          // SIZE-1: the trial holds every candidate to every active size, the strictest case (simple/medium designs).
+          const trace = await input.imaging.trace(clean.cleanedB64, { sizes: input.sizes, requiredSizes: input.sizes.map((s) => s.code), minRegionMm: input.minRegionMm, title: scene });
           cell.reasons.push(...trace.reasons);
           cell.overlap = Math.min(trace.overlap.precision, trace.overlap.recall);
           cell.sizesOffered = trace.sizes.filter((s) => s.offered).map((s) => s.code);

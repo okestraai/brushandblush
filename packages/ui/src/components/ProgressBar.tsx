@@ -29,12 +29,12 @@ export function ProgressBar({ label, hideLabel, value, status, className }: Prog
         aria-valuemax={determinate ? 100 : undefined}
         aria-valuenow={pct}
         aria-valuetext={determinate ? `${pct}%` : status}
-        className="h-2 w-full overflow-hidden rounded-full bg-surface-2"
+        className="h-1.5 w-full overflow-hidden rounded-full bg-ink/10"
       >
         {determinate ? (
-          <div className="h-full rounded-full bg-primary transition-[width] duration-base" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-full bg-primary transition-[width] duration-slow ease-emphasized" style={{ width: `${pct}%` }} />
         ) : (
-          <div className="h-full w-1/3 animate-pulse rounded-full bg-primary motion-reduce:animate-none" />
+          <div className="h-full w-full animate-shimmer rounded-full bg-[linear-gradient(90deg,rgb(var(--bb-color-primary)/0.15)_0%,rgb(var(--bb-color-primary))_50%,rgb(var(--bb-color-primary)/0.15)_100%)] bg-[length:200%_100%] motion-reduce:animate-none motion-reduce:bg-primary/60" />
         )}
       </div>
       {status && (

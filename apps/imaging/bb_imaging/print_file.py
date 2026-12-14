@@ -24,6 +24,7 @@ import numpy as np
 from PIL import Image, PngImagePlugin
 
 from .vector import DEFAULT_LINE_PT, line_px_for, parse_svg, render
+from .sizing import orient_size
 from .vector.model import VectorArt
 from .vector.render import polylines
 
@@ -70,6 +71,8 @@ def _art_ops(art: VectorArt, *, ox: float, oy: float, scale: float, page_h: floa
 
 def build_pdf(art: VectorArt, params: Dict[str, Any]) -> bytes:
     w_in, h_in, bleed = float(params["widthIn"]), float(params["heightIn"]), float(params.get("bleedIn", 0))
+    # SIZE-1: a landscape design prints on the sheet turned sideways, not shrunk onto a portrait page.
+    w_in, h_in = orient_size(art.width, art.height, w_in, h_in)
     line_pt = float(params["lineWeightPt"])
     page_w, page_h = (w_in + 2 * bleed) * PT_PER_IN, (h_in + 2 * bleed) * PT_PER_IN
     trim_x, trim_y = bleed * PT_PER_IN, bleed * PT_PER_IN
@@ -164,6 +167,8 @@ def _assemble_pdf(contents: List[bytes], page_w: float, page_h: float, info: Dic
 def build_png(art: VectorArt, params: Dict[str, Any]) -> bytes:
     dpi = int(params.get("dpi", 300))
     w_in, h_in, bleed = float(params["widthIn"]), float(params["heightIn"]), float(params.get("bleedIn", 0))
+    # SIZE-1: a landscape design prints on the sheet turned sideways, not shrunk onto a portrait page.
+    w_in, h_in = orient_size(art.width, art.height, w_in, h_in)
     full_w, full_h = round((w_in + 2 * bleed) * dpi), round((h_in + 2 * bleed) * dpi)
     trim_w, trim_h = round(w_in * dpi), round(h_in * dpi)
     footer = str(params.get("footerText", ""))

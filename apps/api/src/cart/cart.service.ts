@@ -1,12 +1,15 @@
 import { randomBytes } from 'node:crypto';
-import { HttpStatus, Inject, Injectable } from '@nestjs/common';
+import { HttpStatus, Inject, Injectable, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import type Redis from 'ioredis';
 import {
   formatCents,
   type AddCartItemRequest,
+  type AddCartItemsRequest,
+  type AddOnPick,
   type CartDto,
   type CartLine,
+  type CartPreviewRequest,
   type CartPromo,
   type GroupPackRequest,
   type SupplyChoice,
@@ -19,7 +22,21 @@ import { REDIS } from '../redis/redis.module';
 import { ApiException } from '../common/api-exception';
 import { PricingService, type LoadedDesign, type Viewer } from '../pricing/pricing.service';
 import { AssetService } from '../assets/asset.service';
-import { blocksFor, GroupPackError, linePrice, priceGroupPack, supplyFor, supplySavingCents, supplySetsFor, type PricingCatalog, type Selection } from '../pricing/pricing-engine';
+import {
+  addOnById,
+  addOnsOf,
+  blocksFor,
+  EXTRA_SETS_MAX,
+  GroupPackError,
+  linePrice,
+  priceGroupPack,
+  supplyFor,
+  supplySavingCents,
+  supplySetsNeeded,
+  supplySetsFor,
+  type PricingCatalog,
+  type Selection,
+} from '../pricing/pricing-engine';
 
 export const CART_COOKIE = 'bb_cart';
 
@@ -51,6 +68,8 @@ const PROMO_ATTEMPTS_PER_MINUTE = 10;
  */
 @Injectable()
 export class CartService {
+  private readonly logger = new Logger('CartService');
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly pricing: PricingService,
@@ -108,18 +127,59 @@ export class CartService {
       return false;
     }
     const { cart } = await this.ensureCart({ userId, guestToken: null });
-    const max = await this.settings.get('MAX_COPIES');
-    await this.prisma.$transaction(async (tx) => {
+    try {
+      const catalog = await this.pricing.catalog();
+      const viewer: Viewer = { userId, role: 'customer' };
+      const designs = new Map<string, LoadedDesign | null>();
+      const designOf = async (id: string) => {
+        if (!designs.has(id)) designs.set(id, await this.pricing.loadDesign(id, viewer).catch(() => null));
+        return designs.get(id) ?? null;
+      };
+      // S3-2: merge against a working copy, so two guest lines matching one account line both add up (nothing is
+      // overwritten). S2-1: a merge that would break a limit (copies, extra sets 0..10, add-on limits, stock) keeps the
+      // guest line as its own line instead, exactly as adding it would (plan()).
+      const working = cart.items.map((i) => ({ ...i }));
+      const updates = new Map<string, ItemRow>();
+      const moves: string[] = [];
+      const drops: string[] = [];
       for (const item of guest.items.filter((i) => i.lineType === 'single')) {
-        const same = cart.items.find((c) => c.lineType === 'single' && sameConfig(c, item));
-        if (same) await tx.cartItem.update({ where: { id: same.id }, data: { quantity: Math.min(max, same.quantity + item.quantity) } });
-        else await tx.cartItem.update({ where: { id: item.id }, data: { cartId: cart.id } });
+        const same = working.find((c) => c.lineType === 'single' && sameConfig(c, keyOfRow(item)));
+        if (same && same.kitType === 'download') {
+          drops.push(item.id); // one file is enough
+          continue;
+        }
+        const design = same ? await designOf(same.designId) : null;
+        if (same && design) {
+          const merged: Selection = {
+            ...selectionOf(same),
+            copies: same.quantity + item.quantity,
+            addOns: mergePicks(picksOf(same), picksOf(item)),
+            extraSupplySets: (same.extraSupplySets ?? 0) + (item.extraSupplySets ?? 0),
+          };
+          if (merged.copies <= catalog.settings.maxCopies && merged.extraSupplySets <= EXTRA_SETS_MAX && blocksFor(catalog, design, merged).length === 0) {
+            Object.assign(same, selectionRow(merged), { unitPriceCents: linePrice(catalog, design, merged).cents });
+            updates.set(same.id, same);
+            drops.push(item.id);
+            continue;
+          }
+        }
+        moves.push(item.id);
+        working.push({ ...item, cartId: cart.id });
       }
-      // Group packs move whole (parent + children).
-      await tx.cartItem.updateMany({ where: { cartId: guest.id, lineType: { in: ['group_pack', 'group_pack_child'] } }, data: { cartId: cart.id } });
-      await tx.cart.delete({ where: { id: guest.id } });
-    });
-    return true;
+      await this.prisma.$transaction(async (tx) => {
+        for (const row of updates.values()) await tx.cartItem.update({ where: { id: row.id }, data: rowData(row) });
+        if (moves.length) await tx.cartItem.updateMany({ where: { id: { in: moves } }, data: { cartId: cart.id } });
+        if (drops.length) await tx.cartItem.deleteMany({ where: { id: { in: drops } } });
+        // Group packs move whole (parent + children).
+        await tx.cartItem.updateMany({ where: { cartId: guest.id, lineType: { in: ['group_pack', 'group_pack_child'] } }, data: { cartId: cart.id } });
+        await tx.cart.delete({ where: { id: guest.id } });
+      });
+      return true;
+    } catch (e) {
+      // Never fail a signed-in request over the merge: the guest cart stays as it was (it expires on its own).
+      this.logger.warn(`guest cart merge failed for cart ${guest.id}: ${e instanceof Error ? e.message : String(e)}`);
+      return false;
+    }
   }
 
   // ── reads ───────────────────────────────────────────────────────────────────
@@ -128,7 +188,7 @@ export class CartService {
     return this.compute(await this.findCart(id), opts);
   }
 
-  async compute(cart: CartRow | null, opts: { email?: string; viewer: Viewer | null }): Promise<ComputedCart> {
+  async compute(cart: CartRow | null, opts: { email?: string; viewer: Viewer | null; draftIds?: Set<string> }): Promise<ComputedCart> {
     const catalog = await this.pricing.catalog();
     const maxCopies = catalog.settings.maxCopies;
     if (!cart || cart.items.length === 0) {
@@ -155,11 +215,30 @@ export class CartService {
     }
     const currentPrices = new Map<string, number>();
 
-    const toLine = (item: ItemRow, price: number, status: CartLine['status'], statusMessage: string | null, alternatives: CartLine['alternatives']): CartLine => {
+    const toLine = (
+      item: ItemRow,
+      price: number,
+      status: CartLine['status'],
+      statusMessage: string | null,
+      alternatives: CartLine['alternatives'],
+      breakdown: CartLine['breakdown'] = [],
+    ): CartLine => {
       const design = designs.get(item.designId);
       const size = catalog.sizes.find((s) => s.id === item.sizeId);
       const medium = catalog.mediums.find((m) => m.id === item.mediumId);
       currentPrices.set(item.id, price);
+      const addOns = picksOf(item).map((p) => {
+        const a = addOnById(catalog, p.id);
+        return {
+          id: p.id,
+          sku: a?.sku ?? '',
+          name: a?.name ?? 'Unavailable extra',
+          qty: p.qty,
+          unitPriceCents: a?.priceCents ?? 0,
+          totalCents: (a?.priceCents ?? 0) * p.qty,
+          fitsSizeLabel: a?.fitsSizeId ? (catalog.sizes.find((z) => z.id === a.fitsSizeId)?.label ?? null) : null,
+        };
+      });
       return {
         id: item.id,
         lineType: item.lineType,
@@ -180,7 +259,11 @@ export class CartService {
         kitType: item.kitType,
         supplySet: (item.supplySet as 12 | 24 | null) ?? null,
         copies: item.quantity,
-        addOnIds: item.addOnIds,
+        addOnIds: addOns.map((a) => a.id),
+        addOns,
+        extraSupplySets: item.extraSupplySets ?? 0,
+        breakdown,
+        draft: opts.draftIds?.has(item.id) ?? false,
         lineTotalCents: price,
         previousLineTotalCents: status === 'price_changed' ? item.unitPriceCents : null,
         status,
@@ -208,6 +291,11 @@ export class CartService {
           alternatives: { supplySets: sets.map((s) => s.setSize as 12 | 24), outlineOnly: true },
         };
       }
+      const extra = blocks.find((b) => b.field === 'addOns' || b.field === 'extraSupplySets');
+      if (blocks.length && extra && blocks.every((b) => b.field === 'addOns' || b.field === 'extraSupplySets')) {
+        // Only the extras are the problem (sold out since it was added): say which, and let the customer edit them.
+        return { status: 'unavailable' as const, message: `${extra.reason}. Change the extras to continue.`, alternatives: null };
+      }
       if (blocks.length) return { status: 'unavailable' as const, message: blocks[0].reason, alternatives: null };
       if (price !== item.unitPriceCents) return { status: 'price_changed' as const, message: 'Price updated since you added it.', alternatives: null };
       return { status: 'ok' as const, message: null, alternatives: null };
@@ -215,17 +303,32 @@ export class CartService {
 
     const lines: CartLine[] = [];
     const singles = cart.items.filter((i) => i.lineType === 'single').sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+    // FUL-5 / CHK-8: extras are checked against stock across the whole cart, not line by line (two lines can
+    // each fit the stock and still not both be packable).
+    const addOnDemand = new Map<string, number>();
+    for (const item of singles) if (item.kitType !== 'download') for (const p of picksOf(item)) addOnDemand.set(p.id, (addOnDemand.get(p.id) ?? 0) + p.qty);
     for (const item of singles) {
       const design = designs.get(item.designId);
       let price = item.unitPriceCents;
       let blocks: ReturnType<typeof blocksFor> = [];
+      let breakdown: CartLine['breakdown'] = [];
       if (design) {
         const sel = selectionOf(item);
         blocks = blocksFor(catalog, design, sel);
-        if (catalog.sizes.some((s) => s.id === item.sizeId)) price = linePrice(catalog, design, sel).cents;
+        for (const p of item.kitType === 'download' ? [] : picksOf(item)) {
+          const a = addOnById(catalog, p.id);
+          if (a && !blocks.some((b) => b.field === 'addOns') && (addOnDemand.get(p.id) ?? 0) > a.stock) {
+            blocks.push({ field: 'addOns', reasonCode: 'add_on_sold_out', reason: `${a.name}: only ${Math.max(0, a.stock)} left across your cart`.slice(0, 60) });
+          }
+        }
+        if (catalog.sizes.some((s) => s.id === item.sizeId)) {
+          const lp = linePrice(catalog, design, sel);
+          price = lp.cents;
+          breakdown = lp.breakdown;
+        }
       }
       const st = statusFor(item, price, blocks, design);
-      lines.push(toLine(item, price, st.status, st.message, st.alternatives));
+      lines.push(toLine(item, price, st.status, st.message, st.alternatives, breakdown));
     }
     // Group packs (CFG-7): parent carries the shared supplies, children the prints.
     for (const parent of cart.items.filter((i) => i.lineType === 'group_pack')) {
@@ -284,6 +387,41 @@ export class CartService {
         group.forEach((l) => (l.sharesSupplySet = true));
       }
       supplyPrompts.push({ mediumId, mediumName: catalog.mediums.find((m) => m.id === mediumId)?.name ?? '', kitCount: group.length, choice, savingCents: saving });
+    }
+
+    // S2-2 (FUL-5 / CHK-8): supply sets are checked across the whole cart like add-ons. Each Full kit needs its
+    // included sets (only the first kit of a "share" group packs them, CFG-5) plus any extra sets; a group pack needs
+    // one set per N people. Lines that would oversell together block checkout.
+    {
+      const demand = new Map<string, number>();
+      const users = new Map<string, CartLine[]>();
+      const keptShare = new Set<string>();
+      for (const l of lines) {
+        if (l.kitType !== 'full_kit' || l.status === 'retired' || l.status === 'unavailable' || l.status === 'supply_sold_out') continue;
+        const design = designs.get(l.designId);
+        if (!design) continue;
+        const set = supplyFor(catalog, design, l.mediumId, l.supplySet);
+        if (!set) continue;
+        let n: number;
+        if (l.lineType === 'group_pack') n = supplySetsNeeded(catalog.settings, l.headCount ?? 2);
+        else {
+          const packsIncluded = !l.sharesSupplySet || !keptShare.has(l.mediumId ?? '');
+          if (l.sharesSupplySet) keptShare.add(l.mediumId ?? '');
+          n = (packsIncluded ? supplySetsNeeded(catalog.settings, l.copies) : 0) + l.extraSupplySets;
+        }
+        demand.set(set.id, (demand.get(set.id) ?? 0) + n);
+        users.set(set.id, [...(users.get(set.id) ?? []), l]);
+      }
+      for (const [id, n] of demand) {
+        const set = catalog.supplies.find((x) => x.id === id);
+        if (!set || n <= set.stock) continue;
+        for (const l of users.get(id) ?? []) {
+          if (l.status !== 'ok' && l.status !== 'price_changed') continue;
+          l.status = 'supply_sold_out';
+          l.statusMessage = `${set.name}: only ${Math.max(0, set.stock)} left across your cart. Fewer extra sets, another set size or Outline only.`;
+          l.alternatives = l.lineType === 'single' ? { supplySets: supplySetsFor(catalog, designs.get(l.designId)!, l.mediumId).filter((s) => s.id !== id && s.stock > 0).map((s) => s.setSize as 12 | 24), outlineOnly: true } : null;
+        }
+      }
     }
 
     const subtotal = lines.reduce((n, l) => n + l.lineTotalCents, 0);
@@ -371,32 +509,132 @@ export class CartService {
 
   // ── writes ──────────────────────────────────────────────────────────────────
 
+  /** Adds one line (same configuration as an existing line: one line with more copies). */
   async addItem(cart: CartRow, req: AddCartItemRequest, viewer: Viewer | null): Promise<void> {
-    const [design, catalog] = await Promise.all([this.pricing.loadDesign(req.designId, viewer), this.pricing.catalog()]);
-    const sel = this.pricing.resolveSelection(catalog, design, { ...req, touched: undefined });
-    sel.kitType = req.kitType;
-    sel.copies = req.kitType === 'download' ? 1 : req.copies;
-    sel.supplySet = req.kitType === 'full_kit' ? (req.supplySet ?? sel.supplySet ?? 12) : null;
-    if (req.kitType === 'download') sel.addOnIds = [];
-    const destination = req.kitType === 'download' ? 0 : await this.destinationFor(req.destination);
-    const same = cart.items.find(
-      (i) =>
-        i.lineType === 'single' &&
-        sameConfig(i, { designId: design.id, sizeId: sel.sizeId, mediumId: sel.mediumId, kitType: sel.kitType, supplySet: sel.supplySet, addOnIds: sel.addOnIds, destination }),
-    );
-    if (same) {
-      // Same configuration: one line with more copies. A download stays one file.
-      if (sel.kitType !== 'download') sel.copies = same.quantity + sel.copies;
-      else sel.copies = 1;
+    await this.addItems(cart, { lines: [req], supplyChoices: [] }, viewer);
+  }
+
+  /**
+   * Order builder: several lines (this scene plus any "add another scene") checked first and written in one
+   * transaction, so a refused line adds nothing. Supply answers given on the review step (CFG-5) apply afterwards.
+   */
+  async addItems(cart: CartRow, req: AddCartItemsRequest, viewer: Viewer | null): Promise<void> {
+    const plan = await this.plan(cart.id, cart.items, req.lines, viewer);
+    await this.prisma.$transaction(async (tx) => {
+      for (const w of plan.writes) {
+        if (w.kind === 'update') await tx.cartItem.update({ where: { id: w.row.id }, data: rowData(w.row) });
+        else await tx.cartItem.create({ data: { cartId: cart.id, ...rowData(w.row), designId: w.row.designId, sizeId: w.row.sizeId, mediumId: w.row.mediumId, kitType: w.row.kitType } });
+      }
+      await tx.cart.update({ where: { id: cart.id }, data: { updatedAt: new Date() } });
+    });
+    if (req.supplyChoices.length) {
+      const fresh = await this.prisma.cart.findUniqueOrThrow({ where: { id: cart.id }, include: { items: true } });
+      const { dto } = await this.compute(fresh, { viewer });
+      let row = fresh;
+      for (const c of req.supplyChoices) {
+        const prompt = dto.supplyPrompts.find((p) => p.mediumId === c.mediumId);
+        if (!prompt) continue;
+        await this.setSupplyChoice(row, c.mediumId, c.choice, prompt.kitCount);
+        row = await this.prisma.cart.findUniqueOrThrow({ where: { id: cart.id }, include: { items: true } });
+      }
     }
-    this.assertBuyable(catalog, design, sel);
-    const price = linePrice(catalog, design, sel).cents;
-    if (same) await this.prisma.cartItem.update({ where: { id: same.id }, data: { quantity: sel.copies, unitPriceCents: price } });
-    else
-      await this.prisma.cartItem.create({
-        data: { cartId: cart.id, designId: design.id, sizeId: sel.sizeId, mediumId: sel.mediumId, kitType: sel.kitType, supplySet: sel.supplySet, quantity: sel.copies, addOnIds: sel.addOnIds, unitPriceCents: price, destination },
-      });
-    await this.prisma.cart.update({ where: { id: cart.id }, data: { updatedAt: new Date() } });
+  }
+
+  /**
+   * What the cart would be with these lines added, priced by the server exactly as adding them would (same merge
+   * rules, same de-dup prompts, same promo). Nothing is written. Lines new or changed by the preview are `draft`.
+   */
+  async preview(id: CartIdentity, req: CartPreviewRequest, viewer: Viewer | null): Promise<CartDto> {
+    const existing = await this.findCart(id);
+    const plan = await this.plan(existing?.id ?? 'preview', existing?.items ?? [], req.lines, viewer);
+    const now = new Date();
+    // The review step's CFG-5 answers apply to the preview as they will once added.
+    const choices = { ...((existing?.supplyChoices ?? {}) as Record<string, unknown>) };
+    for (const c of req.supplyChoices) choices[c.mediumId] = { choice: c.choice, lineCount: plan.rows.length };
+    const cart: CartRow = existing
+      ? { ...existing, supplyChoices: choices as Prisma.JsonValue, items: plan.rows }
+      : { id: 'preview', storefront: 'main', userId: viewer?.userId ?? null, guestToken: null, promoCode: null, supplyChoices: choices as Prisma.JsonValue, expiresAt: null, createdAt: now, updatedAt: now, items: plan.rows };
+    const { dto } = await this.compute(cart, { viewer, draftIds: new Set(plan.writes.map((w) => w.row.id)) });
+    return { ...dto, id: existing?.id ?? null };
+  }
+
+  /**
+   * Turns requests into cart rows against a working copy of the cart: every line is validated (CFG-2, CFG-6, stock,
+   * extras) before anything is written, and a line with the same configuration as an existing one merges into it
+   * (copies, extras and extra supply sets add up) unless the merged line would be invalid, then it stays separate.
+   */
+  private async plan(cartId: string, items: ItemRow[], reqs: AddCartItemRequest[], viewer: Viewer | null): Promise<{ rows: ItemRow[]; writes: Array<{ kind: 'create' | 'update'; row: ItemRow }> }> {
+    const catalog = await this.pricing.catalog();
+    const designCache = new Map<string, LoadedDesign>();
+    const rows = items.map((i) => ({ ...i }));
+    const writes = new Map<string, { kind: 'create' | 'update'; row: ItemRow }>();
+    const now = Date.now();
+    // S3-1: what this request asks for in total, checked against stock once every line is known (all or nothing).
+    const addOnDemand = new Map<string, number>();
+    const setDemand = new Map<string, number>();
+    for (const [n, req] of reqs.entries()) {
+      const design = designCache.get(req.designId) ?? (await this.pricing.loadDesign(req.designId, viewer));
+      designCache.set(req.designId, design);
+      const sel = this.pricing.resolveSelection(catalog, design, { ...req, touched: undefined });
+      sel.kitType = req.kitType;
+      sel.copies = req.kitType === 'download' ? 1 : req.copies;
+      sel.supplySet = req.kitType === 'full_kit' ? (req.supplySet ?? sel.supplySet ?? 12) : null;
+      const picks = req.kitType === 'download' ? [] : addOnsOf(sel);
+      sel.addOns = picks;
+      sel.addOnIds = picks.map((p) => p.id);
+      sel.extraSupplySets = req.kitType === 'full_kit' ? (sel.extraSupplySets ?? 0) : 0;
+      const destination = req.kitType === 'download' ? 0 : await this.destinationFor(req.destination);
+      const wanted = { designId: design.id, sizeId: sel.sizeId, mediumId: sel.mediumId, kitType: sel.kitType, supplySet: sel.supplySet, destination, picks, extraSupplySets: sel.extraSupplySets };
+      for (const p of picks) addOnDemand.set(p.id, (addOnDemand.get(p.id) ?? 0) + p.qty);
+      if (sel.kitType === 'full_kit') {
+        const set = supplyFor(catalog, design, sel.mediumId, sel.supplySet);
+        if (set) setDemand.set(set.id, (setDemand.get(set.id) ?? 0) + supplySetsNeeded(catalog.settings, sel.copies) + (sel.extraSupplySets ?? 0));
+      }
+      const same = rows.find((i) => i.lineType === 'single' && sameConfig(i, wanted));
+      if (same) {
+        // Same configuration: one line with more copies (a download stays one file); extras add up.
+        const merged: Selection =
+          sel.kitType === 'download'
+            ? { ...sel, copies: 1 }
+            : { ...sel, copies: same.quantity + sel.copies, addOns: mergePicks(picksOf(same), picks), extraSupplySets: (same.extraSupplySets ?? 0) + sel.extraSupplySets };
+        if (merged.copies > catalog.settings.maxCopies || blocksFor(catalog, design, merged).length === 0) {
+          this.assertBuyable(catalog, design, merged);
+          Object.assign(same, selectionRow(merged), { unitPriceCents: linePrice(catalog, design, merged).cents });
+          if (!writes.has(same.id)) writes.set(same.id, { kind: same.id.startsWith('new:') ? 'create' : 'update', row: same });
+          continue;
+        }
+      }
+      this.assertBuyable(catalog, design, sel);
+      const row: ItemRow = {
+        id: `new:${n}`,
+        cartId,
+        lineType: 'single',
+        parentItemId: null,
+        headCount: null,
+        destination,
+        designId: design.id,
+        format: null,
+        ...selectionRow(sel),
+        unitPriceCents: linePrice(catalog, design, sel).cents,
+        createdAt: new Date(now + n),
+        updatedAt: new Date(now + n),
+      };
+      rows.push(row);
+      writes.set(row.id, { kind: 'create', row });
+    }
+    for (const [id, qty] of addOnDemand) {
+      const a = addOnById(catalog, id);
+      if (a && qty > a.stock) {
+        throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, 'option_unavailable', `${a.name}: only ${Math.max(0, a.stock)} left for these scenes together`.slice(0, 60), { reasonCode: 'add_on_sold_out', field: 'addOns' });
+      }
+    }
+    for (const [id, qty] of setDemand) {
+      const set = catalog.supplies.find((x) => x.id === id);
+      if (set && qty > set.stock) {
+        throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, 'option_unavailable', `${set.name}: not enough in stock for these scenes together`.slice(0, 80), { reasonCode: 'supply_set_sold_out', field: 'supplySet' });
+      }
+    }
+    return { rows, writes: [...writes.values()] };
   }
 
   private async destinationFor(requested: number): Promise<number> {
@@ -431,23 +669,34 @@ export class CartService {
     if (patch.kitType) sel.kitType = patch.kitType;
     if (patch.copies !== undefined) sel.copies = patch.copies;
     if (patch.supplySet !== undefined) sel.supplySet = patch.supplySet;
-    if (sel.kitType !== 'full_kit') sel.supplySet = null;
-    else if (sel.supplySet === null) sel.supplySet = (supplySetsFor(catalog, design, sel.mediumId).find((s) => s.stock > 0)?.setSize ?? 12) as 12 | 24;
+    if (patch.addOns !== undefined) {
+      const picks = addOnsOf({ addOns: patch.addOns, addOnIds: [] });
+      sel.addOns = picks;
+      sel.addOnIds = picks.map((p) => p.id);
+    }
+    if (patch.extraSupplySets !== undefined) sel.extraSupplySets = patch.extraSupplySets;
+    if (sel.kitType !== 'full_kit') {
+      sel.supplySet = null;
+      sel.extraSupplySets = 0;
+    } else if (sel.supplySet === null) sel.supplySet = (supplySetsFor(catalog, design, sel.mediumId).find((s) => s.stock > 0)?.setSize ?? 12) as 12 | 24;
     if (sel.kitType === 'download') {
       sel.copies = 1;
+      sel.addOns = [];
       sel.addOnIds = [];
     }
+    // Fewer copies: frames follow (one per copy) instead of refusing the change.
+    sel.addOns = sel.addOns.map((p) => {
+      const a = addOnById(catalog, p.id);
+      return a?.fitsSizeId ? { ...p, qty: Math.min(p.qty, sel.copies) } : p;
+    });
     this.assertBuyable(catalog, design, sel);
     // Editing a line accepts its current price.
     await this.prisma.cartItem.update({
       where: { id: item.id },
       data: {
         kitType: sel.kitType,
-        quantity: sel.copies,
-        supplySet: sel.supplySet,
-        addOnIds: sel.addOnIds,
+        ...rowData({ ...item, ...selectionRow(sel), unitPriceCents: linePrice(catalog, design, sel).cents }),
         destination: patch.destination !== undefined ? await this.destinationFor(patch.destination) : item.destination,
-        unitPriceCents: linePrice(catalog, design, sel).cents,
       },
     });
   }
@@ -497,7 +746,7 @@ export class CartService {
     if (!size || !medium) throw new ApiException(HttpStatus.BAD_REQUEST, 'validation_failed', 'Unknown size or medium');
     const supplySet = req.kitType === 'full_kit' ? (req.supplySet ?? 12) : null;
     for (const { design } of designs) {
-      const blocks = blocksFor(catalog, design, { designId: design.id, sizeId: size.id, mediumId: medium.id, kitType: 'outline_only', supplySet: null, copies: 1, addOnIds: [] });
+      const blocks = blocksFor(catalog, design, { designId: design.id, sizeId: size.id, mediumId: medium.id, kitType: 'outline_only', supplySet: null, copies: 1, addOnIds: [], addOns: [], extraSupplySets: 0 });
       if (blocks.length) throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, 'option_unavailable', `${design.title}: ${blocks[0].reason}`, { reasonCode: blocks[0].reasonCode });
     }
     let gp: ReturnType<typeof priceGroupPack>;
@@ -532,7 +781,14 @@ export class CartService {
   }
 }
 
-export function selectionOf(item: Pick<ItemRow, 'designId' | 'sizeId' | 'mediumId' | 'kitType' | 'supplySet' | 'quantity' | 'addOnIds'>): Selection {
+/** A cart row's extras: `add_on_ids` lists them, `add_on_qty` holds quantities (a missing id means 1). */
+export function picksOf(item: Pick<ItemRow, 'addOnIds' | 'addOnQty'>): AddOnPick[] {
+  const qty = (item.addOnQty ?? {}) as Record<string, unknown>;
+  return addOnsOf({ addOns: item.addOnIds.map((id) => ({ id, qty: Math.max(1, Math.floor(Number(qty[id]) || 1)) })), addOnIds: [] });
+}
+
+export function selectionOf(item: Pick<ItemRow, 'designId' | 'sizeId' | 'mediumId' | 'kitType' | 'supplySet' | 'quantity' | 'addOnIds' | 'addOnQty' | 'extraSupplySets'>): Selection {
+  const picks = picksOf(item);
   return {
     designId: item.designId,
     sizeId: item.sizeId,
@@ -540,14 +796,62 @@ export function selectionOf(item: Pick<ItemRow, 'designId' | 'sizeId' | 'mediumI
     kitType: item.kitType,
     supplySet: (item.supplySet as 12 | 24 | null) ?? null,
     copies: item.quantity,
-    addOnIds: [...item.addOnIds],
+    addOnIds: picks.map((p) => p.id),
+    addOns: picks,
+    extraSupplySets: item.extraSupplySets ?? 0,
   };
 }
 
-function sameConfig(
-  a: Pick<ItemRow, 'designId' | 'sizeId' | 'mediumId' | 'kitType' | 'supplySet' | 'addOnIds' | 'destination'>,
-  b: Pick<ItemRow, 'designId' | 'sizeId' | 'mediumId' | 'kitType' | 'supplySet' | 'addOnIds' | 'destination'>,
-): boolean {
+/** The row columns a selection sets. */
+function selectionRow(sel: Selection): Pick<ItemRow, 'sizeId' | 'mediumId' | 'kitType' | 'supplySet' | 'quantity' | 'addOnIds' | 'addOnQty' | 'extraSupplySets'> {
+  const picks = addOnsOf(sel);
+  return {
+    sizeId: sel.sizeId,
+    mediumId: sel.mediumId,
+    kitType: sel.kitType,
+    supplySet: sel.supplySet,
+    quantity: sel.copies,
+    addOnIds: picks.map((p) => p.id),
+    addOnQty: Object.fromEntries(picks.map((p) => [p.id, p.qty])),
+    extraSupplySets: sel.extraSupplySets ?? 0,
+  };
+}
+
+/** Writable columns of a planned row (ids and relations are set by the caller). */
+function rowData(row: ItemRow) {
+  return {
+    supplySet: row.supplySet,
+    quantity: row.quantity,
+    addOnIds: row.addOnIds,
+    addOnQty: (row.addOnQty ?? {}) as Prisma.InputJsonValue,
+    extraSupplySets: row.extraSupplySets ?? 0,
+    unitPriceCents: row.unitPriceCents,
+    destination: row.destination,
+  };
+}
+
+function mergePicks(a: AddOnPick[], b: AddOnPick[]): AddOnPick[] {
+  const out = a.map((p) => ({ ...p }));
+  for (const p of b) {
+    const hit = out.find((x) => x.id === p.id);
+    if (hit) hit.qty += p.qty;
+    else out.push({ ...p });
+  }
+  return out;
+}
+
+type ConfigKey = { designId: string; sizeId: string; mediumId: string | null; kitType: ItemRow['kitType']; supplySet: number | null; destination: number; picks: AddOnPick[]; extraSupplySets: number };
+
+const keyOfRow = (i: ItemRow): ConfigKey => ({ designId: i.designId, sizeId: i.sizeId, mediumId: i.mediumId, kitType: i.kitType, supplySet: i.supplySet, destination: i.destination, picks: picksOf(i), extraSupplySets: i.extraSupplySets ?? 0 });
+
+/** Same line: same design, options, destination and the same extras (ids and quantities). */
+function sameConfig(row: ItemRow, b: ConfigKey): boolean {
+  const a = keyOfRow(row);
+  const extras = (p: AddOnPick[]) =>
+    [...p]
+      .sort((x, y) => x.id.localeCompare(y.id))
+      .map((x) => `${x.id}:${x.qty}`)
+      .join(',');
   return (
     a.designId === b.designId &&
     a.sizeId === b.sizeId &&
@@ -555,7 +859,8 @@ function sameConfig(
     a.kitType === b.kitType &&
     (a.supplySet ?? null) === (b.supplySet ?? null) &&
     a.destination === b.destination &&
-    [...a.addOnIds].sort().join(',') === [...b.addOnIds].sort().join(',')
+    a.extraSupplySets === b.extraSupplySets &&
+    extras(a.picks) === extras(b.picks)
   );
 }
 

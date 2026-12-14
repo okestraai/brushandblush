@@ -502,6 +502,7 @@ model SizeOption {
   assets      DesignAsset[]
   rules       CompatibilityRule[]
   cartItems   CartItem[]
+  fittingSupplies SupplyItem[] @relation("SupplyFitsSize")
 
   @@map("size_options")
 }
@@ -540,9 +541,13 @@ model SupplyItem {
   priceCents Int        @map("price_cents")
   kidsSafe   Boolean    @default(false) @map("kids_safe")
   active     Boolean    @default(true)
+  /// Frames: the print size this add-on fits; offered only at that size. Null = any size (commerce, 2026-12-13).
+  fitsSizeId String?    @map("fits_size_id")
 
-  medium Medium? @relation(fields: [mediumId], references: [id], onDelete: Restrict)
+  medium   Medium?     @relation(fields: [mediumId], references: [id], onDelete: Restrict)
+  fitsSize SizeOption? @relation("SupplyFitsSize", fields: [fitsSizeId], references: [id], onDelete: Restrict)
 
+  @@index([fitsSizeId])
   @@map("supply_items")
 }
 
@@ -692,6 +697,10 @@ model CartItem {
   format         KitFormat?
   quantity       Int       @default(1)
   addOnIds       String[]  @default([]) @map("add_on_ids")
+  /// Quantity per add-on id in add_on_ids, `{ [supplyItemId]: qty }`; a missing id means 1 (commerce, 2026-12-13).
+  addOnQty       Json      @default("{}") @map("add_on_qty")
+  /// Full kit only: supply sets on top of the included ones (one per COPIES_PER_SUPPLY_SET copies).
+  extraSupplySets Int      @default(0) @map("extra_supply_sets")
   unitPriceCents Int       @map("unit_price_cents")
   createdAt      DateTime  @default(now()) @map("created_at")
   /// Full kit only: 12 or 24 colours.

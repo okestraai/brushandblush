@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "description": "PRD §18 step 1 brief matrix, MVP scope (Couples 10 x 150 + Kids 9 x 100 = 2,400; Intimate removed). Each category lists seed scene ideas; the LLM expands them to `sceneTarget` (30-50) distinct scenes, which are crossed with pairing, detail level and orientation (couples) or detail level, age band and orientation (kids). No square designs until the owner picks a square size (DECISIONS).",
+  "description": "PRD §18 step 1 brief matrix, MVP scope (Couples 11 x 150 + Kids 9 x 100 = 2,550, incl. paint-night-scenery added 2026-12-13; Intimate removed). Each category lists seed scene ideas; the LLM expands them to `sceneTarget` (30-50) distinct scenes, which are crossed with pairing, detail level and orientation (couples) or detail level, age band and orientation (kids). No square designs until the owner picks a square size (DECISIONS).",
   "defaults": {
     "overGenerate": 0.5,
     "candidatesPerRow": 2,
     "sceneTarget": 40,
-    "template": { "id": "lineart", "version": 1 },
-    "strictTemplate": { "id": "lineart", "version": 2 },
+    "template": { "id": "lineart", "version": 3 },
+    "strictTemplate": { "id": "lineart", "version": 4 },
     "colouredTemplate": { "id": "coloured", "version": 1 }
   },
   "collections": [
@@ -29,7 +29,8 @@
         { "slug": "date-night", "scenes": ["a candlelit dinner for two", "dancing at a jazz club", "a rooftop dinner with city lights", "bowling night", "a pottery class together", "an open-air cinema", "sharing dessert at a bistro", "an evening at a night market", "a cooking class date", "karaoke night", "a picnic at an outdoor concert"] },
         { "slug": "travel-and-cities", "scenes": ["riding a scooter through old streets", "a gondola ride on a canal", "a cafe terrace in a busy square", "exploring a lantern-lit alley", "a cable car above the hills", "a train window with mountain views", "reading a map at a crossroads", "a hot air balloon ride", "browsing a street bookstall", "a ferry ride past a harbour", "a road trip in a camper van"] },
         { "slug": "milestones", "scenes": ["a wedding day first dance", "moving into a first home with boxes", "an anniversary picnic", "an engagement ring surprise", "decorating a nursery", "a graduation celebration", "planting a garden at a new house", "renewing vows on a beach", "a surprise birthday party", "unpacking in a new kitchen", "cutting a wedding cake"] },
-        { "slug": "seasonal", "scenes": ["decorating a winter tree", "carving pumpkins on a porch", "ice skating on a frozen pond", "a spring picnic among tulips", "building a snowman", "a summer fair with bunting", "a cosy autumn cafe with scarves", "watching fireworks at new year", "an easter egg hunt in a garden", "apple picking in an orchard", "making paper lanterns"] }
+        { "slug": "seasonal", "scenes": ["decorating a winter tree", "carving pumpkins on a porch", "ice skating on a frozen pond", "a spring picnic among tulips", "building a snowman", "a summer fair with bunting", "a cosy autumn cafe with scarves", "watching fireworks at new year", "an easter egg hunt in a garden", "apple picking in an orchard", "making paper lanterns"] },
+        { "slug": "paint-night-scenery", "scenes": ["seen small from behind on a riverbank, the sun setting behind a city skyline with rays across the sky", "silhouetted at the end of a wooden pier as a big sun sinks into the ocean", "small among tall palm trees on a beach at sunset, gentle waves in front", "on a hilltop above rolling rows of lavender, a large sun low on the horizon", "in a canoe on a mountain lake at sunrise, pine trees and peaks reflected in the water", "on a balcony looking out over a city skyline under a big full moon", "seen small beside a cliff-top lighthouse at sunset over the sea", "under a cherry blossom tree beside a still pond at dusk", "watching hot-air balloons rise over rolling hills at sunrise", "standing in a sunflower field under a huge setting sun", "walking along the shore under a full moon with moonlight on the waves", "by a campfire under a starry sky with a ring of pine tree silhouettes", "on a lakeside path beneath a large autumn tree at sunset", "on a rooftop above old town roofs and a clock tower at sunset"] }
       ]
     },
     {

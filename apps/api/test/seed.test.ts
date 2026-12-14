@@ -2,6 +2,8 @@ import { PrismaClient } from '@prisma/client';
 import { loadEnv } from '@bb/config';
 import { isAdultRating, LAUNCH_TAXONOMY } from '@bb/contracts';
 import bcrypt from 'bcryptjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { runSeed } from '../../../prisma/seed';
 import { SAMPLE_DESIGN_SLUGS } from '../../../prisma/seed-data';
 
@@ -28,12 +30,31 @@ describe('Seed integrity (PRD §4, §5)', () => {
     expect(collections.every((c) => c.storefront === 'main')).toBe(true);
   });
 
-  it('has ~30 published sample designs per collection, each category populated', async () => {
-    for (const audience of ['couples', 'kids'] as const) {
-      expect(await prisma.design.count({ where: { ...seeded, audience, status: 'published' } })).toBeGreaterThanOrEqual(30);
+  it('publishes the showcase: 3 sample designs with real art in every category, the rest held', async () => {
+    const categories = await prisma.category.findMany({ include: { designs: { where: { ...seeded, status: 'published' }, include: { assets: true } } } });
+    for (const c of categories) {
+      expect(c.designs, c.slug).toHaveLength(3);
+      // Real art: a traced master in git, and the coloured PNG once pulled from Azure Blob (sample-art pull).
+      for (const d of c.designs) {
+        const dir = join(__dirname, '../../../prisma/seed-assets', d.slug);
+        expect(existsSync(join(dir, 'master.svg')), d.slug).toBe(true);
+        if (existsSync(join(dir, 'coloured.png'))) expect(d.assets.find((a) => a.kind === 'coloured_example')?.contentType, d.slug).toBe('image/png');
+      }
     }
+    const held = await prisma.design.findMany({ where: { ...seeded, status: { not: 'published' } } });
+    expect(held.every((d) => d.status === 'approved' && d.publishedAt === null)).toBe(true);
     const empty = await prisma.category.findMany({ where: { designs: { none: {} } } });
     expect(empty).toEqual([]);
+  });
+
+  it('SIZE-1: a gated sample is offered only at the sizes its master passed', async () => {
+    const designs = await prisma.design.findMany({ where: { ...seeded, status: 'published' }, include: { sizes: { include: { size: true } } } });
+    for (const d of designs) {
+      const gate = join(__dirname, '../../../prisma/seed-assets', d.slug, 'gate.json');
+      if (!existsSync(gate)) continue;
+      const offered = (JSON.parse(readFileSync(gate, 'utf8')) as { offered: string[] }).offered;
+      for (const s of d.sizes) expect(offered, `${d.slug} ${s.size.code}`).toContain(s.size.code);
+    }
   });
 
   it('stores no adult rating anywhere', async () => {

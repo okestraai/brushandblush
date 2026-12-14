@@ -53,7 +53,7 @@ export class PricingService {
         sortOrder: z.sortOrder,
       })),
       mediums: mediums.map((m) => ({ id: m.id, code: m.code, name: m.name, surface: m.surface, inkProfile: m.inkProfile, kidsSafe: m.kidsSafe, surchargeCents: m.surchargeCents, sortOrder: m.sortOrder })),
-      supplies: supplies.map((x) => ({ id: x.id, mediumId: x.mediumId, kind: x.kind, name: x.name, sku: x.sku, setSize: x.setSize, stock: x.stock, priceCents: x.priceCents, kidsSafe: x.kidsSafe })),
+      supplies: supplies.map((x) => ({ id: x.id, mediumId: x.mediumId, kind: x.kind, name: x.name, sku: x.sku, setSize: x.setSize, stock: x.stock, priceCents: x.priceCents, kidsSafe: x.kidsSafe, fitsSizeId: x.fitsSizeId })),
       rules: rules.map((r) => ({ sizeId: r.sizeId, mediumId: r.mediumId, detailLevel: r.detailLevel, audience: r.audience, format: r.format, kitType: r.kitType, allowed: r.allowed, reasonCode: r.reasonCode, reason: r.reason })),
       settings: s,
     };
@@ -154,6 +154,8 @@ export class PricingService {
       supplySet: req.supplySet ?? undefined,
       copies: req.copies,
       addOnIds: req.addOnIds,
+      addOns: req.addOns,
+      extraSupplySets: req.extraSupplySets,
     });
   }
 

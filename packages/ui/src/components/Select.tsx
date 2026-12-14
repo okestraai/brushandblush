@@ -19,7 +19,11 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
   error?: string;
 }
 
-/** Native <select> (best on phones: OS picker, one-handed). 16px text prevents iOS zoom. */
+/**
+ * Native <select> (best on phones: OS picker, one-handed). 16px text prevents iOS zoom.
+ * Use it in forms (address, admin filters). For a styled listbox with visible disabled reasons on desktop-first
+ * surfaces, use <RichSelect> (Radix).
+ */
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
   { label, hideLabel, options, placeholder, hint, error, id, className, ...rest },
   ref,
@@ -40,8 +44,9 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           aria-invalid={error ? true : undefined}
           aria-describedby={[hintId, errorId].filter(Boolean).join(' ') || undefined}
           className={cn(
-            'min-h-tap w-full appearance-none rounded-card border bg-surface py-2 pl-3.5 pr-10 text-body text-ink',
-            'disabled:cursor-not-allowed disabled:bg-surface-2',
+            'min-h-[48px] w-full appearance-none rounded-field border bg-surface py-2 pl-4 pr-11 text-body text-ink shadow-e1',
+            'transition-[border-color,box-shadow] duration-base ease-out hover:border-ink-muted',
+            'disabled:cursor-not-allowed disabled:bg-surface-2 disabled:shadow-none',
             error ? 'border-danger' : 'border-line-strong',
             focusRing,
           )}
@@ -58,7 +63,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
             </option>
           ))}
         </select>
-        <ChevronDown aria-hidden className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-muted" />
+        <ChevronDown aria-hidden className="pointer-events-none absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-muted" />
       </div>
       {hint && (
         <p id={hintId} className="text-small text-ink-muted">

@@ -38,6 +38,8 @@ export const LAUNCH_TAXONOMY: TaxonomyCollection[] = [
       g('travel-and-cities', 'Travel and cities'),
       g('milestones', 'Milestones'),
       g('seasonal', 'Seasonal'),
+      // Added 2026-12-13: sunsets, skylines and moonlit scenery with the couple small in frame (paint-and-sip demand).
+      g('paint-night-scenery', 'Paint night scenery'),
     ],
   },
   {

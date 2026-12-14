@@ -125,14 +125,16 @@ export function FileDrop({
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
         className={cn(
-          'flex min-h-[140px] w-full flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed p-5 text-center',
-          'transition-colors duration-fast disabled:cursor-not-allowed disabled:opacity-50',
-          dragging ? 'border-primary bg-primary-soft' : 'border-line-strong bg-surface hover:bg-surface-2',
+          'flex min-h-[180px] w-full flex-col items-center justify-center gap-2 rounded-card border-[1.5px] border-dashed p-6 text-center',
+          'transition-[border-color,background-color,box-shadow] duration-base ease-out disabled:cursor-not-allowed disabled:opacity-50',
+          dragging ? 'border-primary bg-primary-soft/50 shadow-e2' : 'border-line-strong bg-surface hover:border-primary hover:bg-rose-50',
           focusRing,
         )}
       >
-        <ImagePlus aria-hidden className="h-7 w-7 text-primary" />
-        <span className="text-body font-bold text-ink">{label}</span>
+        <span aria-hidden className="mb-1 flex h-14 w-14 items-center justify-center rounded-full bg-primary-soft/70 text-primary">
+          <ImagePlus className="h-6 w-6" strokeWidth={1.5} />
+        </span>
+        <span className="font-display text-h3 font-normal text-ink">{label}</span>
         {hint && (
           <span id={`${id}-hint`} className="text-small text-ink-muted">
             {hint}

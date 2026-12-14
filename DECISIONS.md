@@ -465,3 +465,154 @@ theme in `@bb/ui`. Kids pages use the same brand with brighter accents from the 
   `render_master` (admin-pipeline) is unchanged. `PRINT_RENDERER` defaults to `imaging`; the in-process pdf-lib
   stub remains only for NODE_ENV=test and production refuses it. A re-render deletes the old outputs first so the
   `collect` step cannot pick up stale files.
+
+## 2026-12-13 — Paint night scenery category and line-art prompt v3/v4
+
+- **New couples category `paint-night-scenery`.** Paint-and-sip best-sellers are scenery (city skylines at
+  sunset, beach sunsets with palms, lavender fields, mountain lakes, lighthouses, moonlit water). Every existing
+  scene puts the couple centre-stage, so the store had none of these. It sits in the Couples collection, not in a
+  new people-free collection, because the matrix crosses every couples scene with pairings and a scenery-only
+  collection would need a new audience and pairing rules in contracts and the catalog (CAT-7). Scenes keep the
+  couple small, silhouetted or seen from behind so the scenery fills the page. Launch target 2,400 → 2,550.
+  If the owner later wants pure scenery with no people, that is a separate collection decision.
+- **Line-art prompts v3 (default) and v4 (strict retry)** add "no windows, no tiny repeated details".
+  Trial 2026-12-13, same skyline prompt: Higgsfield (GPT Image 2.6) passed clean, check and trace (overlap 0.992)
+  but was offered only at 16x20 because the small window squares were narrower than MIN_REGION; Together
+  FLUX.2 dev was rejected as `shaded`. v1/v2 stay on disk because designs record the template version that made them.
+
+## 2026-12-13 — SIZE-1: every catalog design must print at every size it can be sold at (owner, hardened)
+
+- **Rule.** A candidate passes the vector gate only if it is colourable (narrowest region ≥ MIN_REGION) at every
+  *required* size. Required = every active size, minus sizes a compatibility rule always blocks for the design's
+  detail level or audience (no medium/format/kit type in the rule; today only `intricate_min_8x10`). Derived from
+  the size and rule tables, so a new size added in admin is required automatically. A miss is a normal quality
+  reject (`size_not_colourable:<code>`): the row moves to the strict template / next provider within its retry
+  budget. Before this, one colourable size was enough, so designs could ship offered only at 16x20.
+  `requiredSizes` is optional on `vector_trace`; without it the old "any one size" rule applies (custom outlines).
+- **Measure what prints.** The size gate used to stretch the art to each page's exact shape and never turned the
+  page for landscape art, so 5x7 was measured on a squashed drawing. One helper (`bb_imaging/sizing.py`) now
+  places art for the gate, per-size masters and print files alike: page turned to the art's orientation, art
+  scaled uniformly to fit (contain, centred), 16 pt footer band reserved. Sizes whose aspect differs from 4:5
+  (5x7, 11x14) get white margins on the short axis rather than cropping.
+- **Print files orient too.** `render_print_file` turns the sheet for landscape art; before, a landscape design
+  ordered at 16x20 printed at ~64% on a portrait page. The in-process pdf-lib stub (NODE_ENV=test only) is unchanged.
+- **Expected cost.** More candidates are rejected (5x7 at 2.5 mm needs regions ~1.3% of the art's width). Watch
+  the reject rate on the first real run; MIN_REGION_TENTHS_MM and the prompt (lineart v3/v4) are the levers.
+
+## 2026-12-13 — Transparent line art, real sample art, and SIZE-1 calibration finding
+
+- **Transparent backgrounds are paper.** GPT Image (Higgsfield default) returns line art on a transparent
+  background. `_decode` used `convert("RGB")`, which turns transparent pixels black, so half the candidates read as
+  a solid black page (`cluttered`, 0.34 mm "smallest region" at every size). It now composites onto white first.
+- **Real sample art in the seed.** `prisma/seed-assets/<slug>/` holds a vector master (vector_trace) and a coloured
+  example (coloured_example) for 14 of the 63 sample designs, generated with Higgsfield from the lineart v3 prompt.
+  The seed uses them when present and placeholder art otherwise. They are development samples, not gate-approved
+  catalog designs.
+- **SIZE-1 calibration (owner: "choose what's best").** The first measure (narrowest region anywhere) failed all
+  14 real outlines: one pocket between fingers removed a whole size. Now, per size: regions under 4 mm² printed are
+  pockets and ignored (one dab fills them); the size fails only if a region is narrower than half of MIN_REGION
+  (1.25 mm at the default 2.5 mm: no tool fits) or narrow regions cover more than 1.5% of the printed art.
+  Constants POCKET_MAX_MM2 / HARD_FLOOR_SHARE / NARROW_SHARE_MAX in bb_imaging/catalog.py; `sizes[].narrowShare`
+  is reported per size. On the 14 samples: 4 pass, the size rule now only rejects genuinely busy art (kids rocket
+  5.8% narrow at 5x7), and the main remaining reject is open_regions (line gaps that leak paint).
+## 2026-12-13 — Sunday Studio v2: editorial palette, tonal scales, elevation and type (ux-designer)
+The owner found the running app "too basic" and asked for "better colouring" and a modern, elegant revamp, and
+chose to evolve Sunday Studio rather than change brand. v2 keeps the family (ivory, rosewood, aubergine, Fraunces +
+DM Sans) and every existing semantic role name, so apps keep compiling and re-skin through `theme.css`.
+- **Deeper, warmer values.** Ink goes to deep aubergine `#24172A`, primary to a muted rosewood `#9B3A4F`, the page
+  to warm ivory `#FAF5EE` and cards to warm white `#FFFDF9` (pure white on cream read as flat boxes). Marigold becomes
+  an antique gold `#C19A57`, restricted to small accents, because a luxe palette needs one quiet metal, not a second
+  loud colour.
+- **New roles for depth:** `surface-3`, `accent-soft`, and a dusk set (`dusk`, `dusk-raised`, `on-dusk`,
+  `on-dusk-muted`, `gold-on-dusk`) for feature bands, footer and announcement bar. Alternating grounds is what fixes
+  "every section looks the same".
+- **Tonal scales** `rose/plum/gold/sage/sand` 50–900 as CSS variables, so pages can build washes and colour-code
+  collections without raw Tailwind colours. Text from a scale is limited to tested pairs.
+- **Elevation** `e1–e4`, `frame`, `hairline` (aubergine-tinted, soft); v1 `card/raised/sheet` kept as aliases.
+- **Type:** fluid `clamp()` sizes with tight tracking up to `display-xl` (104px), an `eyebrow` style, and Fraunces
+  loaded 300–600 with italics for light editorial headlines. Fluid sizes mean one class per role and no breakpoint
+  drift between pages.
+- **Shape:** chips and badges move from pills to soft rectangles (pills only for buttons); larger card radius.
+- **AA holds:** every pair components use is in `tokens.test.ts`, including cream and gold on dusk. Rosewood on dusk
+  is only 2.4:1, so the CTA on dusk is the cream `inverse` button by rule.
+Spec for the frontend developer: `docs/design/brand-v2.md`.
+
+## 2026-12-13 — UI stack: Radix UI primitives, motion, embla carousel in @bb/ui (ux-designer)
+The owner asked for "the best frontend stack" and "high level designs". We keep Vite + React 18 + TS + Tailwind 3
+(no framework rewrite: the apps work, and a rewrite buys nothing visible) and upgrade the UI layer in `packages/ui`:
+- **Radix UI** (`dialog`, `select`, `tabs`, `tooltip`, `popover`, `radio-group`, `accordion`, `dropdown-menu`,
+  `toggle-group`): unstyled, accessible primitives (focus management, keyboard, ARIA) that we theme with our tokens,
+  so we stop hand-rolling focus traps and menus. `Sheet` now runs on Radix Dialog with the same props; new `Dialog`,
+  `RichSelect`, `Tabs`, `Tooltip`, `Popover`, `Accordion`, `DropdownMenu`, `SegmentedControl`, `SwatchGroup`.
+  `OptionGroup/OptionCard` stay native radios on purpose: fieldset/legend semantics and the visible disabled reason
+  (CFG-2) are already tested and Radix adds nothing there. Native `Select` stays the default for mobile forms.
+- **motion** (Framer Motion, `motion/react`) for reveals, toasts and step transitions, through shared presets derived
+  from the motion tokens and a `MotionProvider` with `reducedMotion="user"`. Sheets, popovers and menus animate with
+  CSS keyframes on Radix `data-state` instead, which is lighter and needs no JS for exit.
+- **embla-carousel-react** for hero/featured rails: small, headless, good touch physics. No autoplay (WCAG 2.2.2).
+Dependencies live in `packages/ui/package.json` only; apps get them through `@bb/ui`.
+
+## 2026-12-13 — Commerce: order builder, supplies & extras, several scenes per order (commerce-engineer)
+The owner asked for "a proper ordering set up, where during order, they can add suppliers [supplies] and other images".
+- **Steps on the design page, state in the URL.** Delivery & size, Medium, Supplies & extras, Add more, Review. The
+  step is `?step=` (pushed, so browser back/forward moves between steps); the selection (`size`, `medium`, `kit`,
+  `copies`, `set`, `x=id:qty,…`, `xs`) is replaced into the URL after each server quote, so any step is shareable.
+  Defaults are a valid kit, so "Add to cart" stays on every step (purchase.md tap budget); the review step is
+  optional, not a gate.
+- **Extras have quantities; an id is still listed once.** `addOns: [{id, qty}]` on the selection; legacy `addOnIds`
+  means qty 1. A repeated id never multiplies the charge (M34-F05 still holds). Frames: one per printed copy; other
+  extras at most `ADD_ON_MAX_QTY` (10); never more than stock. The volume tier never discounts extras.
+- **Frames fit one size, stored, not guessed.** `supply_items.fits_size_id` (back-filled from the ADD-FRAME-<SIZE>
+  SKUs). When the size changes, a frame swaps to the frame with the same SKU stem in the new size, or is removed with a
+  message when none fits (no 5 x 7 frame today). Downloads never take extras.
+- **Extra supply sets are a count on the Full kit line, not a new line type.** They use the chosen medium and set size
+  (upgrade 12 -> 24 colours stays the existing supply-set option), are limited by stock after the included sets, and
+  are never removed by the CFG-5 "share one set" answer: sharing only drops the included sets of the other kits.
+- **Several scenes = several cart lines, one write.** `POST /api/cart/items/bulk` validates every line against a
+  working copy of the cart (same merge rules as single adds; extras add up on merge, and a merge that would break a
+  limit stays a separate line) and writes all or nothing. The review step prices the whole order with
+  `POST /api/cart/preview`, which runs the real cart computation (promo, CFG-5 prompts with the review's answers)
+  on the planned rows and writes nothing, so the browser never adds up prices.
+- **Stock of extras is checked across the cart**, not per line, so two lines that each fit the stock but not together
+  block checkout with "only N left across your cart" (CHK-8). Supply sets are still checked per line (open).
+- **CAT-7 in the picker:** the scene picker searches one audience only (the design page's), so a kids page never lists
+  couples designs and vice versa. "Use your own photo" is offered on couples pages only (custom designs are couples
+  designs) and follows the server's custom-outlines switch (`/api/custom/config`): off or unknown shows "Coming soon".
+  The photo round trip keeps a same-site return path (`isSafeRedirectPath`) in sessionStorage; the custom design page
+  renders the same builder, which adds the outline to the same cart and offers "Back to <design>".
+
+## 2026-12-13 — Commerce: order-builder QA fixes (S2-1, S2-2, S3-1, S3-2, S4)
+- **Sign-in merge never fails a request and never loses copies.** The guest cart folds into the account cart against a
+  working copy (two guest lines matching one account line both add up). A merge that would break a limit (copies,
+  extra sets 0..10, add-on limits, stock) keeps the guest line as its own line, as adding it would. Any unexpected
+  error is logged and the merge is skipped; the request still answers.
+- **Supply sets are stock-checked cart-wide** like add-ons: included sets (only the first kit of a "share" group,
+  CFG-5) + extra sets + group-pack sets per SKU; lines that oversell together become `supply_sold_out` and block
+  checkout. A bulk add checks its own lines together (add-ons and supply sets) and is refused with 422 when they
+  oversell; a single add is still accepted and the cart then blocks checkout (the customer sees why).
+- **Order stock decrement is conditional** (`updateMany ... where stock >= n`), so concurrent orders can't drive stock
+  negative. The order is created only from a paid webhook, so a short SKU does not refuse the order (that would
+  leave money taken with no order): it is held `on_hold` with `stock_short: <skus>` and support is alerted, the same
+  path as an amount mismatch. Checkout already refuses carts that don't fit stock (CHK-8).
+- **Frame size FK is Restrict + indexed** (migration `20261213280000_supply_fits_size_restrict`): deleting a size a
+  frame fits must not silently turn it into a frame offered at every size.
+
+## 2026-12-13 — Storefront restyle (frontend): listing filters in a sheet, uniform mat tiles, no invented social proof
+- **Listing filters** moved from a desktop sidebar into a sticky toolbar + Filters sheet (right on desktop, bottom on phones), with the Detail chips inline on desktop (brand-v2 §8.4). Reason: the grid gets the full width for the editorial look; filter state, URLs and behaviour are unchanged.
+- **Design tiles** render every outline in a 4:5 mat frame regardless of orientation (object-contain on the mount), so mixed portrait/landscape grids stay even. A designed sketch placeholder replaces the broken-image state when a preview is missing or 404s.
+- **No placeholder social proof:** the home trust row lists facts (free shipping threshold, kit contents) instead of stars or quotes until real review data reaches the home API; the footer newsletter form does not pretend to subscribe (no endpoint yet); social links stay hidden until real handles exist.
+- **PageShell** (catalog components) is a div, not a second `<main>`: the layout already provides the main landmark.
+
+## 2026-12-13 — Admin print package: files stream through the API, ZIP written in-house
+- **What:** the admin order page has a Print package panel. Per item: the print file rendered at the exact ordered canvas size (vector PDF with 1/8 in bleed and a 300 DPI PNG, from the existing FUL-1 render), and a generated colour guide sheet (palette swatches, notes, outline thumbnail, medium tips). Per order: a packing slip (one page per parcel; gift parcels show no prices, CHK-10) and one ZIP with a folder per item, the slip and a README. "Render files" re-queues a missing or failed render without creating a new shipment (reprint still does that).
+- **Why stream instead of signed links:** the slip carries the customer's address and the files are paid content. Streaming through `/api/admin/orders/:number/...` keeps them behind the staff session with TOTP (`@Roles` on the orders area), sends `no-store`, and audit-logs every download (`order.files.download`, `order.packing_slip.download`, `order.print_package.download`, ADM-10).
+- **Why our own ZIP writer:** PDFs and PNGs are already compressed, so a store-only ZIP (`apps/api/src/common/zip.ts`, about 90 lines with CRC-32) avoids a new dependency for no size cost. No ZIP64; a package is far below 4 GiB.
+- **Colour guide data:** read from `Design.colourGuide` (the pipeline's metadata step). The seed now writes sample palettes so dev orders print a real guide; a design with no palette gets a sheet that says so.
+
+## 2026-12-13 — Showcase art: 3 real designs per category, coloured samples generated from the outline
+- **Scope (owner, to keep cost down):** 3 published designs per category (20 categories, 60 designs), each with a real Higgsfield outline and a real coloured sample. The other 24 seeded or mock-run designs are held as `approved` (the admin Hold state), not deleted: Catalog → Publish brings any back. Spent 115 credits (53 outlines incl. 7 retries, 62 coloured incl. 1 test and 2 redos). Nothing already generated was regenerated: the 14 existing outlines were kept and only got new coloured samples.
+- **Coloured samples are generated from the outline** (Higgsfield `image_references` = the outline job id, or an uploaded PNG for the 14 older designs) with the design's own palette, so the coloured preview, the drawing and the printed colour guide agree. They replace the worker's flat palette fills, which coloured skin purple. The worker still downsizes to 1200 px and watermarks them (CAT-5). A reference PNG must be opaque: a transparent one reads as a black page and the model invents a scene (castle-in-the-clouds); references are rendered from `master.svg` on white.
+- **Sizes follow the gate (SIZE-1):** the seed reads `seed-assets/<slug>/gate.json` `offered` and sells a design only at the sizes its master passed (intricate still never 5×7). Some kids designs therefore start at 8×10 or 11×14.
+- **Gap bridging capped at level 1:** `clean_lineart` `bridgeGaps` closes near-touching line ends; `sample-art process` tries 0, 0.5, 1 and keeps the first that passes. Level 3 merged lines into blobs and cracked faces, so it is not used. Many kids pages still flag `open_regions` because of deliberate open strokes (closed-eye smiles, tail curls); masters were checked by eye and kept, with a retry only where the art looked wrong or lost the smaller sizes.
+- **Coloured samples are not in git:** about 95 MB of PNGs live in a private `seed-assets` container in a dedicated Brush & Blush Azure Storage account (`SEED_ASSETS_STORAGE_CONNECTION_STRING`), uploaded with `sample-art push` and fetched with `sample-art pull` before seeding. Not shared with DocuIntelli: its account key also opens that product’s customer documents. Outlines, gate results and the manifest stay in git (small text, needed by tests); without the PNGs the seed shows the outline as the coloured example.
+- **Tooling:** `pipeline/scripts/sample-art.ts` (`manifest`, `todo`, `record`, `process`, `colour`, `report`) and `prisma/seed-assets/samples.json` record prompts, job ids and gate results, so the set can be rebuilt or extended.

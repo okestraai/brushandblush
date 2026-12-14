@@ -1,0 +1,51 @@
+{
+ "passed": false,
+ "reasons": [
+  "vector_open_regions"
+ ],
+ "offered": [
+  "5x7",
+  "8x10",
+  "11x14",
+  "16x20"
+ ],
+ "phash": "aef28dd124826e6d",
+ "duplicateOf": null,
+ "bridgeLevel": 1,
+ "sizes": [
+  {
+   "code": "5x7",
+   "linePt": 1.5,
+   "smallestRegionMm": 2.23,
+   "narrowShare": 0.0021,
+   "offered": true,
+   "required": true
+  },
+  {
+   "code": "8x10",
+   "linePt": 1.5,
+   "smallestRegionMm": 3.92,
+   "narrowShare": 0,
+   "offered": true,
+   "required": true
+  },
+  {
+   "code": "11x14",
+   "linePt": 1.5,
+   "smallestRegionMm": 5.55,
+   "narrowShare": 0,
+   "offered": true,
+   "required": true
+  },
+  {
+   "code": "16x20",
+   "linePt": 1.5,
+   "smallestRegionMm": 8.19,
+   "narrowShare": 0,
+   "offered": true,
+   "required": true
+  }
+ ],
+ "template": 3,
+ "jobId": "ed433b03-b549-45f0-b315-1ab478f72658"
+}

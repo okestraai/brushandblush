@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Header, HttpCode, Param, Patch, Post, Query, Req } from '@nestjs/common';
+import { Body, Controller, Get, Header, HttpCode, Param, Patch, Post, Query, Req, StreamableFile } from '@nestjs/common';
 import type { Request } from 'express';
 import type { z } from 'zod';
 import {
@@ -13,6 +13,7 @@ import {
   DesignUpdateBody,
   OrderNoteBody,
   PromoActiveBody,
+  PrintPackageFileKind,
   PromoCodeBody,
   RatingChangeBody,
   ReasonBody,
@@ -32,6 +33,7 @@ import { clientIp } from '../common/request';
 import { PrismaService } from '../prisma/prisma.service';
 import { DesignAdminService } from './design-admin.service';
 import { OrdersAdminService } from './orders-admin.service';
+import { PrintPackageService, type PackageFile } from './print-package.service';
 
 /**
  * ADM-1: route roles come from the same `ADMIN_AREAS` table the console builds its navigation from. An area with no
@@ -43,6 +45,9 @@ const rolesFor = (area: AdminArea): StaffRole[] => {
   return roles.length ? [...roles] : ['owner'];
 };
 const actor = (auth: AuthContext, req: Request) => ({ userId: auth.userId, ip: clientIp(req) });
+/** Binary download: private, never cached, never sniffed. */
+const attachment = (f: PackageFile) =>
+  new StreamableFile(f.body, { type: f.contentType, length: f.body.length, disposition: `attachment; filename="${f.filename.replace(/[^\w.-]/g, '_')}"` });
 
 @Controller('admin')
 export class AdminConsoleController {
@@ -205,7 +210,10 @@ export class CatalogAdminController {
 
 @Controller('admin')
 export class CommerceAdminController {
-  constructor(private readonly orders: OrdersAdminService) {}
+  constructor(
+    private readonly orders: OrdersAdminService,
+    private readonly printPackage: PrintPackageService,
+  ) {}
 
   // ── ADM-6 promo codes (base prices: commerce's /api/pricing/admin) ──
   @Get('promos')
@@ -269,6 +277,51 @@ export class CommerceAdminController {
   @HttpCode(200)
   refund(@Param('number') number: string, @Body(new ZodPipe(RefundBody)) body: RefundBody, @CurrentAuth() auth: AuthContext, @Req() req: Request) {
     return this.orders.refund(number, body, actor(auth, req));
+  }
+
+  // ── ADM-7 print package: production files (print file at canvas size, colour guide, packing slip, ZIP) ──
+  @Get('orders/:number/package')
+  @Roles(...rolesFor('orders'))
+  @Header('Cache-Control', 'private, no-store')
+  printPackageManifest(@Param('number') number: string) {
+    return this.printPackage.manifest(number);
+  }
+
+  @Get('orders/:number/print-package')
+  @Roles(...rolesFor('orders'))
+  @Header('Cache-Control', 'private, no-store')
+  @Header('X-Content-Type-Options', 'nosniff')
+  async printPackageZip(@Param('number') number: string, @CurrentAuth() auth: AuthContext, @Req() req: Request) {
+    return attachment(await this.printPackage.zip(number, actor(auth, req)));
+  }
+
+  @Get('orders/:number/packing-slip')
+  @Roles(...rolesFor('orders'))
+  @Header('Cache-Control', 'private, no-store')
+  @Header('X-Content-Type-Options', 'nosniff')
+  async packingSlip(@Param('number') number: string, @CurrentAuth() auth: AuthContext, @Req() req: Request) {
+    return attachment(await this.printPackage.packingSlip(number, actor(auth, req)));
+  }
+
+  @Get('orders/:number/items/:itemId/files/:kind')
+  @Roles(...rolesFor('orders'))
+  @Header('Cache-Control', 'private, no-store')
+  @Header('X-Content-Type-Options', 'nosniff')
+  async itemFile(
+    @Param('number') number: string,
+    @Param('itemId') itemId: string,
+    @Param('kind', new ZodPipe(PrintPackageFileKind)) kind: PrintPackageFileKind,
+    @CurrentAuth() auth: AuthContext,
+    @Req() req: Request,
+  ) {
+    return attachment(await this.printPackage.itemFile(number, itemId, kind, actor(auth, req)));
+  }
+
+  @Post('orders/:number/items/:itemId/render')
+  @Roles(...rolesFor('orders'))
+  @HttpCode(200)
+  renderFiles(@Param('number') number: string, @Param('itemId') itemId: string, @CurrentAuth() auth: AuthContext, @Req() req: Request) {
+    return this.printPackage.render(number, itemId, actor(auth, req));
   }
 
   @Post('orders/:number/reprint')

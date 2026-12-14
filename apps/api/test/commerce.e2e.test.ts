@@ -32,6 +32,7 @@ describe('Commerce (CFG-1..8, CHK-1..10, ORD-1..5, DIG-1..9, FUL-1..11, PAY-3, N
   const size: Record<string, string> = {};
   const medium: Record<string, string> = {};
   let couplesId = '';
+  let couples2Id = '';
   let kidsId = '';
 
   /** A guest browser: carries bb_cart and bb_checkout by hand (supertest drops Secure cookies). */
@@ -133,6 +134,7 @@ describe('Commerce (CFG-1..8, CHK-1..10, ORD-1..5, DIG-1..9, FUL-1..11, PAY-3, N
       return d.id;
     };
     couplesId = await make('couples', false);
+    couples2Id = await make('couples2', false);
     kidsId = await make('kids', true);
   });
 
@@ -638,6 +640,167 @@ describe('Commerce (CFG-1..8, CHK-1..10, ORD-1..5, DIG-1..9, FUL-1..11, PAY-3, N
       expect((await orderOf(order.number)).status).toBe('delivered');
     } finally {
       env.PRINT_RENDERER = before;
+    }
+  });
+
+  // ── Order builder: supplies & extras, several scenes in one order ──────────
+
+  const supplyId = async (sku: string) => (await t.prisma.supplyItem.findUniqueOrThrow({ where: { sku } })).id;
+  const stockOf = async (sku: string) => (await t.prisma.supplyItem.findUniqueOrThrow({ where: { sku } })).stock;
+
+  it('CFG-4 / CFG-3: the quote lists only the frame that fits the print size, kids-safe extras, and prices extras from the database', async () => {
+    const frame8 = await supplyId('ADD-FRAME-8X10');
+    const frame11 = await supplyId('ADD-FRAME-11X14');
+    const apron = await supplyId('ADD-APRON');
+    const q = (await t.http().post(`/api/designs/${couplesId}/quote`).send({ sizeId: size['8x10'], mediumId: medium.coloured_pencils, kitType: 'full_kit', copies: 2, addOns: [{ id: frame8, qty: 2 }, { id: apron, qty: 1 }] }).expect(200)).body as QuoteResponse;
+    expect(q.extras.addOns.filter((a) => a.group === 'frame').map((a) => a.id)).toEqual([frame8]);
+    expect(q.totalCents).toBe(3700 + 2 * 1800 + 1200);
+    expect(q.extras.extraSupplySet).toMatchObject({ unitPriceCents: 900, count: 0 });
+    // The customer moves to 11 x 14: the frame follows and the quote says so.
+    const moved = (await t.http().post(`/api/designs/${couplesId}/quote`).send({ ...q.selection, sizeId: size['11x14'], touched: 'size' }).expect(200)).body as QuoteResponse;
+    expect(moved.selection.addOns).toEqual([{ id: frame11, qty: 2 }, { id: apron, qty: 1 }]);
+    expect(moved.adjustments.some((a) => a.field === 'addOns')).toBe(true);
+    // Downloads: no extras at all.
+    const dl = (await t.http().post(`/api/designs/${couplesId}/quote`).send({ kitType: 'download', addOns: [{ id: apron, qty: 1 }], touched: 'kitType' }).expect(200)).body as QuoteResponse;
+    expect(dl.extras.addOns).toEqual([]);
+    expect(dl.selection.addOns).toEqual([]);
+    // Kids designs only see kids-safe extras (all seeded extras are; none is lost).
+    const kq = (await t.http().post(`/api/designs/${kidsId}/quote`).send({ mediumId: medium.crayons }).expect(200)).body as QuoteResponse;
+    const kidsSafe = new Set((await t.prisma.supplyItem.findMany({ where: { kind: 'add_on', kidsSafe: true } })).map((x) => x.id));
+    expect(kq.extras.addOns.every((a) => kidsSafe.has(a.id))).toBe(true);
+  });
+
+  it('CHK-1 / CFG-2: cart lines carry extras with quantities, refuse a frame that does not fit, and the cart can edit them', async () => {
+    const frame8 = await supplyId('ADD-FRAME-8X10');
+    const frame11 = await supplyId('ADD-FRAME-11X14');
+    const apron = await supplyId('ADD-APRON');
+    const b = new Browser();
+    const cart = await add(b, { addOns: [{ id: frame8, qty: 2 }, { id: apron, qty: 1 }] });
+    const l = cart.lines[0];
+    expect(l.lineTotalCents).toBe(8500);
+    expect(l.addOns.map((a) => [a.name, a.qty, a.totalCents])).toEqual([
+      ['Frame, 8 x 10', 2, 3600],
+      ['Apron', 1, 1200],
+    ]);
+    expect(l.breakdown).toContainEqual({ label: 'Frame, 8 x 10 x 2', cents: 3600 });
+    const bad = b.keep(await b.post('/api/cart/items', line({ designId: couples2Id, addOns: [{ id: frame11, qty: 1 }] })));
+    expect(bad.status).toBe(422);
+    expect(bad.body.details.reasonCode).toBe('frame_size_mismatch');
+    // More frames than copies is refused; a kit with extras is a different line from one without.
+    expect(b.keep(await b.post('/api/cart/items', line({ designId: couples2Id, copies: 1, addOns: [{ id: frame8, qty: 2 }] }))).status).toBe(422);
+    const two = await add(b);
+    expect(two.lines).toHaveLength(2);
+    // Edit extras on the cart page: replace them, add an extra supply set.
+    const patch = async (body: object) => (await b.get('/api/cart').then(() => t.http().patch(`/api/cart/items/${l.id}`).set('Cookie', b.header()).set('X-Forwarded-For', b.ip).send(body))).body as CartDto;
+    let after = await patch({ addOns: [{ id: apron, qty: 2 }], extraSupplySets: 1 });
+    let edited = after.lines.find((x) => x.id === l.id)!;
+    expect(edited.addOns.map((a) => [a.id, a.qty])).toEqual([[apron, 2]]);
+    expect(edited.extraSupplySets).toBe(1);
+    expect(edited.lineTotalCents).toBe(3700 + 2 * 1200 + 900);
+    after = await patch({ kitType: 'outline_only' });
+    edited = after.lines.find((x) => x.id === l.id)!;
+    expect(edited.extraSupplySets).toBe(0);
+    expect(edited.addOns).toHaveLength(1);
+  });
+
+  it('CHK-8 / FUL-5: extras are checked against stock across the whole cart and block checkout when they no longer fit', async () => {
+    const frame16 = await supplyId('ADD-FRAME-16X20');
+    const before = await stockOf('ADD-FRAME-16X20');
+    await t.prisma.supplyItem.update({ where: { sku: 'ADD-FRAME-16X20' }, data: { stock: 1 } });
+    try {
+      const b = new Browser();
+      await add(b, { sizeId: size['16x20'], mediumId: medium.coloured_pencils, addOns: [{ id: frame16, qty: 1 }] });
+      const cart = await add(b, { designId: couples2Id, sizeId: size['16x20'], mediumId: medium.coloured_pencils, addOns: [{ id: frame16, qty: 1 }] });
+      expect(cart.checkoutBlocked).toBe(true);
+      expect(cart.lines.every((x) => x.status === 'unavailable' && /only 1 left across your cart/.test(x.statusMessage ?? ''))).toBe(true);
+      const res = await b.post('/api/checkout/sessions', { email: uniqueEmail('stock'), destinations: [{ address: ADDRESS }], expectedTotalCents: 1 });
+      expect(res.status).toBe(409);
+      expect(res.body.code).toBe('cart_blocked');
+    } finally {
+      await t.prisma.supplyItem.update({ where: { sku: 'ADD-FRAME-16X20' }, data: { stock: before } });
+    }
+  });
+
+  it('CFG-6 / CHK-1: a bulk add is all or nothing (one refused scene adds nothing)', async () => {
+    const b = new Browser();
+    const res = b.keep(await b.post('/api/cart/items/bulk', { lines: [line(), line({ designId: kidsId, mediumId: medium.acrylic })] }));
+    expect(res.status).toBe(422);
+    expect(((await b.get('/api/cart').expect(200)).body as CartDto).lines).toHaveLength(0);
+  });
+
+  it('CFG-5 / CHK-7 / FUL-1: several scenes in one order — preview prices them, shared supplies are not double-charged, extras reach the order items, the packing slip and the partner payload', async () => {
+    const frame8 = await supplyId('ADD-FRAME-8X10');
+    const brush = await supplyId('ADD-BRUSH');
+    const lines = [
+      line({ copies: 2, addOns: [{ id: frame8, qty: 2 }], extraSupplySets: 1 }),
+      line({ designId: couples2Id, copies: 2, addOns: [{ id: brush, qty: 1 }] }),
+    ];
+    const b = new Browser();
+    // Review step: server-priced preview, nothing saved, no cookie.
+    const prev = b.keep(await b.post('/api/cart/preview', { lines }));
+    expect(prev.status, JSON.stringify(prev.body)).toBe(200);
+    const preview = prev.body as CartDto;
+    expect(b.cookies.bb_cart).toBeUndefined();
+    expect(preview.lines.map((l) => [l.draft, l.lineTotalCents])).toEqual([
+      [true, 3700 + 3600 + 900],
+      [true, 3700 + 600],
+    ]);
+    expect(preview.supplyPrompts).toEqual([expect.objectContaining({ mediumId: medium.coloured_pencils, kitCount: 2, savingCents: 900, choice: null })]);
+    expect(preview.totals.subtotalCents).toBe(8200 + 4300);
+
+    // Add to cart with "share one set" answered on the review step.
+    const res = b.keep(await b.post('/api/cart/items/bulk', { lines, supplyChoices: [{ mediumId: medium.coloured_pencils, choice: 'share' }] }));
+    expect(res.status, JSON.stringify(res.body)).toBe(201);
+    const cart = res.body as CartDto;
+    expect(cart.lines).toHaveLength(2);
+    expect(cart.lines.every((l) => l.sharesSupplySet && !l.draft)).toBe(true);
+    expect(cart.totals.supplySavingCents).toBe(900);
+    expect(cart.totals.totalBeforeShippingCents).toBe(8200 + 4300 - 900);
+
+    const frameStock = await stockOf('ADD-FRAME-8X10');
+    const penStock = await stockOf('PEN-12');
+    const s = await checkout(b);
+    const order = await pay(b, s.sessionId);
+    const first = order.items.find((i) => i.designId === couplesId)!;
+    expect(first.addOns).toEqual([{ name: 'Frame, 8 x 10', qty: 2 }]);
+    expect(first.extraSupplySets).toBe(1);
+    expect(order.items.find((i) => i.designId === couples2Id)!.addOns).toEqual([{ name: 'Extra brush set', qty: 1 }]);
+    // FUL-5 inventory: two frames, and pencil sets = one shared included set + one extra set.
+    expect(await stockOf('ADD-FRAME-8X10')).toBe(frameStock - 2);
+    expect(await stockOf('PEN-12')).toBe(penStock - 2);
+
+    await drain();
+    const db = await orderOf(order.number);
+    const opts = db.items.find((i) => i.designId === couplesId)!.options as { addOns: Array<{ sku: string; qty: number }>; supplySkus: string[]; extraSupplySets: number };
+    expect(opts.addOns).toEqual([expect.objectContaining({ sku: 'ADD-FRAME-8X10', qty: 2 })]);
+    expect(opts.supplySkus).toEqual(['PEN-12', 'PEN-12']);
+    const shipment = db.shipments[0];
+    expect(shipment.status).toBe('submitted');
+    const sent = partner.orders.get(shipment.partnerRef!)!.order;
+    const skus = sent.lines.flatMap((l) => l.supplySkus).sort();
+    expect(skus).toEqual(['ADD-BRUSH', 'ADD-FRAME-8X10', 'ADD-FRAME-8X10', 'PEN-12', 'PEN-12'].sort());
+    expect(sent.packingSlip!.lines.map((l) => l.detail)).toEqual(expect.arrayContaining([expect.stringContaining('Frame, 8 x 10 x 2'), expect.stringContaining('Extra brush set')]));
+    expect(sent.packingSlip!.lines.find((l) => l.detail.includes('Frame'))!.detail).toContain('1 extra supply set');
+  });
+
+  it('FUL-5 / ORD-1: stock that runs out between checkout and payment never goes negative; the paid order is held and support alerted', async () => {
+    const apron = await supplyId('ADD-APRON');
+    const before = await stockOf('ADD-APRON');
+    try {
+      const b = new Browser();
+      await add(b, { addOns: [{ id: apron, qty: 2 }] });
+      const s = await checkout(b);
+      // Another order takes the last aprons before this payment lands.
+      await t.prisma.supplyItem.update({ where: { sku: 'ADD-APRON' }, data: { stock: 1 } });
+      const order = await pay(b, s.sessionId);
+      const db = await orderOf(order.number);
+      expect(db.status).toBe('on_hold');
+      expect(db.events.some((e) => e.reason === 'stock_short: ADD-APRON')).toBe(true);
+      expect(await stockOf('ADD-APRON')).toBe(1);
+      await drain();
+      expect(t.email.sent.some((m) => /supplies short/.test(m.subject) || /supplies short/.test(JSON.stringify(m)))).toBe(true);
+    } finally {
+      await t.prisma.supplyItem.update({ where: { sku: 'ADD-APRON' }, data: { stock: before } });
     }
   });
 

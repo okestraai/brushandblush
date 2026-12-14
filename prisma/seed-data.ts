@@ -19,7 +19,7 @@ export const MEDIUMS: Array<{ code: string; name: string; surface: string; inkPr
   { code: 'acrylic', name: 'Acrylic', surface: 'Canvas panel', inkProfile: 'waterproof', kidsSafe: false, surchargeCents: 900, sortOrder: 5 },
 ];
 
-export const SUPPLIES: Array<{ sku: string; medium: string | null; kind: 'supply_set' | 'add_on'; name: string; setSize: number | null; priceCents: number; kidsSafe: boolean; stock: number }> = [
+export const SUPPLIES: Array<{ sku: string; medium: string | null; kind: 'supply_set' | 'add_on'; name: string; setSize: number | null; priceCents: number; kidsSafe: boolean; stock: number; fitsSize?: string }> = [
   { sku: 'PEN-12', medium: 'coloured_pencils', kind: 'supply_set', name: 'Coloured pencil set (12) + sharpener', setSize: 12, priceCents: 900, kidsSafe: true, stock: 500 },
   { sku: 'PEN-24', medium: 'coloured_pencils', kind: 'supply_set', name: 'Coloured pencil set (24) + sharpener', setSize: 24, priceCents: 1500, kidsSafe: true, stock: 500 },
   { sku: 'CRY-12-W', medium: 'crayons', kind: 'supply_set', name: 'Washable crayon set (12)', setSize: 12, priceCents: 600, kidsSafe: true, stock: 500 },
@@ -32,9 +32,9 @@ export const SUPPLIES: Array<{ sku: string; medium: string | null; kind: 'supply
   { sku: 'WTC-PAN-W', medium: 'watercolour', kind: 'supply_set', name: 'Washable paint pan set, two brushes, mixing tray', setSize: 12, priceCents: 1300, kidsSafe: true, stock: 400 },
   { sku: 'ACR-POT', medium: 'acrylic', kind: 'supply_set', name: 'Acrylic paint pots, three brushes, palette', setSize: 12, priceCents: 2200, kidsSafe: false, stock: 300 },
   { sku: 'ADD-BRUSH', medium: null, kind: 'add_on', name: 'Extra brush set', setSize: null, priceCents: 600, kidsSafe: true, stock: 800 },
-  { sku: 'ADD-FRAME-8X10', medium: null, kind: 'add_on', name: 'Frame, 8 x 10', setSize: null, priceCents: 1800, kidsSafe: true, stock: 200 },
-  { sku: 'ADD-FRAME-11X14', medium: null, kind: 'add_on', name: 'Frame, 11 x 14', setSize: null, priceCents: 2600, kidsSafe: true, stock: 200 },
-  { sku: 'ADD-FRAME-16X20', medium: null, kind: 'add_on', name: 'Frame, 16 x 20', setSize: null, priceCents: 3800, kidsSafe: true, stock: 100 },
+  { sku: 'ADD-FRAME-8X10', medium: null, kind: 'add_on', name: 'Frame, 8 x 10', setSize: null, priceCents: 1800, kidsSafe: true, stock: 200, fitsSize: '8x10' },
+  { sku: 'ADD-FRAME-11X14', medium: null, kind: 'add_on', name: 'Frame, 11 x 14', setSize: null, priceCents: 2600, kidsSafe: true, stock: 200, fitsSize: '11x14' },
+  { sku: 'ADD-FRAME-16X20', medium: null, kind: 'add_on', name: 'Frame, 16 x 20', setSize: null, priceCents: 3800, kidsSafe: true, stock: 100, fitsSize: '16x20' },
   { sku: 'ADD-APRON', medium: null, kind: 'add_on', name: 'Apron', setSize: null, priceCents: 1200, kidsSafe: true, stock: 300 },
   { sku: 'ADD-TABLE', medium: null, kind: 'add_on', name: 'Table cover', setSize: null, priceCents: 800, kidsSafe: true, stock: 300 },
 ];
@@ -83,6 +83,7 @@ export const SAMPLE_SCENES: CollectionScenes[] = [
       'travel-and-cities': ['Rooftop in Paris', 'Venice gondola', 'Tokyo lanterns'],
       milestones: ['The proposal', 'Wedding day', 'Keys to our first home'],
       seasonal: ["Valentine's picnic", 'Holiday lights', 'Pumpkin patch'],
+      'paint-night-scenery': ['Skyline at sundown', 'Palms at golden hour', 'Moon over the bay'],
     },
   },
   {

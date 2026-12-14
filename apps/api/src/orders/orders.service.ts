@@ -51,6 +51,21 @@ function sniffImage(buf: Buffer): { ext: string; contentType: string } | null {
   return null;
 }
 
+/** Extras snapshot on an order item (`options.addOns` with qty, `options.extraSupplySets`). Old orders have no qty: 1. */
+export function orderItemExtras(options: unknown): { addOns: Array<{ name: string; qty: number }>; extraSupplySets: number } {
+  const o = (options ?? {}) as { addOns?: Array<{ name?: string; qty?: number }>; extraSupplySets?: number };
+  return { addOns: (o.addOns ?? []).map((a) => ({ name: a.name ?? 'Extra', qty: a.qty ?? 1 })), extraSupplySets: o.extraSupplySets ?? 0 };
+}
+
+/** "Frame, 8 x 10 x 2", "2 extra supply sets": for emails and packing slips. */
+export function extrasLabels(options: unknown): string[] {
+  const { addOns, extraSupplySets } = orderItemExtras(options);
+  return [
+    ...(extraSupplySets > 0 ? [`${extraSupplySets} extra supply ${extraSupplySets === 1 ? 'set' : 'sets'}`] : []),
+    ...addOns.map((a) => `${a.name}${a.qty > 1 ? ` x ${a.qty}` : ''}`),
+  ];
+}
+
 @Injectable()
 export class OrdersService {
   private readonly logger = new Logger('OrdersService');
@@ -153,7 +168,8 @@ export class OrdersService {
             inkProfile: l.inkProfile,
             supplySet: l.supplySet,
             supplySkus: l.supplySkus,
-            addOns: l.addOns,
+            addOns: l.addOns.map((a) => ({ ...a, qty: a.qty ?? 1 })),
+            extraSupplySets: l.extraSupplySets ?? 0,
             sharesSupplySet: l.sharesSupplySet,
             destination: l.destination,
           },
@@ -187,9 +203,15 @@ export class OrdersService {
     const skuCounts = new Map<string, number>();
     for (const l of snap.lines) {
       for (const sku of l.supplySkus) skuCounts.set(sku, (skuCounts.get(sku) ?? 0) + 1);
-      for (const a of l.addOns) skuCounts.set(a.sku, (skuCounts.get(a.sku) ?? 0) + 1);
+      for (const a of l.addOns) skuCounts.set(a.sku, (skuCounts.get(a.sku) ?? 0) + (a.qty ?? 1));
     }
-    for (const [sku, n] of skuCounts) await tx.supplyItem.updateMany({ where: { sku }, data: { stock: { decrement: n } } });
+    // S2-2: never below zero. The decrement only applies where the stock covers it (atomic under concurrent orders);
+    // the money is already taken, so a short SKU holds the order for support instead of refusing it.
+    const short: string[] = [];
+    for (const [sku, n] of skuCounts) {
+      const { count } = await tx.supplyItem.updateMany({ where: { sku, stock: { gte: n } }, data: { stock: { decrement: n } } });
+      if (count === 0) short.push(sku);
+    }
     // CHK-5: count the redemption; single-use codes are keyed on the normalised email and the account (M34-F03).
     if (snap.promo) {
       await tx.promoCode.update({ where: { id: snap.promo.id }, data: { usesCount: { increment: 1 } } });
@@ -200,6 +222,7 @@ export class OrdersService {
 
     const amountMismatch = payment.amountCents !== snap.totalCents;
     if (amountMismatch) await this.state.transition(order.id, 'on_hold', { reason: `amount_mismatch: paid ${payment.amountCents}, expected ${snap.totalCents}` }, tx);
+    else if (short.length) await this.state.transition(order.id, 'on_hold', { reason: `stock_short: ${short.join(',')}` }, tx);
     return { orderId: order.id, amountMismatch };
   }
 
@@ -214,7 +237,7 @@ export class OrdersService {
         .filter((i) => i.lineType !== 'group_pack_child')
         .map((i) => ({
           title: i.lineType === 'group_pack' ? `Group pack for ${i.headCount}` : i.designTitle,
-          detail: [i.sizeLabel, i.mediumName, i.kitType === 'download' ? 'Download' : `${i.quantity} ${i.quantity === 1 ? 'copy' : 'copies'}`].filter(Boolean).join(', '),
+          detail: [i.sizeLabel, i.mediumName, i.kitType === 'download' ? 'Download' : `${i.quantity} ${i.quantity === 1 ? 'copy' : 'copies'}`, ...extrasLabels(i.options)].filter(Boolean).join(', '),
           totalCents: i.lineTotalCents + order.items.filter((c) => c.parentItemId === i.id).reduce((n, c) => n + c.lineTotalCents, 0),
         })),
       subtotalCents: order.subtotalCents,
@@ -227,6 +250,10 @@ export class OrdersService {
     // Files: every download, and the printed outline of every shipped line (group-pack parents print nothing).
     for (const item of order.items.filter((i) => i.lineType !== 'group_pack')) {
       await this.jobs.enqueue('print-files', { orderId: order.id, orderItemId: item.id, step: 'render' });
+    }
+    const stockShort = order.events.find((e) => e.reason?.startsWith('stock_short:'));
+    if (stockShort) {
+      await this.email.queue('support.alert', this.env.SUPPORT_EMAIL, { title: `Order ${order.number} on hold: supplies short`, detail: `Not enough stock to pack ${stockShort.reason!.slice('stock_short: '.length)}. Restock or contact the buyer before production.` });
     }
     if (amountMismatch) {
       await this.email.queue('support.alert', this.env.SUPPORT_EMAIL, { title: `Order ${order.number} on hold: amount mismatch`, detail: 'The amount paid differs from the checkout total. Check the payment before production.' });
@@ -281,6 +308,7 @@ export class OrdersService {
         kitType: i.kitType,
         copies: i.quantity,
         lineTotalCents: i.lineTotalCents,
+        ...orderItemExtras(i.options),
       })),
       shipments,
       subtotalCents: order.subtotalCents,
@@ -340,8 +368,9 @@ export class OrdersService {
       await this.state.transition(order.id, 'cancelled', { actorId: access.userId ?? null, reason: 'customer_cancelled' }, tx);
       await tx.shipment.updateMany({ where: { orderId: order.id }, data: { status: 'cancelled' } });
       for (const item of order.items) {
-        const opts = item.options as { supplySkus?: string[]; addOns?: Array<{ sku: string }> };
-        for (const sku of [...(opts.supplySkus ?? []), ...(opts.addOns ?? []).map((a) => a.sku)]) await tx.supplyItem.updateMany({ where: { sku }, data: { stock: { increment: 1 } } });
+        const opts = item.options as { supplySkus?: string[]; addOns?: Array<{ sku: string; qty?: number }> };
+        for (const sku of opts.supplySkus ?? []) await tx.supplyItem.updateMany({ where: { sku }, data: { stock: { increment: 1 } } });
+        for (const a of opts.addOns ?? []) await tx.supplyItem.updateMany({ where: { sku: a.sku }, data: { stock: { increment: a.qty ?? 1 } } });
       }
     });
     await this.email.queue('order.cancelled', order.email, { number: order.number, refundCents: refunded });

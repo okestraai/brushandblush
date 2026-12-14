@@ -15,7 +15,8 @@ for (const id of ['@bb/ui/tailwind-preset', '@bb/ui/tailwind.preset', '@bb/ui/ta
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   presets,
-  content: ['./index.html', './src/**/*.{ts,tsx}', '../../packages/ui/src/**/*.{ts,tsx}'],
+  // relative: globs resolve from this file, so the dev server also works when started from the repo root.
+  content: { relative: true, files: ['./index.html', './src/**/*.{ts,tsx}', '../../packages/ui/src/**/*.{ts,tsx}'] },
   theme: { extend: {} },
   plugins: [],
 };

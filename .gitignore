@@ -9,3 +9,6 @@ coverage/
 __pycache__/
 *.pyc
 .venv/
+
+# Coloured samples live in Azure Blob (npm run sample-art -- pull), not git
+prisma/seed-assets/*/coloured.png

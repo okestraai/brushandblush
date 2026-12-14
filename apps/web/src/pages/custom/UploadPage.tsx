@@ -194,7 +194,7 @@ export function CustomUploadPage() {
                 Our system wasn't sure about this photo, so a person on our team will check it. You'll get an email{' '}
                 {dto.reviewSlow ? "within 2 business days. We're busier than usual." : 'within one business day.'} Nothing to do until then.
               </p>
-              <p className="mt-2 text-sm">Only trained moderators see photos in review, and every view is logged.</p>
+              <p className="mt-2 text-small">Only trained moderators see photos in review, and every view is logged.</p>
             </>
           }
           action={
@@ -219,7 +219,7 @@ export function CustomUploadPage() {
       <Shell step={1}>
         <div className="space-y-4 text-center" aria-busy="true">
           <ImageIcon aria-hidden className="mx-auto h-16 w-16 text-ink-muted" />
-          <h1 className="font-display text-2xl">Checking your photo</h1>
+          <h1 className="font-display text-h1 font-normal text-balance">Checking your photo</h1>
           <p className="text-ink-muted">This usually takes a few seconds.</p>
           <ul className="mx-auto w-fit space-y-1 text-left" aria-live="polite">
             <li>✓ Uploaded</li>
@@ -229,7 +229,7 @@ export function CustomUploadPage() {
           {failures >= 3 && (
             <p role="alert">
               We lost touch with the server. Your photo is safe.{' '}
-              <button className="underline" onClick={() => void load()}>
+              <button className="font-medium underline underline-offset-4 hover:text-primary" onClick={() => void load()}>
                 Refresh
               </button>
             </p>
@@ -237,7 +237,7 @@ export function CustomUploadPage() {
           {slow && (
             <p>
               Still checking. You can leave this page; we'll email you when it's ready.{' '}
-              <Link className="underline" to={CUSTOM_WEB.myDesigns}>
+              <Link className="font-medium underline underline-offset-4 hover:text-primary" to={CUSTOM_WEB.myDesigns}>
                 Go to my designs
               </Link>
             </p>
@@ -319,13 +319,13 @@ export function CustomUploadPage() {
     return (
       <Shell step={4}>
         <div className="space-y-4" aria-busy="true">
-          <h1 className="font-display text-2xl">Drawing your outline</h1>
+          <h1 className="font-display text-h1 font-normal text-balance">Drawing your outline</h1>
           <ProgressBar label="Drawing your outline" hideLabel value={current.stage && current.stage !== 'waiting' ? current.progress : undefined} status={STAGE_TEXT[current.stage ?? 'waiting']} />
           <p className="text-ink-muted" aria-live="polite">
             {elapsed > 120_000 ? (
               <>
                 Still working. You can leave; we'll email you when it's ready.{' '}
-                <Link className="underline" to={CUSTOM_WEB.myDesigns}>
+                <Link className="font-medium underline underline-offset-4 hover:text-primary" to={CUSTOM_WEB.myDesigns}>
                   Go to my designs
                 </Link>
               </>
@@ -375,7 +375,7 @@ export function CustomUploadPage() {
   const sizeLabel = (id: string | null) => dto.printableSizes.find((s) => s.id === id)?.label ?? 'small sizes';
   return (
     <Shell step={4}>
-      <h1 className="font-display text-2xl">Pick your outline</h1>
+      <h1 className="font-display text-h1 font-normal text-balance">Pick your outline</h1>
       {shown && (
         <OptionGroup legend="Versions" hideLegend layout="grid" columns={3} value={selected} onChange={setSelected}>
           {shown.variants.map((v) => (
@@ -385,12 +385,12 @@ export function CustomUploadPage() {
               title={`Version ${v.letter}`}
               description={`${v.level[0].toUpperCase()}${v.level.slice(1)} detail`}
               meta={`Prints sharply up to ${sizeLabel(v.maxSizeId)}`}
-              icon={<img src={v.previewUrl} alt={`Outline version ${v.letter}, ${v.level} detail`} className="w-full rounded-lg border border-line" loading="lazy" />}
+              icon={<img src={v.previewUrl} alt={`Outline version ${v.letter}, ${v.level} detail`} className="w-full rounded-image bg-surface shadow-hairline" loading="lazy" />}
             />
           ))}
         </OptionGroup>
       )}
-      {shown && shown.withheldCount > 0 && <p className="text-sm text-ink-muted">We left out a version that didn't pass our final check.</p>}
+      {shown && shown.withheldCount > 0 && <p className="text-small text-ink-muted">We left out a version that didn't pass our final check.</p>}
       {earlier.length > 0 && (
         <details>
           <summary className="cursor-pointer">Earlier versions</summary>
@@ -412,7 +412,7 @@ export function CustomUploadPage() {
                       }
                     }}
                   >
-                    <img src={v.previewUrl} alt={`Earlier outline version ${v.letter}, ${v.level} detail. Use this one.`} className="rounded border border-line" />
+                    <img src={v.previewUrl} alt={`Earlier outline version ${v.letter}, ${v.level} detail. Use this one.`} className="rounded-image bg-surface shadow-hairline" />
                   </button>
                 </li>
               )),
@@ -425,7 +425,7 @@ export function CustomUploadPage() {
           <Button variant="secondary" onClick={() => setRegenOpen(true)}>
             Try again
           </Button>
-          <p className="mt-1 text-sm text-ink-muted">
+          <p className="mt-1 text-small text-ink-muted">
             {dto.regenerationsLeft} of {dto.regenerationCap} tries left for this photo
           </p>
         </div>
@@ -474,13 +474,13 @@ export function CustomUploadPage() {
 
 function Shell({ children, step }: { children: React.ReactNode; step?: number }) {
   return (
-    <main className="mx-auto max-w-2xl space-y-6 px-4 pb-36 pt-4">
+    <div className="mx-auto w-full max-w-reading space-y-8 px-gutter pb-36 pt-8 sm:pb-section lg:pt-14">
       {step !== undefined && <Stepper steps={STEPS} current={step} label="Custom outline steps" />}
       {children}
-    </main>
+    </div>
   );
 }
 
 function BottomBar({ children }: { children: React.ReactNode }) {
-  return <div className="fixed inset-x-0 bottom-0 border-t border-line bg-surface p-4 sm:static sm:border-0 sm:p-0">{children}</div>;
+  return <div className="fixed inset-x-0 bottom-0 z-sticky border-t border-line bg-surface/95 px-gutter py-3 pb-[max(.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:static sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">{children}</div>;
 }

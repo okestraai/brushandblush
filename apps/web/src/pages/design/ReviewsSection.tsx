@@ -1,34 +1,45 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { MessageSquare } from 'lucide-react';
+import { BadgeCheck, MessageSquareQuote } from 'lucide-react';
 import { REVIEW_LIMITS, REVIEW_PHOTO_TYPES, type ReviewDto, type ReviewListResponse } from '@bb/contracts';
-import { Badge, Button, Card, EmptyState, FileDrop, Skeleton, StarRating } from '@bb/ui';
+import { Button, Card, Eyebrow, FileDrop, Skeleton, StarRating } from '@bb/ui';
 import { ApiFailure, catalogApi } from '../catalog/api';
 import { LoadError } from '../catalog/components';
 
 const monthYear = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
+const fieldClasses =
+  'mt-1.5 block w-full rounded-field border border-line-strong bg-surface px-4 text-body text-ink shadow-e1 transition-[border-color] duration-base hover:border-ink-muted focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-bg';
+
 function ReviewItem({ r }: { r: ReviewDto }) {
   return (
-    <li className="border-b border-line py-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <StarRating value={r.rating} size="sm" />
-        {r.title && <strong className="text-body">{r.title}</strong>}
-        {r.verifiedPurchase && <Badge tone="success">Bought this kit</Badge>}
-      </div>
-      {r.body && <p className="mt-2 whitespace-pre-line text-body">{r.body}</p>}
-      {r.photoUrls.length > 0 && (
-        <ul className="mt-3 flex gap-2" aria-label="Customer photos">
-          {r.photoUrls.map((u, i) => (
-            <li key={u}>
-              <img src={u} alt={`Finished piece photo ${i + 1} from ${r.authorName}`} loading="lazy" className="h-24 w-24 rounded-control object-cover" />
-            </li>
-          ))}
-        </ul>
-      )}
-      <p className="mt-2 text-micro text-ink-muted">
-        {r.authorName} · {monthYear(r.createdAt)}
-      </p>
+    <li className="py-7 first:pt-0">
+      <article className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <StarRating value={r.rating} size="sm" />
+          <p className="text-micro text-ink-muted">{monthYear(r.createdAt)}</p>
+        </div>
+        {r.title && <h3 className="font-display text-h3 font-normal text-ink">{r.title}</h3>}
+        {r.body && <p className="max-w-reading whitespace-pre-line text-body text-ink">{r.body}</p>}
+        {r.photoUrls.length > 0 && (
+          <ul className="flex flex-wrap gap-2" aria-label="Customer photos">
+            {r.photoUrls.map((u, i) => (
+              <li key={u}>
+                <img src={u} alt={`Finished piece photo ${i + 1} from ${r.authorName}`} loading="lazy" className="h-24 w-24 rounded-image object-cover shadow-hairline" />
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-ink-muted">
+          <span className="font-medium text-ink">{r.authorName}</span>
+          {r.verifiedPurchase && (
+            <span className="inline-flex items-center gap-1 text-success">
+              <BadgeCheck aria-hidden className="h-4 w-4" />
+              Bought this kit
+            </span>
+          )}
+        </p>
+      </article>
     </li>
   );
 }
@@ -96,81 +107,71 @@ export function ReviewsSection({ slug, textOnly = false }: { slug: string; title
     }
   };
 
+  const hasSummary = Boolean(first && first.summary.count > 0 && first.summary.average !== null);
+
   return (
-    <section aria-labelledby="reviews" className="mt-12">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="reviews" className="font-display text-h2">
-          Reviews
-        </h2>
-        {first && first.summary.count > 0 && first.summary.average !== null && (
-          <p className="flex items-center gap-2 text-small">
-            <StarRating value={first.summary.average} size="sm" /> {first.summary.average.toFixed(1)} · {first.summary.count} {first.summary.count === 1 ? 'review' : 'reviews'}
-          </p>
-        )}
-      </div>
-
-      {load === 'loading' && !first && (
-        <div aria-hidden className="mt-4">
-          <Skeleton shape="text" lines={4} />
-        </div>
-      )}
-      {load === 'error' && !first && <LoadError onRetry={() => fetchPage(1)} />}
-      {first && items.length === 0 && (
-        <EmptyState icon={<MessageSquare aria-hidden className="h-8 w-8" />} title="No reviews yet. Made this one?" headingLevel={3} />
-      )}
-      {items.length > 0 && (
-        <ul className="mt-2">
-          {items.map((r) => (
-            <ReviewItem key={r.id} r={r} />
-          ))}
-        </ul>
-      )}
-      {first && items.length < first.total && (
-        <div className="mt-4">
-          {load === 'error' && (
-            <p role="alert" className="mb-2 text-small text-danger">
-              Couldn’t load more reviews.
-            </p>
+    <section aria-labelledby="reviews" className="grid scroll-mt-28 gap-10 lg:grid-cols-12 lg:gap-16">
+      <div className="lg:col-span-4">
+        <div className="lg:sticky lg:top-28">
+          <Eyebrow rule>From the painters</Eyebrow>
+          <h2 id="reviews" className="mt-4 font-display text-h2 font-normal text-ink">
+            Reviews
+          </h2>
+          {hasSummary && first && first.summary.average !== null ? (
+            <div className="mt-6 flex items-end gap-4">
+              <p className="font-display text-display font-light leading-none text-ink">{first.summary.average.toFixed(1)}</p>
+              <div className="space-y-1 pb-1.5">
+                <StarRating value={first.summary.average} size="md" />
+                <p className="text-small text-ink-muted">
+                  {first.summary.count} {first.summary.count === 1 ? 'review' : 'reviews'}
+                </p>
+              </div>
+            </div>
+          ) : (
+            null
           )}
-          <Button variant="secondary" size="sm" loading={load === 'loading'} onClick={() => fetchPage(pages.length + 1)}>
-            More reviews
-          </Button>
-        </div>
-      )}
 
-      <div className="mt-6">
-        {submit.status === 'done' ? (
-          <Card tone="sunken" padding="md" role="status">
-            Thanks! Your review is being checked and will appear once it’s approved.
-          </Card>
-        ) : !formOpen ? (
-          <div className="space-y-2">
-            <Button variant="secondary" onClick={openForm}>
-              {items.length ? 'Write a review' : 'Be the first to review it'}
-            </Button>
-            {signed === 'no' && (
-              <p className="text-small">
-                <Link to={`/sign-in?next=${encodeURIComponent(location.pathname + '#reviews')}`} className="underline">
-                  Sign in
-                </Link>{' '}
-                to write a review.
-              </p>
+          <div className="mt-6">
+            {submit.status === 'done' ? (
+              <Card tone="sunken" padding="md" role="status">
+                Thanks! Your review is being checked and will appear once it’s approved.
+              </Card>
+            ) : (
+              !formOpen && (
+                <div className="space-y-2">
+                  <Button variant="outline" onClick={openForm}>
+                    {items.length ? 'Write a review' : 'Be the first to review it'}
+                  </Button>
+                  {signed === 'no' && (
+                    <p className="text-small">
+                      <Link to={`/sign-in?next=${encodeURIComponent(location.pathname + '#reviews')}`} className="font-medium text-primary underline underline-offset-4">
+                        Sign in
+                      </Link>{' '}
+                      to write a review.
+                    </p>
+                  )}
+                </div>
+              )
             )}
           </div>
-        ) : (
-          <Card as="section" padding="md" aria-labelledby="write-review">
-            <h3 id="write-review" className="font-display text-h3">
+        </div>
+      </div>
+
+      <div className="space-y-8 lg:col-span-8">
+        {formOpen && submit.status !== 'done' && (
+          <Card as="section" tone="elevated" padding="lg" aria-labelledby="write-review">
+            <h3 id="write-review" className="font-display text-h3 font-normal">
               Your review
             </h3>
-            <form className="mt-4 space-y-4" onSubmit={onSubmit} noValidate>
+            <form className="mt-5 space-y-5" onSubmit={onSubmit} noValidate>
               <StarRating value={rating} onChange={setRating} legend="Your rating" error={submit.ratingError ? submit.message : undefined} />
               <label className="block">
                 <span className="text-small font-semibold">Title (optional)</span>
-                <input name="title" maxLength={REVIEW_LIMITS.titleMax} className="mt-1 block w-full rounded-control border border-line-strong bg-surface px-3 min-h-tap text-body" />
+                <input name="title" maxLength={REVIEW_LIMITS.titleMax} className={`${fieldClasses} min-h-[48px]`} />
               </label>
               <label className="block">
                 <span className="text-small font-semibold">How did it go?</span>
-                <textarea name="body" rows={4} maxLength={REVIEW_LIMITS.bodyMax} className="mt-1 block w-full rounded-control border border-line-strong bg-surface px-3 py-2 text-body" />
+                <textarea name="body" rows={4} maxLength={REVIEW_LIMITS.bodyMax} className={`${fieldClasses} py-3`} />
               </label>
               {textOnly ? (
                 <p className="text-small text-ink-muted">Reviews of kids designs are text only, to keep children’s photos off the site.</p>
@@ -189,7 +190,7 @@ export function ReviewsSection({ slug, textOnly = false }: { slug: string; title
                   {photos.length > 0 && (
                     <ul className="mt-2 flex flex-wrap gap-2" aria-label="Chosen photos">
                       {photos.map((p, i) => (
-                        <li key={`${p.name}-${i}`} className="flex items-center gap-2 rounded-control bg-surface-2 px-2 py-1 text-small">
+                        <li key={`${p.name}-${i}`} className="flex items-center gap-2 rounded-field bg-surface-2 py-1 pl-3 pr-1 text-small">
                           {p.name}
                           <Button type="button" variant="ghost" size="sm" onClick={() => setPhotos((all) => all.filter((_, j) => j !== i))}>
                             Remove<span className="sr-only"> {p.name}</span>
@@ -216,6 +217,44 @@ export function ReviewsSection({ slug, textOnly = false }: { slug: string; title
               <p className="text-micro text-ink-muted">Reviews are checked before they appear.</p>
             </form>
           </Card>
+        )}
+
+        {load === 'loading' && !first && (
+          <div aria-hidden className="space-y-6">
+            <Skeleton shape="text" lines={3} />
+            <Skeleton shape="text" lines={3} />
+          </div>
+        )}
+        {load === 'error' && !first && <LoadError onRetry={() => fetchPage(1)} />}
+        {first && items.length === 0 && !formOpen && (
+          <div className="flex flex-col items-start gap-4 rounded-card border border-dashed border-line-strong/50 p-8 sm:flex-row sm:items-center">
+            <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-soft text-ink ring-1 ring-accent/50">
+              <MessageSquareQuote className="h-5 w-5" strokeWidth={1.5} />
+            </span>
+            <div>
+              <h3 className="font-display text-h3 font-normal text-ink">No reviews yet. Made this one?</h3>
+              <p className="mt-1 text-small text-ink-muted">Tell others how it went once you've finished your piece.</p>
+            </div>
+          </div>
+        )}
+        {items.length > 0 && (
+          <ul className="divide-y divide-line">
+            {items.map((r) => (
+              <ReviewItem key={r.id} r={r} />
+            ))}
+          </ul>
+        )}
+        {first && items.length < first.total && (
+          <div>
+            {load === 'error' && (
+              <p role="alert" className="mb-2 text-small text-danger">
+                Couldn’t load more reviews.
+              </p>
+            )}
+            <Button variant="secondary" loading={load === 'loading'} onClick={() => fetchPage(pages.length + 1)}>
+              More reviews
+            </Button>
+          </div>
         )}
       </div>
     </section>

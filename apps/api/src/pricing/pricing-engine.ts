@@ -1,8 +1,11 @@
 import type {
+  AddOnPick,
+  AddOnQuoteOption,
   CollectionAudience,
   ConfigField,
   ConfigSelection,
   DetailLevel,
+  ExtraSupplySetOption,
   InkProfile,
   KitType,
   QuoteAdjustment,
@@ -16,7 +19,8 @@ import type {
  * worked examples in docs/pricing.md are unit-testable exactly.
  *
  *   shipped line = [outline(size) + additional copy(size) x (copies - 1) + surface(medium) x copies] x (1 - volume tier)
- *                + supply set x ceil(copies / copies-per-set) (Full kit) + custom surcharge (custom designs) + add-ons
+ *                + supply set x ceil(copies / copies-per-set) (Full kit) + custom surcharge (custom designs)
+ *                + add-on x qty (each add-on id once, with a quantity) + extra supply sets x supply set (Full kit)
  *   download     = download(size), or the custom download price for custom designs (always one copy)
  *
  * DECISIONS "Copies replace the Duet/Shared formats": there is no format; the volume tiers of a group pack apply
@@ -57,6 +61,8 @@ export interface PricingSupply {
   stock: number;
   priceCents: number;
   kidsSafe: boolean;
+  /** Frames: the print size this add-on fits (offered only at that size). Null = any size. */
+  fitsSizeId?: string | null;
 }
 
 export interface PricingRule {
@@ -154,6 +160,153 @@ export function supplyFor(cat: PricingCatalog, design: PricingDesign, mediumId: 
   return sets.find((s) => s.setSize === setSize) ?? (setSize === null ? sets[0] : undefined);
 }
 
+// ─── Supplies & extras (order builder step 3; CFG-5, CFG-6, FUL-5) ──────────────
+
+/** Most of one non-frame extra on a line (brush sets, aprons, table covers). Frames: one per copy. */
+export const ADD_ON_MAX_QTY = 10;
+/** Most extra supply sets on one Full-kit line (contract: 0..10). */
+export const EXTRA_SETS_MAX = 10;
+export const EXTRA_SOLD_OUT_REASON = 'Sold out right now';
+
+/**
+ * The line's extras as one list: `addOns` (with quantities) win; legacy `addOnIds` add one of any id not already
+ * listed. An id appears once, whatever was sent (M34-F05: repeating an id never multiplies the charge).
+ */
+export function addOnsOf(sel: Pick<Selection, 'addOns' | 'addOnIds'>): AddOnPick[] {
+  const out: AddOnPick[] = [];
+  const seen = new Set<string>();
+  for (const p of sel.addOns ?? []) {
+    if (seen.has(p.id) || p.qty < 1) continue;
+    seen.add(p.id);
+    out.push({ id: p.id, qty: Math.floor(p.qty) });
+  }
+  for (const id of sel.addOnIds ?? []) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    out.push({ id, qty: 1 });
+  }
+  return out;
+}
+
+export const addOnById = (cat: PricingCatalog, id: string) => cat.supplies.find((s) => s.id === id && s.kind === 'add_on');
+const isFrame = (s: PricingSupply) => !!s.fitsSizeId;
+/** Same product in another size: SKUs share the stem before the size suffix (ADD-FRAME-8X10 -> ADD-FRAME). */
+const skuStem = (sku: string) => sku.replace(/-[^-]+$/, '');
+
+/**
+ * Extras this design can take with this selection: none for downloads; kids designs only kids-safe ones (CFG-6);
+ * size-specific extras (frames) only in the chosen print size. Frames first, then the rest by price.
+ */
+export function addOnsOffered(cat: PricingCatalog, design: PricingDesign, sel: Pick<Selection, 'kitType' | 'sizeId'>): PricingSupply[] {
+  if (sel.kitType === 'download') return [];
+  const sizeId = sizeById(cat, sel.sizeId)?.id ?? sel.sizeId;
+  return cat.supplies
+    .filter((s) => s.kind === 'add_on' && (design.audience !== 'kids' || s.kidsSafe) && (!s.fitsSizeId || s.fitsSizeId === sizeId))
+    .sort((a, b) => Number(isFrame(b)) - Number(isFrame(a)) || a.priceCents - b.priceCents || a.sku.localeCompare(b.sku));
+}
+
+/** Most of this extra the line can take: a frame per printed copy, others ADD_ON_MAX_QTY; never more than stock. */
+export function addOnLimit(supply: PricingSupply, copies: number): number {
+  const rule = isFrame(supply) ? Math.max(1, copies) : ADD_ON_MAX_QTY;
+  return Math.max(0, Math.min(rule, supply.stock));
+}
+
+/** Extra supply sets a Full kit can still take: the chosen set's stock after the included sets. */
+export function extraSetsLimit(cat: PricingCatalog, design: PricingDesign, sel: Selection): number {
+  if (sel.kitType !== 'full_kit') return 0;
+  const set = supplyFor(cat, design, sel.mediumId, sel.supplySet);
+  if (!set) return 0;
+  return Math.max(0, Math.min(EXTRA_SETS_MAX, set.stock - supplySetsNeeded(cat.settings, sel.copies)));
+}
+
+function extrasBlocks(cat: PricingCatalog, design: PricingDesign, sel: Selection): Block[] {
+  const blocks: Block[] = [];
+  const picks = addOnsOf(sel);
+  if (picks.length && sel.kitType === 'download') {
+    blocks.push({ field: 'addOns', reasonCode: 'add_on_download', reason: "Downloads don't come with extras" });
+  } else {
+    const sizeId = sizeById(cat, sel.sizeId)?.id ?? sel.sizeId;
+    for (const p of picks) {
+      const a = addOnById(cat, p.id);
+      if (!a) blocks.push({ field: 'addOns', reasonCode: 'add_on_unknown', reason: "That extra isn't available" });
+      else if (design.audience === 'kids' && !a.kidsSafe) blocks.push({ field: 'addOns', reasonCode: 'add_on_not_kids_safe', reason: `${a.name} isn't offered with kids kits`.slice(0, 60) });
+      else if (a.fitsSizeId && a.fitsSizeId !== sizeId) blocks.push({ field: 'addOns', reasonCode: 'frame_size_mismatch', reason: `${a.name} doesn't fit this size`.slice(0, 60) });
+      else if (a.stock < p.qty) blocks.push({ field: 'addOns', reasonCode: 'add_on_sold_out', reason: `${a.name}: ${a.stock > 0 ? `only ${a.stock} left` : 'sold out right now'}`.slice(0, 60) });
+      else if (p.qty > addOnLimit(a, sel.copies)) blocks.push({ field: 'addOns', reasonCode: 'add_on_qty_max', reason: `${a.name}: at most ${addOnLimit(a, sel.copies)}`.slice(0, 60) });
+    }
+  }
+  const extra = sel.extraSupplySets ?? 0;
+  if (extra > 0) {
+    if (sel.kitType !== 'full_kit') blocks.push({ field: 'extraSupplySets', reasonCode: 'extra_sets_full_kit_only', reason: 'Extra supply sets come with a Full kit' });
+    else if (extra > extraSetsLimit(cat, design, sel)) blocks.push({ field: 'extraSupplySets', reasonCode: 'extra_sets_sold_out', reason: 'Not enough supply sets in stock' });
+  }
+  return blocks;
+}
+
+/**
+ * Moves the extras to the nearest valid choice after another field changed, and says what changed: a frame follows
+ * the print size (8 x 10 frame -> 11 x 14 frame) or is removed when none fits; quantities above the limit or the
+ * stock come down; extras leave a download; extra supply sets leave anything but a Full kit.
+ */
+export function fixExtras(cat: PricingCatalog, design: PricingDesign, sel: Selection): { selection: Selection; adjustments: QuoteAdjustment[] } {
+  const adjustments: QuoteAdjustment[] = [];
+  const before = addOnsOf(sel);
+  const adjust = (field: ConfigField, from: string | null, to: string | null, reasonCode: string, message: string) => adjustments.push({ field, from, to, reasonCode, message });
+  let picks: AddOnPick[] = [];
+  if (sel.kitType === 'download') {
+    if (before.length) adjust('addOns', serialiseAddOns(before), '', 'add_on_download', "Extras removed. Downloads don't come with extras.");
+  } else {
+    const sizeId = sizeById(cat, sel.sizeId)?.id ?? sel.sizeId;
+    const sizeLabel = sizeById(cat, sel.sizeId)?.label ?? '';
+    for (const p of before) {
+      let a = addOnById(cat, p.id);
+      if (!a) {
+        adjust('addOns', p.id, null, 'add_on_unknown', "An extra you picked isn't available any more, so we removed it.");
+        continue;
+      }
+      if (design.audience === 'kids' && !a.kidsSafe) {
+        adjust('addOns', a.id, null, 'add_on_not_kids_safe', `${a.name} removed. It isn't offered with kids kits.`);
+        continue;
+      }
+      if (a.fitsSizeId && a.fitsSizeId !== sizeId) {
+        const from: PricingSupply = a;
+        const swap = cat.supplies.find((s) => s.kind === 'add_on' && s.fitsSizeId === sizeId && skuStem(s.sku) === skuStem(from.sku) && (design.audience !== 'kids' || s.kidsSafe));
+        if (!swap || picks.some((x) => x.id === swap.id) || before.some((x) => x.id === swap.id)) {
+          adjust('addOns', a.id, null, 'frame_size_mismatch', `${a.name} removed. None fits ${sizeLabel}.`);
+          continue;
+        }
+        adjust('addOns', a.id, swap.id, 'frame_size_mismatch', `${a.name} changed to ${swap.name} to fit your print.`);
+        a = swap;
+      }
+      const limit = addOnLimit(a, sel.copies);
+      if (limit <= 0) {
+        adjust('addOns', a.id, null, 'add_on_sold_out', `${a.name} removed. It's sold out right now.`);
+        continue;
+      }
+      const qty = Math.min(p.qty, limit);
+      if (qty < p.qty) adjust('addOns', `${a.id}:${p.qty}`, `${a.id}:${qty}`, a.stock < p.qty ? 'add_on_sold_out' : 'add_on_qty_max', `${a.name}: ${qty} is the most you can add${isFrame(a) ? ' (one per copy)' : ''}.`);
+      picks.push({ id: a.id, qty });
+    }
+  }
+  let extra = sel.extraSupplySets ?? 0;
+  if (extra > 0) {
+    const limit = extraSetsLimit(cat, design, sel);
+    if (sel.kitType !== 'full_kit') {
+      adjust('extraSupplySets', String(extra), '0', 'extra_sets_full_kit_only', 'Extra supply sets removed. They come with a Full kit.');
+      extra = 0;
+    } else if (extra > limit) {
+      adjust('extraSupplySets', String(extra), String(limit), 'extra_sets_sold_out', limit ? `Extra supply sets: ${limit} is the most we have.` : 'Extra supply sets removed. Sold out right now.');
+      extra = limit;
+    }
+  }
+  picks = picks.filter((p, i) => picks.findIndex((x) => x.id === p.id) === i);
+  return { selection: { ...sel, addOns: picks, addOnIds: picks.map((p) => p.id), extraSupplySets: extra }, adjustments };
+}
+
+export function serialiseAddOns(picks: AddOnPick[]): string {
+  return picks.map((p) => `${p.id}:${p.qty}`).join(',');
+}
+
 // ─── Compatibility (CFG-2, CFG-6, FUL-5) ───────────────────────────────────────
 
 function ruleMatches(rule: PricingRule, design: PricingDesign, sel: Selection): boolean {
@@ -222,6 +375,8 @@ export function blocksFor(cat: PricingCatalog, design: PricingDesign, sel: Selec
       else if (chosen.stock < needed) blocks.push({ field: 'supplySet', reasonCode: 'supply_set_sold_out', reason: SOLD_OUT_REASON });
     }
   }
+  // Extras last: a sold-out frame never hides a more important reason (and is fixed by removing it, not by a size change).
+  blocks.push(...extrasBlocks(cat, design, sel));
   return blocks;
 }
 
@@ -288,9 +443,15 @@ export function linePrice(cat: PricingCatalog, design: PricingDesign, sel: Selec
     }
   }
   if (design.isCustom) lines.push({ label: 'Custom outline', cents: cat.settings.customSurchargeCents });
-  for (const id of new Set(sel.addOnIds)) {
-    const addOn = cat.supplies.find((s) => s.id === id && s.kind === 'add_on');
-    if (addOn) lines.push({ label: addOn.name, cents: addOn.priceCents });
+  const extra = sel.kitType === 'full_kit' ? (sel.extraSupplySets ?? 0) : 0;
+  if (extra > 0) {
+    const supply = supplyFor(cat, design, medium?.id ?? null, sel.supplySet);
+    if (supply) lines.push({ label: `Extra ${supply.name}${extra > 1 ? ` x ${extra}` : ''}`, cents: supply.priceCents * extra });
+  }
+  // Each add-on id once (M34-F05), times its quantity. The volume tier never applies to extras.
+  for (const p of addOnsOf(sel)) {
+    const addOn = addOnById(cat, p.id);
+    if (addOn) lines.push({ label: `${addOn.name}${p.qty > 1 ? ` x ${p.qty}` : ''}`, cents: addOn.priceCents * p.qty });
   }
   return { cents: lines.reduce((n, l) => n + l.cents, 0), breakdown: lines, volumeDiscountPct: pct, supplySets };
 }
@@ -345,22 +506,24 @@ function candidates(cat: PricingCatalog, design: PricingDesign, field: ConfigFie
 }
 
 function tidy(cat: PricingCatalog, design: PricingDesign, sel: Selection): Selection {
-  // M34-F05: an add-on is charged once per line, however often its id is sent.
-  const out = { ...sel, addOnIds: [...new Set(sel.addOnIds)] };
+  // M34-F05: an add-on id is listed (and charged) once per line, however often it is sent; quantities live in addOns.
+  const picks = addOnsOf(sel);
+  const out = { ...sel, addOns: picks, addOnIds: picks.map((p) => p.id), extraSupplySets: sel.extraSupplySets ?? 0 };
   if (out.kitType !== 'full_kit') out.supplySet = null;
   else if (out.supplySet === null) {
     const sets = supplySetsFor(cat, design, out.mediumId);
     out.supplySet = ((sets.find((s) => s.stock > 0) ?? sets[0])?.setSize ?? 12) as 12 | 24;
   }
   if (out.kitType === 'download') {
-    out.addOnIds = [];
     out.copies = 1;
   }
   out.copies = Math.max(1, out.copies);
   return out;
 }
 
-const FIELD_NAMES: Record<ConfigField, string> = { kitType: 'Delivery', size: 'Size', medium: 'Medium', supplySet: 'Supply set', copies: 'Copies' };
+const FIELD_NAMES: Record<ConfigField, string> = { kitType: 'Delivery', size: 'Size', medium: 'Medium', supplySet: 'Supply set', copies: 'Copies', addOns: 'Extras', extraSupplySets: 'Extra supply sets' };
+/** Fields fixed by fixExtras after the main pass, never by moving size/medium/kit. */
+const EXTRA_FIELDS: ConfigField[] = ['addOns', 'extraSupplySets'];
 
 export function fieldValue(sel: Selection, field: ConfigField): string | null {
   switch (field) {
@@ -374,6 +537,10 @@ export function fieldValue(sel: Selection, field: ConfigField): string | null {
       return sel.supplySet === null ? null : String(sel.supplySet);
     case 'copies':
       return String(sel.copies);
+    case 'addOns':
+      return serialiseAddOns(addOnsOf(sel));
+    case 'extraSupplySets':
+      return String(sel.extraSupplySets ?? 0);
   }
 }
 
@@ -387,6 +554,10 @@ function valueLabel(cat: PricingCatalog, field: ConfigField, sel: Selection): st
       return KIT_LABELS[sel.kitType];
     case 'supplySet':
       return sel.supplySet ? `${sel.supplySet} colours` : 'none';
+    case 'addOns':
+      return addOnsOf(sel).map((p) => `${addOnById(cat, p.id)?.name ?? p.id}${p.qty > 1 ? ` x ${p.qty}` : ''}`).join(', ') || 'none';
+    case 'extraSupplySets':
+      return String(sel.extraSupplySets ?? 0);
     default:
       return String(sel.copies);
   }
@@ -406,7 +577,7 @@ export function normalizeSelection(
   const adjustments: QuoteAdjustment[] = [];
   const fallbackOrder: ConfigField[] = ['supplySet', 'medium', 'size', 'kitType', 'copies'];
   for (let guard = 0; guard < 12; guard++) {
-    const blocks = blocksFor(cat, design, sel);
+    const blocks = blocksFor(cat, design, sel).filter((b) => !EXTRA_FIELDS.includes(b.field));
     if (blocks.length === 0) break;
     // Fix the first block through a field the customer didn't just touch.
     const block = blocks.find((b) => b.field !== touched) ?? blocks[0];
@@ -427,7 +598,8 @@ export function normalizeSelection(
     });
     sel = next;
   }
-  return { selection: sel, adjustments };
+  const extras = fixExtras(cat, design, sel);
+  return { selection: extras.selection, adjustments: [...adjustments, ...extras.adjustments] };
 }
 
 /** purchase.md §1 defaults; copies default to 2 on Couples designs and 1 elsewhere (DECISIONS, copies). */
@@ -443,6 +615,8 @@ export function defaultSelection(cat: PricingCatalog, design: PricingDesign, par
     supplySet: partial.supplySet ?? null,
     copies: partial.copies ?? (design.audience === 'couples' ? 2 : 1),
     addOnIds: partial.addOnIds ?? [],
+    addOns: partial.addOns ?? [],
+    extraSupplySets: partial.extraSupplySets ?? 0,
   };
 }
 
@@ -457,7 +631,8 @@ function option(value: string, label: string, blocks: Block[], priceCents: numbe
 function withField(cat: PricingCatalog, design: PricingDesign, sel: Selection, patch: Partial<Selection>): Selection {
   const supplySet = patch.supplySet !== undefined ? patch.supplySet : patch.kitType === 'full_kit' && sel.kitType !== 'full_kit' ? null : sel.supplySet;
   const copies = patch.kitType && patch.kitType !== 'download' && sel.kitType === 'download' ? defaultSelection(cat, design).copies : (patch.copies ?? sel.copies);
-  return tidy(cat, design, { ...sel, ...patch, supplySet, copies });
+  // Extras follow (a frame swaps to the new size), so each option shows the price the customer would really pay.
+  return fixExtras(cat, design, tidy(cat, design, { ...sel, ...patch, supplySet, copies })).selection;
 }
 
 export function sizeHint(size: PricingSize | undefined): string | null {
@@ -495,12 +670,44 @@ export function buildQuote(cat: PricingCatalog, design: PricingDesign, input: Se
           return option(String(set.setSize), `${set.setSize} colours`, only(s, 'supplySet'), priceOf(s), delta > 0 ? `+${delta}` : set.name);
         })
       : [];
-  const addOnOptions =
-    sel.kitType === 'download'
-      ? []
-      : cat.supplies
-          .filter((s) => s.kind === 'add_on' && (design.audience !== 'kids' || s.kidsSafe))
-          .map((a) => option(a.id, a.name, a.stock <= 0 ? [{ field: 'copies', reasonCode: 'add_on_sold_out', reason: 'Sold out right now' }] : [], a.priceCents, a.sku));
+  const offered = addOnsOffered(cat, design, sel);
+  const picks = addOnsOf(sel);
+  const addOnOptions = offered.map((a) =>
+    option(a.id, a.name, a.stock <= 0 ? [{ field: 'addOns', reasonCode: 'add_on_sold_out', reason: EXTRA_SOLD_OUT_REASON }] : [], a.priceCents, a.sku),
+  );
+  const extraAddOns: AddOnQuoteOption[] = offered.map((a) => {
+    const qty = picks.find((p) => p.id === a.id)?.qty ?? 0;
+    const maxQty = addOnLimit(a, sel.copies);
+    const soldOut = a.stock <= 0;
+    return {
+      id: a.id,
+      sku: a.sku,
+      name: a.name,
+      group: a.fitsSizeId ? 'frame' : 'extra',
+      unitPriceCents: a.priceCents,
+      qty,
+      maxQty,
+      allowed: !soldOut,
+      reason: soldOut ? EXTRA_SOLD_OUT_REASON : null,
+      reasonCode: soldOut ? 'add_on_sold_out' : null,
+      lineCents: a.priceCents * qty,
+    };
+  });
+  const chosenSet = sel.kitType === 'full_kit' ? supplyFor(cat, design, sel.mediumId, sel.supplySet) : undefined;
+  const extraLimit = extraSetsLimit(cat, design, sel);
+  const extraSupplySet: ExtraSupplySetOption | null = chosenSet
+    ? {
+        supplyName: chosenSet.name,
+        setSize: chosenSet.setSize ?? 12,
+        unitPriceCents: chosenSet.priceCents,
+        count: sel.extraSupplySets ?? 0,
+        maxCount: extraLimit,
+        allowed: extraLimit > 0 || (sel.extraSupplySets ?? 0) > 0,
+        reason: extraLimit > 0 || (sel.extraSupplySets ?? 0) > 0 ? null : EXTRA_SOLD_OUT_REASON,
+        reasonCode: extraLimit > 0 || (sel.extraSupplySets ?? 0) > 0 ? null : 'extra_sets_sold_out',
+      }
+    : null;
+  const extrasCents = extraAddOns.reduce((n, a) => n + a.lineCents, 0) + (extraSupplySet ? extraSupplySet.unitPriceCents * extraSupplySet.count : 0);
 
   const medium = mediumById(cat, sel.mediumId);
   const printOn = medium ? (PRINT_ON[medium.code] ?? medium.surface) : 'good heavyweight paper';
@@ -527,6 +734,8 @@ export function buildQuote(cat: PricingCatalog, design: PricingDesign, input: Se
           'Printed colour guide',
           'One-page how-to card',
           ...(supply ? [`${supply.name}${price.supplySets > 1 ? ` x ${price.supplySets}` : ''}`] : []),
+          ...(supply && (sel.extraSupplySets ?? 0) > 0 ? [`Extra ${supply.name}${(sel.extraSupplySets ?? 0) > 1 ? ` x ${sel.extraSupplySets}` : ''}`] : []),
+          ...picks.map((p) => `${addOnById(cat, p.id)?.name ?? 'Extra'}${p.qty > 1 ? ` x ${p.qty}` : ''}`),
         ];
   const kitPrice = (k: KitType) => {
     const o = kitOptions.find((x) => x.value === k)!;
@@ -555,6 +764,7 @@ export function buildQuote(cat: PricingCatalog, design: PricingDesign, input: Se
     ...tierInfo(cat.settings, sel.kitType === 'download' ? 1 : sel.copies),
     supplySetCount: price.supplySets,
     customSurchargeCents: design.isCustom && sel.kitType !== 'download' ? cat.settings.customSurchargeCents : 0,
+    extras: { addOns: extraAddOns, extraSupplySet, extrasCents },
   };
 }
 

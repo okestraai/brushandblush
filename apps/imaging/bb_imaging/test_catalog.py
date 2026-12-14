@@ -67,6 +67,18 @@ class CleanAndCheckTest(unittest.TestCase):
         cleaned = unb64(out["cleanedB64"])
         self.assertEqual(set(np.unique(cleaned).tolist()), {0, 255})
 
+    def test_transparent_background_line_art_is_read_as_white_paper(self):
+        # GPT Image returns black lines on a transparent background; it must not read as a black page.
+        art = line_art()
+        rgba = np.zeros((H, W, 4), np.uint8)
+        rgba[..., 3] = np.where(art < 128, 255, 0)  # ink opaque black, paper fully transparent (RGB 0,0,0)
+        buf = io.BytesIO()
+        Image.fromarray(rgba, "RGBA").save(buf, format="PNG")
+        out = job("clean_lineart", imageB64=base64.b64encode(buf.getvalue()).decode())
+        self.assertTrue(out["passed"], out["reasons"])
+        check = job("quality_check", imageB64=out["cleanedB64"], phash=out["phash"], existingHashes=[])
+        self.assertNotIn("cluttered", check["reasons"])
+
     def test_ec_seed_02_shaded_and_coloured_art_are_rejected(self):
         shaded = line_art()
         shaded[200:700, 200:700] = 128
@@ -83,6 +95,28 @@ class CleanAndCheckTest(unittest.TestCase):
     def test_ec_gen_02_gaps_fail_the_closed_region_check(self):
         out = job("quality_check", imageB64=b64(line_art(gap=True)))
         self.assertIn("open_regions", out["reasons"])
+
+    def test_ec_gen_02_bridge_gaps_closes_near_touching_line_ends(self):
+        # Opt-in cleanup: small openings are drawn shut so the page is truly closed and passes the check.
+        out = job("clean_lineart", imageB64=b64(line_art(gap=True)), bridgeGaps=True)
+        self.assertGreater(out["bridgesAdded"], 0)
+        check = job("quality_check", imageB64=out["cleanedB64"])
+        self.assertNotIn("open_regions", check["reasons"])
+        # Off by default: the same art without the flag still fails.
+        plain = job("clean_lineart", imageB64=b64(line_art(gap=True)))
+        self.assertEqual(plain["bridgesAdded"], 0)
+        self.assertIn("open_regions", job("quality_check", imageB64=plain["cleanedB64"])["reasons"])
+
+    def test_ec_gen_02_bridge_gaps_leaves_real_gaps_open(self):
+        # A wide opening is a real gap, not a near-touch: it stays open and still fails.
+        img = np.full((H, W), 255, np.uint8)
+        cv2.rectangle(img, (40, 40), (W - 40, H - 40), 0, 6)
+        cv2.ellipse(img, (W // 2, H // 2), (200, 200), 0, 40, 360, 0, 6)  # 40-degree mouth, ~130 px wide
+        cv2.line(img, (40, 200), (W - 40, 200), 0, 6)
+        bridged = unb64(job("clean_lineart", imageB64=b64(img), bridgeGaps=True)["cleanedB64"])
+        plain = unb64(job("clean_lineart", imageB64=b64(img))["cleanedB64"])
+        count = lambda a: cv2.connectedComponents((a > 127).astype(np.uint8), connectivity=4)[0]
+        self.assertEqual(count(bridged), count(plain))  # the C shape was not closed into a separate region
 
     def test_blank_low_resolution_and_duplicates(self):
         blank = np.full((H, W), 255, np.uint8)
@@ -202,6 +236,89 @@ class PreviewTest(unittest.TestCase):
     def test_bad_payload_is_invalid(self):
         with self.assertRaises(InvalidJob):
             job("watermark_preview")
+
+
+
+def sliver_art() -> np.ndarray:
+    """Good art plus a 6 px sliver: colourable at 16x20, too narrow at 5x7 (see VectorGateTest)."""
+    img = line_art()
+    cv2.line(img, (300, 900), (600, 900), 0, 3)
+    cv2.line(img, (300, 909), (600, 909), 0, 3)
+    cv2.line(img, (300, 900), (300, 909), 0, 3)
+    cv2.line(img, (600, 900), (600, 909), 0, 3)
+    return img
+
+
+def square_svg(w: float, h: float, side: float) -> str:
+    """A frame plus one centred square of `side` source px: its region width is easy to predict."""
+    def rect(x0, y0, x1, y1):
+        pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+        p = Path(start=pts[0], closed=True)
+        for i in range(4):
+            a, b = pts[i], pts[(i + 1) % 4]
+            p.segments.append(((a[0] + (b[0] - a[0]) / 3, a[1] + (b[1] - a[1]) / 3), (a[0] + 2 * (b[0] - a[0]) / 3, a[1] + 2 * (b[1] - a[1]) / 3), b))
+        return p
+    cx, cy = w / 2, h / 2
+    art = VectorArt(width=w, height=h, paths=[rect(10, 10, w - 10, h - 10), rect(cx - side / 2, cy - side / 2, cx + side / 2, cy + side / 2)])
+    return to_svg(art, stroke_px=4)
+
+
+class CanvasSizeTest(unittest.TestCase):
+    """SIZE-1: every design must be sellable at every required canvas size, measured as it is printed."""
+
+    def test_size_1_required_size_that_is_not_colourable_fails_the_gate(self):
+        out = job("vector_trace", imageB64=b64(sliver_art()), sizes=SIZES, minRegionMm=1.5, requiredSizes=[s["code"] for s in SIZES])
+        self.assertFalse(out["passed"])
+        self.assertIn("size_not_colourable:5x7", out["reasons"])
+        self.assertTrue(all(s["required"] for s in out["sizes"]))
+
+    def test_size_1_only_listed_sizes_are_required(self):
+        # Intricate designs are never sold at 5x7 (compatibility rule), so the pipeline leaves it out.
+        out = job("vector_trace", imageB64=b64(sliver_art()), sizes=SIZES, minRegionMm=1.5, requiredSizes=["16x20"])
+        self.assertTrue(out["passed"], out["reasons"])
+        self.assertFalse({s["code"]: s["offered"] for s in out["sizes"]}["5x7"])
+
+    def test_size_1_without_required_sizes_any_one_size_is_enough(self):
+        out = job("vector_trace", imageB64=b64(sliver_art()), sizes=SIZES, minRegionMm=1.5)
+        self.assertTrue(out["passed"], out["reasons"])
+
+    def test_size_1_tiny_pockets_do_not_decide_a_size_but_slivers_do(self):
+        # A 4 px dot-like closed pocket (well under 4 mm2 printed at 5x7) must not remove 5x7 ...
+        img = line_art()
+        cv2.circle(img, (450, 300), 4, 0, 2)
+        out = job("vector_trace", imageB64=b64(img), sizes=SIZES, minRegionMm=1.5, requiredSizes=[s["code"] for s in SIZES])
+        self.assertTrue(out["passed"], out["reasons"])
+        # ... while a long sliver (large area, too narrow) still does.
+        out = job("vector_trace", imageB64=b64(sliver_art()), sizes=SIZES, minRegionMm=1.5, requiredSizes=["5x7"])
+        self.assertIn("size_not_colourable:5x7", out["reasons"])
+
+    def test_size_1_unknown_required_size_is_a_bad_job(self):
+        with self.assertRaises(InvalidJob):
+            job("vector_trace", imageB64=b64(line_art()), sizes=SIZES, requiredSizes=["18x24"])
+
+    def test_size_1_landscape_art_is_measured_on_a_turned_page_without_stretching(self):
+        # 1120 x 896 landscape art, 200 px square in the middle. On 5x7 turned to 7x5 the art fits by height
+        # (5 in minus the footer band), so the square prints 200 * (5 - 16/72) / 896 in wide.
+        svg = square_svg(1120.0, 896.0, 200.0)
+        art = catalog.parse_svg(svg)
+        mm = catalog.smallest_region_width_mm(art, 5, 7, 1.0)
+        expected = 200 * (5 - 16 / 72) / 896 * 25.4
+        self.assertAlmostEqual(mm, expected, delta=expected * 0.06)
+        # The old stretch-to-portrait measure squashed it to about 5/1120 per px across.
+        self.assertGreater(mm, 200 * 5 / 1120 * 25.4 * 1.1)  # old stretch-to-portrait measure: 22.7 mm
+
+    def test_size_1_landscape_master_and_print_raster_are_landscape_and_not_stretched(self):
+        svg = square_svg(1120.0, 896.0, 300.0)
+        m = job("render_master", svg=svg, sizes=SIZES[:1], png=True, dpi=100)["masters"][0]
+        self.assertIn('width="7in" height="5in"', m["svg"])
+        # stroke = 1 pt at the tighter axis: 896 units across 5 in
+        self.assertIn(f'stroke-width="{896 / 5 / 72:.2f}"'.rstrip("0"), m["svg"])
+        png = unb64(m["pngB64"])
+        self.assertEqual(png.shape[:2], (500, 700))
+        # the centre square stays square on paper
+        ink = png < 128
+        ys, xs = np.where(ink[100:400, 200:500])
+        self.assertAlmostEqual(xs.max() - xs.min(), ys.max() - ys.min(), delta=3)
 
 
 if __name__ == "__main__":

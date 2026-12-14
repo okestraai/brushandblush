@@ -1,6 +1,9 @@
 import { SETTINGS } from '@bb/contracts';
 import { COMPATIBILITY_RULES, MEDIUMS, SIZES, SUPPLIES } from '../../../../prisma/seed-data';
 import {
+  ADD_ON_MAX_QTY,
+  addOnsOf,
+  addOnsOffered,
   blocksFor,
   buildQuote,
   defaultSelection,
@@ -23,7 +26,7 @@ function seedCatalog(): PricingCatalog {
   return {
     sizes: SIZES.map((s) => ({ id: s.code, code: s.code, label: s.label, widthIn: s.widthIn, heightIn: s.heightIn, basePriceCents: s.basePriceCents, downloadPriceCents: s.downloadPriceCents, additionalCopyCents: s.additionalCopyCents, isDefault: s.isDefault, sortOrder: s.sortOrder })),
     mediums: MEDIUMS.map((m) => ({ id: m.code, ...m })),
-    supplies: SUPPLIES.map((s) => ({ id: s.sku, mediumId: s.medium, kind: s.kind, name: s.name, sku: s.sku, setSize: s.setSize, stock: s.stock, priceCents: s.priceCents, kidsSafe: s.kidsSafe })),
+    supplies: SUPPLIES.map((s) => ({ id: s.sku, mediumId: s.medium, kind: s.kind, name: s.name, sku: s.sku, setSize: s.setSize, stock: s.stock, priceCents: s.priceCents, kidsSafe: s.kidsSafe, fitsSizeId: s.fitsSize ?? null })),
     rules: COMPATIBILITY_RULES.map((r) => ({ sizeId: r.size, mediumId: r.medium, detailLevel: r.detailLevel, audience: r.audience, format: r.format, kitType: r.kitType, allowed: false, reasonCode: r.reasonCode, reason: r.reason })),
     settings: {
       customSurchargeCents: n('CUSTOM_SURCHARGE_CENTS'),
@@ -45,7 +48,7 @@ const kids: PricingDesign = { id: 'd-kids', audience: 'kids', detailLevel: 'simp
 const custom: PricingDesign = { ...couples, id: 'd-custom', isCustom: true };
 const intricate: PricingDesign = { ...couples, id: 'd-intricate', detailLevel: 'intricate' };
 
-const sel = (p: Partial<Selection>): Selection => ({ designId: 'd', sizeId: '8x10', mediumId: 'coloured_pencils', kitType: 'full_kit', supplySet: 12, copies: 1, addOnIds: [], ...p });
+const sel = (p: Partial<Selection>): Selection => ({ designId: 'd', sizeId: '8x10', mediumId: 'coloured_pencils', kitType: 'full_kit', supplySet: 12, copies: 1, addOnIds: [], addOns: [], extraSupplySets: 0, ...p });
 
 describe('docs/pricing.md worked examples (CFG-3, DIG-1, exact cents)', () => {
   const cat = seedCatalog();
@@ -181,5 +184,127 @@ describe('Group packs and tiers (CFG-7, CFG-5, CFG-6)', () => {
   it('CFG-5: sharing sets saves all but the dearest', () => {
     expect(supplySavingCents([900, 1500])).toBe(900);
     expect(supplySavingCents([900])).toBe(0);
+  });
+});
+
+describe('Supplies & extras in the order builder (CFG-2, CFG-3, CFG-4, CFG-6, FUL-5)', () => {
+  const cat = seedCatalog();
+  const ids = (list: Array<{ id: string }>) => list.map((x) => x.id);
+
+  it('CFG-4: a frame is offered only in the frame size that matches the print size', () => {
+    expect(ids(addOnsOffered(cat, couples, sel({ sizeId: '8x10' }))).filter((id) => id.startsWith('ADD-FRAME'))).toEqual(['ADD-FRAME-8X10']);
+    expect(ids(addOnsOffered(cat, couples, sel({ sizeId: '16x20' }))).filter((id) => id.startsWith('ADD-FRAME'))).toEqual(['ADD-FRAME-16X20']);
+    // No 5 x 7 frame in the catalogue: no frame at all.
+    expect(ids(addOnsOffered(cat, couples, sel({ sizeId: '5x7' }))).some((id) => id.startsWith('ADD-FRAME'))).toBe(false);
+    const q = buildQuote(cat, couples, sel({ sizeId: '11x14' }));
+    expect(q.extras.addOns.filter((a) => a.group === 'frame').map((a) => a.id)).toEqual(['ADD-FRAME-11X14']);
+    expect(q.options.addOns.map((o) => o.value)).not.toContain('ADD-FRAME-8X10');
+  });
+
+  it('CFG-4: downloads offer no extras and no extra supply sets; a download with extras is refused on write', () => {
+    const q = buildQuote(cat, couples, sel({ kitType: 'download', supplySet: null }));
+    expect(q.extras).toEqual({ addOns: [], extraSupplySet: null, extrasCents: 0 });
+    expect(blocksFor(cat, couples, sel({ kitType: 'download', supplySet: null, addOns: [{ id: 'ADD-APRON', qty: 1 }] })).map((b) => b.reasonCode)).toContain('add_on_download');
+    // Switching to download in the builder drops them and says so.
+    const n = normalizeSelection(cat, couples, sel({ kitType: 'download', supplySet: null, addOns: [{ id: 'ADD-APRON', qty: 1 }] }), 'kitType');
+    expect(n.selection.addOns).toEqual([]);
+    expect(n.adjustments.some((a) => a.field === 'addOns' && a.reasonCode === 'add_on_download')).toBe(true);
+  });
+
+  it('CFG-3: extras are priced per unit with quantities, never discounted by the volume tier (exact cents)', () => {
+    // 2 copies, pencils, Full kit (12) = 3700; + two 8 x 10 frames (2 x 1800) + an apron (1200) = 8500.
+    const s = sel({ copies: 2, addOns: [{ id: 'ADD-FRAME-8X10', qty: 2 }, { id: 'ADD-APRON', qty: 1 }] });
+    const price = linePrice(cat, couples, s);
+    expect(price.cents).toBe(8500);
+    expect(price.breakdown).toEqual(expect.arrayContaining([{ label: 'Frame, 8 x 10 x 2', cents: 3600 }, { label: 'Apron', cents: 1200 }]));
+    // 6 copies get 10% off prints only: the frames and the brush sets stay full price.
+    const six = sel({ copies: 6, addOns: [{ id: 'ADD-BRUSH', qty: 3 }] });
+    const plain = linePrice(cat, couples, sel({ copies: 6 })).cents;
+    expect(linePrice(cat, couples, six).cents - plain).toBe(3 * 600);
+    const q = buildQuote(cat, couples, s);
+    expect(q.totalCents).toBe(8500);
+    expect(q.extras.extrasCents).toBe(4800);
+    expect(q.extras.addOns.find((a) => a.id === 'ADD-FRAME-8X10')).toMatchObject({ qty: 2, maxQty: 2, unitPriceCents: 1800, lineCents: 3600, allowed: true });
+    expect(q.includes).toEqual(expect.arrayContaining(['Frame, 8 x 10 x 2', 'Apron']));
+  });
+
+  it('CFG-2: frames are one per copy; other extras at most ADD_ON_MAX_QTY; the builder clamps and explains', () => {
+    expect(blocksFor(cat, couples, sel({ copies: 1, addOns: [{ id: 'ADD-FRAME-8X10', qty: 2 }] })).map((b) => b.reasonCode)).toEqual(['add_on_qty_max']);
+    expect(blocksFor(cat, couples, sel({ addOns: [{ id: 'ADD-TABLE', qty: ADD_ON_MAX_QTY + 1 }] })).map((b) => b.reasonCode)).toEqual(['add_on_qty_max']);
+    const n = normalizeSelection(cat, couples, sel({ copies: 3, addOns: [{ id: 'ADD-FRAME-8X10', qty: 3 }] }));
+    const fewer = normalizeSelection(cat, couples, { ...n.selection, copies: 1 }, 'copies');
+    expect(fewer.selection.addOns).toEqual([{ id: 'ADD-FRAME-8X10', qty: 1 }]);
+    expect(fewer.adjustments.find((a) => a.field === 'addOns')?.message).toMatch(/one per copy/);
+  });
+
+  it('CFG-2: changing the size swaps the frame to the one that fits, or removes it when none does', () => {
+    const at8 = sel({ sizeId: '8x10', addOns: [{ id: 'ADD-FRAME-8X10', qty: 1 }, { id: 'ADD-APRON', qty: 1 }] });
+    const to11 = normalizeSelection(cat, couples, { ...at8, sizeId: '11x14' }, 'size');
+    expect(to11.selection.addOns).toEqual([{ id: 'ADD-FRAME-11X14', qty: 1 }, { id: 'ADD-APRON', qty: 1 }]);
+    expect(to11.adjustments.find((a) => a.field === 'addOns')).toMatchObject({ from: 'ADD-FRAME-8X10', to: 'ADD-FRAME-11X14', reasonCode: 'frame_size_mismatch' });
+    const to5 = normalizeSelection(cat, couples, { ...at8, sizeId: '5x7' }, 'size');
+    expect(to5.selection.addOns).toEqual([{ id: 'ADD-APRON', qty: 1 }]);
+    expect(to5.adjustments.find((a) => a.field === 'addOns')?.message).toMatch(/None fits 5 x 7/);
+    // A frame that doesn't fit is refused on write (the cart never trusts the browser).
+    expect(blocksFor(cat, couples, { ...at8, sizeId: '11x14' }).map((b) => b.reasonCode)).toContain('frame_size_mismatch');
+    // The size cards are priced with the swapped frame (11 x 14 frame, not the 8 x 10 one).
+    const q = buildQuote(cat, couples, at8);
+    const s11 = q.options.size.find((o) => o.value === '11x14')!;
+    expect(s11.priceCents).toBe(linePrice(cat, couples, to11.selection).cents);
+  });
+
+  it('CFG-6: kids designs only see kids-safe extras, and a non-kids-safe extra is refused for them', () => {
+    const withKnife: PricingCatalog = {
+      ...cat,
+      supplies: [...cat.supplies, { id: 'ADD-KNIFE', mediumId: null, kind: 'add_on', name: 'Palette knife set', sku: 'ADD-KNIFE', setSize: null, stock: 50, priceCents: 700, kidsSafe: false, fitsSizeId: null }],
+    };
+    expect(ids(addOnsOffered(withKnife, kids, sel({ mediumId: 'crayons' })))).not.toContain('ADD-KNIFE');
+    expect(ids(addOnsOffered(withKnife, couples, sel({})))).toContain('ADD-KNIFE');
+    expect(buildQuote(withKnife, kids, sel({ mediumId: 'crayons' })).extras.addOns.every((a) => a.id !== 'ADD-KNIFE')).toBe(true);
+    expect(blocksFor(withKnife, kids, sel({ mediumId: 'crayons', addOns: [{ id: 'ADD-KNIFE', qty: 1 }] })).map((b) => b.reasonCode)).toContain('add_on_not_kids_safe');
+    const n = normalizeSelection(withKnife, kids, sel({ mediumId: 'crayons', addOns: [{ id: 'ADD-KNIFE', qty: 1 }] }));
+    expect(n.selection.addOns).toEqual([]);
+  });
+
+  it('FUL-5: a sold-out extra is shown disabled with a reason; more than in stock is refused or clamped', () => {
+    const low: PricingCatalog = { ...cat, supplies: cat.supplies.map((x) => (x.id === 'ADD-APRON' ? { ...x, stock: 0 } : x.id === 'ADD-BRUSH' ? { ...x, stock: 2 } : x)) };
+    const q = buildQuote(low, couples, sel({}));
+    expect(q.extras.addOns.find((a) => a.id === 'ADD-APRON')).toMatchObject({ allowed: false, reason: 'Sold out right now', reasonCode: 'add_on_sold_out', maxQty: 0 });
+    expect(q.extras.addOns.find((a) => a.id === 'ADD-BRUSH')).toMatchObject({ allowed: true, maxQty: 2 });
+    expect(blocksFor(low, couples, sel({ addOns: [{ id: 'ADD-APRON', qty: 1 }] })).map((b) => b.reasonCode)).toEqual(['add_on_sold_out']);
+    expect(blocksFor(low, couples, sel({ addOns: [{ id: 'ADD-BRUSH', qty: 3 }] }))[0]).toMatchObject({ reasonCode: 'add_on_sold_out', reason: 'Extra brush set: only 2 left' });
+    const n = normalizeSelection(low, couples, sel({ addOns: [{ id: 'ADD-BRUSH', qty: 3 }, { id: 'ADD-APRON', qty: 1 }] }));
+    expect(n.selection.addOns).toEqual([{ id: 'ADD-BRUSH', qty: 2 }]);
+    expect(blocksFor(cat, couples, sel({ addOns: [{ id: 'NOT-A-THING', qty: 1 }] })).map((b) => b.reasonCode)).toEqual(['add_on_unknown']);
+  });
+
+  it('CFG-5: extra supply sets (Full kit only) are priced per set, limited by stock, and upgrade 12 -> 24 is the supply set option', () => {
+    // 2 copies, pencils, Full kit (12) = 3700 with one included set; one extra set +900.
+    const s = sel({ copies: 2, extraSupplySets: 1 });
+    expect(linePrice(cat, couples, s).cents).toBe(4600);
+    expect(linePrice(cat, couples, s).breakdown).toContainEqual({ label: 'Extra Coloured pencil set (12) + sharpener', cents: 900 });
+    const q = buildQuote(cat, couples, s);
+    expect(q.extras.extraSupplySet).toMatchObject({ setSize: 12, unitPriceCents: 900, count: 1, maxCount: 10, allowed: true });
+    // Upgrade to 24 colours: the extra set follows the chosen set size.
+    expect(linePrice(cat, couples, { ...s, supplySet: 24 }).cents).toBe(3700 - 900 + 1500 + 1500);
+    expect(q.options.supplySet.map((o) => o.value)).toEqual(['12', '24']);
+    // Not on Outline only.
+    expect(blocksFor(cat, couples, sel({ kitType: 'outline_only', supplySet: null, extraSupplySets: 1 })).map((b) => b.reasonCode)).toEqual(['extra_sets_full_kit_only']);
+    expect(buildQuote(cat, couples, sel({ kitType: 'outline_only', supplySet: null })).extras.extraSupplySet).toBeNull();
+    // Stock: 3 pencil sets, 2 copies use 1, so at most 2 extra.
+    const tight: PricingCatalog = { ...cat, supplies: cat.supplies.map((x) => (x.id === 'PEN-12' ? { ...x, stock: 3 } : x)) };
+    expect(buildQuote(tight, couples, sel({ copies: 2 })).extras.extraSupplySet?.maxCount).toBe(2);
+    expect(blocksFor(tight, couples, sel({ copies: 2, extraSupplySets: 3 })).map((b) => b.reasonCode)).toEqual(['extra_sets_sold_out']);
+    expect(normalizeSelection(tight, couples, sel({ copies: 2, extraSupplySets: 3 })).selection.extraSupplySets).toBe(2);
+  });
+
+  it('M34-F05: legacy addOnIds and addOns merge; an id is charged once per line with its quantity', () => {
+    expect(addOnsOf({ addOns: [{ id: 'ADD-APRON', qty: 3 }], addOnIds: ['ADD-APRON', 'ADD-TABLE', 'ADD-TABLE'] })).toEqual([
+      { id: 'ADD-APRON', qty: 3 },
+      { id: 'ADD-TABLE', qty: 1 },
+    ]);
+    const q = buildQuote(cat, couples, sel({ addOns: [{ id: 'ADD-APRON', qty: 2 }, { id: 'ADD-APRON', qty: 5 }] }));
+    expect(q.selection.addOns).toEqual([{ id: 'ADD-APRON', qty: 2 }]);
+    expect(q.selection.addOnIds).toEqual(['ADD-APRON']);
   });
 });

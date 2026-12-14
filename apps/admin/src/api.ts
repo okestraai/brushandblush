@@ -7,6 +7,7 @@ import {
   TotpSetupResponse,
   type AdminArea,
   type AdminDesignRow,
+  type AdminPrintPackage,
   type AuditRow,
   type BulkApproveResponse,
   type BulkSampleResponse,
@@ -141,6 +142,33 @@ export interface AdminOrderDetail {
 export const orders = (q: { q?: string; status?: string; page?: number }) => apiGet<Page<AdminOrderRow>>(`/api/admin/orders${qs(q)}`);
 export const order = (number: string) => apiGet<AdminOrderDetail>(`/api/admin/orders/${encodeURIComponent(number)}`);
 export const orderAction = (number: string, action: 'notes' | 'hold' | 'release' | 'refund' | 'reprint', body: unknown) => apiPost(`/api/admin/orders/${encodeURIComponent(number)}/${action}`, body);
+
+// ── ADM-7 print package (print file at canvas size, colour guide, packing slip, ZIP) ──
+export type { AdminPrintPackage };
+export const printPackage = (number: string) => apiGet<AdminPrintPackage>(`/api/admin/orders/${encodeURIComponent(number)}/package`);
+export const renderItemFiles = (number: string, itemId: string) => apiPost<{ queued: true }>(`/api/admin/orders/${encodeURIComponent(number)}/items/${encodeURIComponent(itemId)}/render`);
+
+/**
+ * Downloads a staff-only file (cookie auth) and saves it under the server's filename. Fetching first (instead of a
+ * plain link) turns "not ready yet" into an ApiError the screen can show, rather than a JSON page.
+ */
+export async function downloadFile(href: string): Promise<string> {
+  const res = await fetch(href, { credentials: 'include' });
+  if (!res.ok) {
+    const e = (await res.json().catch(() => ({}))) as { code?: string; message?: string };
+    throw new ApiError(res.status, e.code ?? 'error', e.message ?? `${res.status} ${res.statusText}`);
+  }
+  const name = /filename="([^"]+)"/.exec(res.headers.get('content-disposition') ?? '')?.[1] ?? href.split('/').pop() ?? 'download';
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30_000);
+  return name;
+}
 
 // ── settings (owner) ──
 export interface SettingView {

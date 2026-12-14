@@ -1,5 +1,7 @@
 import { AlertCircle, CheckCircle2, X } from 'lucide-react';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { motionPresets } from '../motion';
 import { cn } from '../utils/cn';
 
 // The toast is ink-coloured, so its focus ring uses the page background colour for >= 3:1 contrast.
@@ -68,17 +70,23 @@ export function ToastProvider({ children, max = 3, mobileBottomOffset = '5rem' }
 
   return (
     <ToastCtx.Provider value={api}>
+      <MotionConfig reducedMotion="user">
       {children}
       <div role="status" aria-live="polite" className={region} style={{ bottom: `calc(${mobileBottomOffset} + env(safe-area-inset-bottom))` }}>
-        {polite.map((t) => (
-          <Toast key={t.id} {...t} onDismiss={() => dismiss(t.id)} />
-        ))}
+        <AnimatePresence initial={false}>
+          {polite.map((t) => (
+            <Toast key={t.id} {...t} onDismiss={() => dismiss(t.id)} />
+          ))}
+        </AnimatePresence>
       </div>
       <div role="alert" aria-live="assertive" className={region} style={{ bottom: `calc(${mobileBottomOffset} + env(safe-area-inset-bottom))` }}>
-        {assertive.map((t) => (
-          <Toast key={t.id} {...t} onDismiss={() => dismiss(t.id)} />
-        ))}
+        <AnimatePresence initial={false}>
+          {assertive.map((t) => (
+            <Toast key={t.id} {...t} onDismiss={() => dismiss(t.id)} />
+          ))}
+        </AnimatePresence>
       </div>
+      </MotionConfig>
     </ToastCtx.Provider>
   );
 }
@@ -101,19 +109,25 @@ export function Toast({ title, description, tone = 'neutral', action, durationMs
   }, [paused, duration]);
 
   const Icon = tone === 'error' ? AlertCircle : tone === 'success' ? CheckCircle2 : null;
+  const p = motionPresets.toast;
 
   return (
-    <div
-      className="pointer-events-auto flex w-full max-w-sm animate-toast-in items-start gap-3 rounded-card bg-ink p-3 pr-2 text-bg shadow-raised motion-reduce:animate-none"
+    <motion.div
+      layout
+      initial={p.initial}
+      animate={p.animate}
+      exit={p.exit}
+      transition={p.transition}
+      className="pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-card bg-ink py-3.5 pl-4 pr-2 text-bg shadow-e4 ring-1 ring-inset ring-on-dusk/10"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      {Icon && <Icon aria-hidden className="mt-0.5 h-5 w-5 shrink-0" />}
+      {Icon && <Icon aria-hidden className={cn('mt-0.5 h-5 w-5 shrink-0', tone === 'success' ? 'text-sage-300' : 'text-rose-300')} />}
       <div className="min-w-0 flex-1">
         <p className="text-small font-medium">{title}</p>
-        {description && <p className="text-small opacity-90">{description}</p>}
+        {description && <p className="text-small text-on-dusk-muted">{description}</p>}
       </div>
       {action && (
         <button
@@ -122,7 +136,7 @@ export function Toast({ title, description, tone = 'neutral', action, durationMs
             action.onClick();
             onDismiss();
           }}
-          className={cn('min-h-[36px] rounded-control px-2 text-small font-bold underline underline-offset-2', toastFocus)}
+          className={cn('min-h-[36px] rounded-control px-2.5 text-small font-semibold text-gold-on-dusk underline decoration-gold-on-dusk/50 underline-offset-4 hover:decoration-gold-on-dusk', toastFocus)}
         >
           {action.label}
         </button>
@@ -131,10 +145,10 @@ export function Toast({ title, description, tone = 'neutral', action, durationMs
         type="button"
         aria-label="Dismiss"
         onClick={onDismiss}
-        className={cn('inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full', toastFocus)}
+        className={cn('inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-fast hover:bg-on-dusk/10', toastFocus)}
       >
         <X aria-hidden className="h-4 w-4" />
       </button>
-    </div>
+    </motion.div>
   );
 }

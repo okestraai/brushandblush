@@ -29,6 +29,7 @@
     "db:down-migration": "node scripts/bin.cjs tsx prisma/scripts/down.ts",
     "test": "node scripts/bin.cjs vitest run",
     "pipeline": "node scripts/bin.cjs tsx --tsconfig pipeline/tsconfig.json pipeline/src/cli.ts",
+    "sample-art": "node scripts/bin.cjs tsx --tsconfig pipeline/tsconfig.json pipeline/scripts/sample-art.ts",
     "test:watch": "node scripts/bin.cjs vitest"
   },
   "devDependencies": {

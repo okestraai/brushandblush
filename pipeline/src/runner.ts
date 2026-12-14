@@ -138,6 +138,23 @@ interface Evaluation {
   reasons: string[];
 }
 
+/** A compatibility rule that blocks a size outright for a detail level and/or audience (no medium, format or kit type). */
+export interface SizeBlock {
+  sizeCode: string;
+  detailLevel: string | null;
+  audience: string | null;
+}
+
+/**
+ * SIZE-1 (DECISIONS 2026-12-13): a catalog design must be colourable at every size it can be sold at, i.e. every
+ * active size except those a compatibility rule always blocks for its detail level and audience (intricate starts
+ * at 8x10). A candidate that misses one is rejected like any other quality failure and the row retries.
+ */
+export function requiredSizeCodes(sizes: SizeSpec[], blocks: SizeBlock[], detailLevel: string, audience: string): string[] {
+  const blocked = new Set(blocks.filter((b) => (b.detailLevel === null || b.detailLevel === detailLevel) && (b.audience === null || b.audience === audience)).map((b) => b.sizeCode));
+  return sizes.map((s) => s.code).filter((c) => !blocked.has(c));
+}
+
 async function execute(deps: RunnerDeps, state: RunState): Promise<RunState> {
   const log = deps.log ?? (() => undefined);
   const llmStart = deps.llm.totals().costMicros;
@@ -150,6 +167,9 @@ async function execute(deps: RunnerDeps, state: RunState): Promise<RunState> {
     heightIn: Number(s.heightIn),
     linePt: (LINE_WEIGHT_SETTING_BY_SIZE[s.code] ? Number(deps.settings.get(LINE_WEIGHT_SETTING_BY_SIZE[s.code] as SettingKey)) : 150) / 100,
   }));
+  const sizeBlocks: SizeBlock[] = (
+    await deps.prisma.compatibilityRule.findMany({ where: { allowed: false, sizeId: { not: null }, mediumId: null, format: null, kitType: null }, include: { size: true } })
+  ).map((r) => ({ sizeCode: r.size!.code, detailLevel: r.detailLevel, audience: r.audience }));
   const ctxCache = new Map<string, { col: MatrixCollection; collectionId: string; categoryId: string; hashes: Array<{ id: string; hash: string }> }>();
   const ctx = async (row: RowState) => {
     const k = `${row.collection}/${row.category}`;
@@ -200,7 +220,7 @@ async function execute(deps: RunnerDeps, state: RunState): Promise<RunState> {
       }
       row.attempts++;
       try {
-        await processRow(deps, state, row, c, sizes);
+        await processRow(deps, state, row, c, sizes, sizeBlocks);
         consecutiveFailures = 0;
       } catch (e) {
         if (e instanceof LlmError && e.code === 'cost_cap') {
@@ -235,12 +255,12 @@ async function execute(deps: RunnerDeps, state: RunState): Promise<RunState> {
   return state;
 }
 
-async function evaluate(deps: RunnerDeps, img: PipelineImage, hashes: Array<{ id: string; hash: string }>, sizes: SizeSpec[], minRegionMm: number, title: string): Promise<Evaluation> {
+async function evaluate(deps: RunnerDeps, img: PipelineImage, hashes: Array<{ id: string; hash: string }>, sizes: SizeSpec[], requiredSizes: string[], minRegionMm: number, title: string): Promise<Evaluation> {
   const clean = await deps.imaging.clean(img.bytes.toString('base64'));
   if (!clean.passed) return { image: img, clean, passed: false, reasons: clean.reasons };
   const check = await deps.imaging.check(clean.cleanedB64, { phash: clean.phash, existingHashes: hashes });
   if (!check.passed) return { image: img, clean, check, passed: false, reasons: check.reasons };
-  const trace = await deps.imaging.trace(clean.cleanedB64, { sizes, minRegionMm, title });
+  const trace = await deps.imaging.trace(clean.cleanedB64, { sizes, requiredSizes, minRegionMm, title });
   return { image: img, clean, check, trace, passed: trace.passed, reasons: trace.reasons };
 }
 
@@ -250,12 +270,14 @@ async function processRow(
   row: RowState,
   c: { col: MatrixCollection; collectionId: string; categoryId: string; hashes: Array<{ id: string; hash: string }> },
   sizes: SizeSpec[],
+  sizeBlocks: SizeBlock[] = [],
 ): Promise<void> {
   const scenes = state.scenes[`${row.collection}/${row.category}`];
   const scene = scenes[row.sceneIndex % scenes.length];
   const kids = c.col.audience === 'kids';
   const minRegionMm = (kids ? deps.settings.get('MIN_REGION_KIDS_TENTHS_MM') : deps.settings.get('MIN_REGION_TENTHS_MM')) / 10;
   const dims = GENERATION_PX[row.combo.orientation];
+  const requiredSizes = requiredSizeCodes(sizes, sizeBlocks, row.combo.detailLevel, c.col.audience);
   const seed = parseInt(createHash('sha256').update(`${state.runId}|${row.key}`).digest('hex').slice(0, 6), 16);
   row.candidates = [];
   const vars = {
@@ -289,7 +311,7 @@ async function processRow(
         {
           terms: c.col.requiredTerms,
           gate: async (img) => {
-            const ev = await evaluate(deps, img, c.hashes, sizes, minRegionMm, scene);
+            const ev = await evaluate(deps, img, c.hashes, sizes, requiredSizes, minRegionMm, scene);
             evals.push(ev);
             row.candidates!.push({ provider: img.provider, model: img.model, passed: ev.passed, reasons: ev.reasons });
             return ev.passed ? null : ev.reasons.join(',');

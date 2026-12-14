@@ -41,7 +41,7 @@ export interface TraceResult {
   vectorGapLeaks: number;
   paths: number;
   segments: number;
-  sizes: Array<{ code: string; linePt: number; smallestRegionMm: number; offered: boolean }>;
+  sizes: Array<{ code: string; linePt: number; smallestRegionMm: number; narrowShare?: number; offered: boolean; required?: boolean }>;
   svg: string;
 }
 export interface MasterResult {
@@ -54,9 +54,11 @@ export interface PreviewResult {
 }
 
 export interface ImagingClient {
-  clean(imageB64: string): Promise<CleanResult>;
+  /** `bridgeGaps`: draw the small bridges between near-touching line ends (EC-GEN-02); off by default. */
+  clean(imageB64: string, opts?: { bridgeGaps?: boolean | number }): Promise<CleanResult>;
   check(cleanedB64: string, params: { phash: string; existingHashes: Array<{ id: string; hash: string }> }): Promise<CheckResult>;
-  trace(cleanedB64: string, params: { sizes: SizeSpec[]; minRegionMm: number; title: string }): Promise<TraceResult>;
+  /** SIZE-1: `requiredSizes` = size codes the design must be colourable at; any miss fails the trace. */
+  trace(cleanedB64: string, params: { sizes: SizeSpec[]; requiredSizes?: string[]; minRegionMm: number; title: string }): Promise<TraceResult>;
   masters(svg: string, sizes: SizeSpec[], strokeColour?: string): Promise<MasterResult>;
   preview(svg: string, opts?: { longSidePx?: number; watermarkText?: string }): Promise<PreviewResult>;
   coloured(svg: string, opts: { palette: string[]; imageB64?: string; longSidePx?: number; watermarkText?: string }): Promise<PreviewResult>;
@@ -87,13 +89,13 @@ export class QueueImagingClient implements ImagingClient {
     return (typeof result === 'string' ? JSON.parse(result) : result) as T;
   }
 
-  clean(imageB64: string) {
-    return this.run<CleanResult>('clean_lineart', { imageB64 });
+  clean(imageB64: string, opts: { bridgeGaps?: boolean | number } = {}) {
+    return this.run<CleanResult>('clean_lineart', { imageB64, ...(opts.bridgeGaps ? { bridgeGaps: opts.bridgeGaps } : {}) });
   }
   check(cleanedB64: string, params: { phash: string; existingHashes: Array<{ id: string; hash: string }> }) {
     return this.run<CheckResult>('quality_check', { imageB64: cleanedB64, ...params });
   }
-  trace(cleanedB64: string, params: { sizes: SizeSpec[]; minRegionMm: number; title: string }) {
+  trace(cleanedB64: string, params: { sizes: SizeSpec[]; requiredSizes?: string[]; minRegionMm: number; title: string }) {
     return this.run<TraceResult>('vector_trace', { imageB64: cleanedB64, ...params });
   }
   masters(svg: string, sizes: SizeSpec[], strokeColour?: string) {

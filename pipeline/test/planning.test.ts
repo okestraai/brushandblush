@@ -3,20 +3,34 @@ import { Blocklist } from '../src/blocklist';
 import { parseArgs } from '../src/cli';
 import { BlockedError, expandScenes, writeMetadata } from '../src/llm-steps';
 import { combosFor, loadMatrix, planCategory, spread } from '../src/matrix';
-import { RunRefusedError, statusFor } from '../src/runner';
+import { requiredSizeCodes, RunRefusedError, statusFor } from '../src/runner';
 import { renderTemplate, TemplateStore } from '../src/templates';
 
 /** SEED-1, SEED-3, SEED-6, SEED-9: the pure parts of the seeding pipeline. */
+describe('required print sizes (SIZE-1)', () => {
+  const sizes = ['5x7', '8x10', '11x14', '16x20'].map((code) => ({ code, widthIn: 1, heightIn: 1, linePt: 1.5 }));
+  const blocks = [
+    { sizeCode: '5x7', detailLevel: 'intricate', audience: null },
+    { sizeCode: '16x20', detailLevel: null, audience: 'kids' },
+  ];
+  it('SIZE-1 every active size is required unless a rule blocks it for the detail level or audience', () => {
+    expect(requiredSizeCodes(sizes, blocks, 'simple', 'couples')).toEqual(['5x7', '8x10', '11x14', '16x20']);
+    expect(requiredSizeCodes(sizes, blocks, 'intricate', 'couples')).toEqual(['8x10', '11x14', '16x20']);
+    expect(requiredSizeCodes(sizes, blocks, 'medium', 'kids')).toEqual(['5x7', '8x10', '11x14']);
+    expect(requiredSizeCodes(sizes, [], 'intricate', 'kids')).toHaveLength(4);
+  });
+});
+
 describe('brief matrix and planning (SEED-1, SEED-3)', () => {
   const matrix = loadMatrix();
 
-  it('SEED-1 matrix covers the launch target: Couples 10 x 150, Kids 9 x 100 (2,400 designs)', () => {
+  it('SEED-1 matrix covers the launch target: Couples 11 x 150 (incl. paint-night-scenery), Kids 9 x 100 (2,550 designs)', () => {
     const couples = matrix.collections.find((c) => c.slug === 'couples')!;
     const kids = matrix.collections.find((c) => c.slug === 'kids')!;
-    expect(couples.categories).toHaveLength(10);
+    expect(couples.categories).toHaveLength(11);
     expect(kids.categories).toHaveLength(9);
     const total = matrix.collections.reduce((n, c) => n + c.categories.reduce((m, cat) => m + (cat.target ?? c.targetPerCategory), 0), 0);
-    expect(total).toBe(2400);
+    expect(total).toBe(2550);
     // Intimate is out of the MVP: no adult collection or rating in the brief.
     expect(matrix.collections.every((c) => ['general', 'kids'].includes(c.rating))).toBe(true);
     expect(kids.requiredTerms.kidsContent).toBe(true);

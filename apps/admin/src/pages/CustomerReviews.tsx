@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { AuthUser, ReviewModerationItem } from '@bb/contracts';
-import { Badge, Button, EmptyState, StarRating, useToast } from '@bb/ui';
+import { AlertTriangle, BadgeCheck, Check, Eye, MessageSquareQuote, X } from 'lucide-react';
+import { Badge, Button, EmptyState, RichSelect, StarRating, cn, useToast } from '@bb/ui';
 import { ApiError, decideReview, reviewModeration } from '../api';
 import { shortDateTime } from '../lib/format';
+import { PageHeader, PageSkeleton, TableCard, checkboxClass } from '../ui/kit';
 
 const REJECT_REASONS = ['Not about the product', 'Offensive or abusive', 'Personal information', 'Spam or advertising', 'Photo not allowed'];
 
@@ -34,7 +36,7 @@ export function CustomerReviewsPage({ user, onChanged }: { user: AuthUser; onCha
   const decide = async (r: ReviewModerationItem, decision: 'approve' | 'reject') => {
     try {
       await decideReview(r.id, decision, decision === 'reject' ? reason[r.id] ?? REJECT_REASONS[0] : undefined);
-      toast.show({ title: `${decision === 'approve' ? 'Approved' : 'Rejected'} the review. Logged.` });
+      toast.show({ title: `${decision === 'approve' ? 'Approved' : 'Rejected'} the review. Logged.`, tone: 'success' });
       onChanged();
       load();
     } catch (e) {
@@ -53,61 +55,105 @@ export function CustomerReviewsPage({ user, onChanged }: { user: AuthUser; onCha
         /* counted below */
       }
     }
-    toast.show({ title: `Approved ${ok} of ${list.length}. Logged.` });
+    toast.show({ title: `Approved ${ok} of ${list.length}. Logged.`, tone: 'success' });
     onChanged();
     load();
   };
 
-  if (error) return <EmptyState tone="error" title="Reviews didn't load." action={<Button size="sm" onClick={load}>Try again</Button>} />;
-  if (!items) return <p className="text-ink-muted">Loading…</p>;
+  if (error)
+    return (
+      <TableCard>
+        <EmptyState tone="error" icon={<AlertTriangle />} title="Reviews didn't load." action={<Button size="sm" onClick={load}>Try again</Button>} />
+      </TableCard>
+    );
+  if (!items) return <PageSkeleton label="Loading reviews" />;
   return (
-    <section>
-      <h1 className="font-display text-2xl mb-1">Customer reviews</h1>
-      <p className="text-sm text-ink-muted mb-3">Pending reviews, oldest first. {user.role === 'moderator' ? 'Photos are hidden until you show them (logged).' : 'Only moderators can see review photos.'}</p>
-      {items.length === 0 && <EmptyState title="No reviews waiting." />}
-      {picked.size > 0 && (
-        <Button size="sm" className="mb-2" onClick={() => void bulkApprove()}>
-          Approve selected ({picked.size})
-        </Button>
+    <section className="space-y-6">
+      <PageHeader
+        title={
+          <>
+            Customer reviews
+            <Badge casing="text" className="font-body tabular-nums">
+              {items.length} pending
+            </Badge>
+          </>
+        }
+        description={`Pending reviews, oldest first. ${user.role === 'moderator' ? 'Photos are hidden until you show them (logged).' : 'Only moderators can see review photos.'}`}
+        actions={
+          picked.size > 0 && (
+            <Button size="sm" leadingIcon={<Check />} onClick={() => void bulkApprove()}>
+              Approve selected ({picked.size})
+            </Button>
+          )
+        }
+      />
+      {items.length === 0 && (
+        <TableCard>
+          <EmptyState icon={<MessageSquareQuote />} title="No reviews waiting." description="New reviews land here before they show on the store." />
+        </TableCard>
       )}
-      <ul className="space-y-2">
+      <ul className="space-y-3">
         {[...items].reverse().map((r) => {
+          const isPicked = picked.has(r.id);
           return (
-            <li key={r.id} className="bg-surface border border-line rounded-xl p-3 text-sm">
-              <div className="flex items-start gap-3">
-                {textOnly(r) && <input type="checkbox" aria-label="Select for bulk approve" checked={picked.has(r.id)} onChange={(e) => setPicked((p) => { const n = new Set(p); if (e.target.checked) n.add(r.id); else n.delete(r.id); return n; })} />}
-                <div className="flex-1">
-                  <p className="flex items-center gap-2">
-                    <StarRating value={r.rating} size="sm" /> <b>{r.title ?? 'No title'}</b> {r.verifiedPurchase && <Badge tone="success">Verified purchase</Badge>}
-                  </p>
-                  <p className="line-clamp-3 mt-1">{r.body}</p>
-                  <p className="text-xs text-ink-muted mt-1">
-                    {r.authorName} · {shortDateTime(r.createdAt)} · on <b>{r.designTitle}</b> · {r.photoUrls.length} photo(s)
-                    {r.signals ? ' · photo scan flagged' : ''}
+            <li key={r.id} className={cn('rounded-card border bg-surface shadow-e1 transition-colors', isPicked ? 'border-primary/40 bg-primary-soft/30' : 'border-line/80')}>
+              <div className="flex items-start gap-4 p-5">
+                <div className="w-5 pt-0.5">
+                  {textOnly(r) && (
+                    <input
+                      type="checkbox"
+                      className={checkboxClass}
+                      aria-label="Select for bulk approve"
+                      checked={isPicked}
+                      onChange={(e) =>
+                        setPicked((p) => {
+                          const n = new Set(p);
+                          if (e.target.checked) n.add(r.id);
+                          else n.delete(r.id);
+                          return n;
+                        })
+                      }
+                    />
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <StarRating value={r.rating} size="sm" />
+                    <h2 className="font-display text-[1.0625rem] font-normal text-ink">{r.title ?? 'No title'}</h2>
+                    {r.verifiedPurchase && (
+                      <Badge casing="text" tone="success" icon={<BadgeCheck />}>
+                        Verified purchase
+                      </Badge>
+                    )}
+                    {Boolean(r.signals) && (
+                      <Badge casing="text" tone="warning" icon={<AlertTriangle />}>
+                        Photo scan flagged
+                      </Badge>
+                    )}
+                  </div>
+                  <p className="mt-2 line-clamp-3 max-w-reading text-small text-ink">{r.body}</p>
+                  <p className="mt-2 text-micro text-ink-muted">
+                    {r.authorName} · {shortDateTime(r.createdAt)} · on <span className="font-medium text-ink">{r.designTitle}</span> · {r.photoUrls.length} photo(s)
                   </p>
                   {r.photoUrls.length > 0 &&
                     (shown.has(r.id) ? (
-                      <div className="flex gap-2 mt-2">
+                      <div className="mt-3 flex gap-2">
                         {r.photoUrls.map((u) => (
-                          <img key={u} src={u} alt="Customer photo" draggable={false} className="h-24 rounded object-cover" />
+                          <img key={u} src={u} alt="Customer photo" draggable={false} className="h-24 rounded-image object-cover shadow-hairline" />
                         ))}
                       </div>
                     ) : (
-                      <Button size="sm" variant="ghost" onClick={() => setShown((s) => new Set(s).add(r.id))}>
+                      <Button size="sm" variant="ghost" className="mt-2 -ml-3" leadingIcon={<Eye />} onClick={() => setShown((s) => new Set(s).add(r.id))}>
                         Show photos
                       </Button>
                     ))}
                 </div>
-                <div className="flex flex-col gap-1 items-end">
-                  <Button size="sm" onClick={() => void decide(r, 'approve')}>
+                <div className="flex w-56 shrink-0 flex-col gap-2 border-l border-line pl-4">
+                  <Button size="sm" leadingIcon={<Check />} onClick={() => void decide(r, 'approve')}>
                     Approve
                   </Button>
-                  <select aria-label="Reject reason" className="h-8 rounded border border-line-strong text-xs" value={reason[r.id] ?? REJECT_REASONS[0]} onChange={(e) => setReason({ ...reason, [r.id]: e.target.value })}>
-                    {REJECT_REASONS.map((x) => (
-                      <option key={x}>{x}</option>
-                    ))}
-                  </select>
-                  <Button size="sm" variant="danger" onClick={() => void decide(r, 'reject')}>
+                  <RichSelect size="sm" label="Reject reason" hideLabel value={reason[r.id] ?? REJECT_REASONS[0]} onValueChange={(v) => setReason({ ...reason, [r.id]: v })} options={REJECT_REASONS.map((x) => ({ value: x, label: x }))} />
+                  <Button size="sm" variant="danger" leadingIcon={<X />} onClick={() => void decide(r, 'reject')}>
                     Reject
                   </Button>
                 </div>

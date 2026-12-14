@@ -11,12 +11,14 @@ export const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 125
  * carry their prompt as JSON; a prompt containing SHADE (without the strict suffix) comes back "shaded", and an
  * image whose hash is already known is a duplicate. Any other bytes (e.g. placeholder PNGs) pass.
  */
-export function fakeImaging(opts: { offered?: (size: SizeSpec) => boolean } = {}): ImagingClient & { calls: Record<string, number> } {
+export function fakeImaging(opts: { offered?: (size: SizeSpec) => boolean } = {}): ImagingClient & { calls: Record<string, number>; requiredSeen: string[][] } {
   const calls: Record<string, number> = {};
+  const requiredSeen: string[][] = [];
   const count = (k: string) => (calls[k] = (calls[k] ?? 0) + 1);
   const hash = (b64: string) => createHash('sha256').update(b64).digest('hex').slice(0, 16);
   return {
     calls,
+    requiredSeen,
     async clean(imageB64: string): Promise<CleanResult> {
       count('clean');
       let reasons: string[] = [];
@@ -33,11 +35,14 @@ export function fakeImaging(opts: { offered?: (size: SizeSpec) => boolean } = {}
       const dup = p.existingHashes.find((h) => h.hash === p.phash);
       return { passed: !dup, reasons: dup ? ['duplicate'] : [], inkShare: 0.08, linePx: 6, gapLeaks: 0, regions: 12, phash: p.phash, duplicateOf: dup?.id ?? null, duplicateDistance: dup ? 0 : null };
     },
-    async trace(_b64: string, p: { sizes: SizeSpec[] }): Promise<TraceResult> {
+    async trace(_b64: string, p: { sizes: SizeSpec[]; requiredSizes?: string[] }): Promise<TraceResult> {
       count('trace');
+      requiredSeen.push(p.requiredSizes ?? []);
+      // Mirrors the worker's SIZE-1 rule: a required size that is not colourable fails the trace.
+      const reasons = p.sizes.filter((s) => p.requiredSizes?.includes(s.code) && opts.offered && !opts.offered(s)).map((s) => `size_not_colourable:${s.code}`);
       return {
-        passed: true,
-        reasons: [],
+        passed: reasons.length === 0,
+        reasons,
         overlap: { precision: 0.97, recall: 0.96, regions_cleaned: 12, regions_rendered: 12 },
         vectorGapLeaks: 0,
         paths: 9,

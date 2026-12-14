@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Button, Card, Sheet } from '@bb/ui';
+import { ShieldCheck } from 'lucide-react';
+import { Button, Card, Container, EmptyState, Sheet, buttonClasses } from '@bb/ui';
+import { AccountShell } from '../../layout/PageHeader';
 import { commerceApi, usePageTitle } from '../../lib/commerce';
 import { HttpError } from '../../lib/http';
 
@@ -24,26 +26,30 @@ export function PrivacyPage() {
   };
   if (result === 'deleted') {
     return (
-      <div className="mx-auto max-w-2xl p-6">
-        <Card padding="lg">
-          <h1 className="font-display text-h2">Your account is deleted</h1>
-          <p className="mt-2 text-body">We've removed your account and signed you out. Order records we must keep for tax are kept without your profile.</p>
-          <Link to="/" className="mt-4 inline-block underline">
-            Back to the shop
-          </Link>
-        </Card>
-      </div>
+      <Container size="reading" className="py-section">
+        <h1 className="sr-only">Account deleted</h1>
+        <EmptyState
+          icon={<ShieldCheck aria-hidden />}
+          headingLevel={2}
+          title="Your account is deleted"
+          description="We've removed your account and signed you out. Order records we must keep for tax are kept without your profile."
+          action={
+            <Link to="/" className={buttonClasses({ variant: 'secondary' })}>
+              Back to the shop
+            </Link>
+          }
+        />
+      </Container>
     );
   }
   return (
-    <div className="mx-auto max-w-2xl space-y-4 p-6">
-      <h1 className="font-display text-h1">Privacy</h1>
-      <Card padding="lg" as="section" className="space-y-3">
-        <h2 className="font-display text-h3">Delete my account</h2>
+    <AccountShell title={<>Privacy &amp; <em>data</em></>} description="Your photos and details are yours. Here’s how to remove them.">
+      <Card padding="lg" as="section" className="max-w-reading space-y-4">
+        <h2 className="font-display text-h3 font-normal">Delete my account</h2>
         <p className="text-body text-ink-muted">This removes your account, saved addresses, wishlist and custom designs. It can't be undone.</p>
         {result === 'open_orders' && (
           <p role="alert" className="text-small text-warning">
-            You have an order that's still on its way. You can delete your account once it has been delivered. <Link to="/account/orders" className="underline">See your orders</Link>
+            You have an order that's still on its way. You can delete your account once it has been delivered. <Link to="/account/orders" className="font-medium underline underline-offset-4">See your orders</Link>
           </p>
         )}
         {result === 'staff_account' && <p role="alert" className="text-small text-danger">Staff accounts are removed by the store owner, not from here.</p>}
@@ -71,6 +77,6 @@ export function PrivacyPage() {
       >
         <span />
       </Sheet>
-    </div>
+    </AccountShell>
   );
 }

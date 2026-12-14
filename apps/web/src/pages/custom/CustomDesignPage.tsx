@@ -47,7 +47,7 @@ export function CustomDesignPage() {
 
   if (state === 'missing') {
     return (
-      <main className="mx-auto max-w-xl px-4 py-10">
+      <div className="mx-auto w-full max-w-reading px-gutter py-section">
         <EmptyState
           title="This outline has been deleted"
           description="We'd need the photo again to make a new one."
@@ -57,21 +57,21 @@ export function CustomDesignPage() {
             </Link>
           }
         />
-      </main>
+      </div>
     );
   }
   if (state === 'error') {
     return (
-      <main className="mx-auto max-w-xl px-4 py-10">
+      <div className="mx-auto w-full max-w-reading px-gutter py-section">
         <EmptyState tone="error" title="Couldn't load your outline" action={<Button onClick={() => void load()}>Try again</Button>} />
-      </main>
+      </div>
     );
   }
   if (!design || !detail) {
     return (
-      <main className="mx-auto max-w-5xl px-4 py-8">
+      <div className="mx-auto w-full max-w-content px-gutter py-12">
         <Skeleton className="h-96 w-full" />
-      </main>
+      </div>
     );
   }
 
@@ -100,10 +100,10 @@ export function CustomDesignPage() {
   };
 
   return (
-    <main className="mx-auto grid max-w-5xl gap-8 px-4 py-8 md:grid-cols-2">
+    <div className="mx-auto grid w-full max-w-content gap-10 px-gutter pb-section pt-10 md:grid-cols-2 lg:gap-16 lg:pt-14">
       <section className="space-y-3">
-        {design.previewUrl && <img src={design.previewUrl} alt={`Your custom outline, ${design.detailLevel} detail`} className="w-full rounded-xl border border-line bg-white" />}
-        <p className="text-sm text-ink-muted">The printed version has no watermark.</p>
+        {design.previewUrl && <img src={design.previewUrl} alt={`Your custom outline, ${design.detailLevel} detail`} className="w-full rounded-image bg-surface shadow-frame" />}
+        <p className="text-small text-ink-muted">The printed version has no watermark.</p>
       </section>
       <section className="space-y-4">
         <Badge tone="neutral" icon={<Lock aria-hidden className="h-3 w-3" />}>
@@ -120,15 +120,15 @@ export function CustomDesignPage() {
             <label className="sr-only" htmlFor="title">
               Outline name
             </label>
-            <input id="title" maxLength={60} value={title} onChange={(e) => setTitle(e.target.value)} className="flex-1 rounded-lg border border-line-strong px-3 py-2" />
+            <input id="title" maxLength={60} value={title} onChange={(e) => setTitle(e.target.value)} className="min-h-[48px] flex-1 rounded-field border border-line-strong bg-surface px-4 shadow-e1" />
             <Button type="submit" size="sm">
               Save
             </Button>
           </form>
         ) : (
           <div className="flex items-baseline gap-3">
-            <h1 className="font-display text-3xl">{design.title}</h1>
-            <button type="button" className="text-sm underline" onClick={() => setRenaming(true)}>
+            <h1 className="font-display text-h1 font-normal text-balance">{design.title}</h1>
+            <button type="button" className="text-small font-medium underline underline-offset-4 hover:text-primary" onClick={() => setRenaming(true)}>
               Rename
             </button>
           </div>
@@ -136,13 +136,13 @@ export function CustomDesignPage() {
         {Configurator ? <Configurator design={detail} /> : <Skeleton className="h-64 w-full" />}
 
         <Card tone="sunken" className="space-y-2">
-          <h2 className="font-semibold">Your photo</h2>
+          <h2 className="font-display text-h3 font-normal">Your photo</h2>
           {design.photoDeleted ? (
-            <p className="text-sm">Your photo has been deleted. Your outline stays here.</p>
+            <p className="text-small">Your photo has been deleted. Your outline stays here.</p>
           ) : (
             <>
-              {design.inProduction && <p className="text-sm">Your photo is part of an order being printed. We'll keep only the print file until it's delivered, then delete it.</p>}
-              {design.photoDeleteAfter && <p className="text-sm">We'll delete your photo on {new Date(design.photoDeleteAfter).toLocaleDateString()}.</p>}
+              {design.inProduction && <p className="text-small">Your photo is part of an order being printed. We'll keep only the print file until it's delivered, then delete it.</p>}
+              {design.photoDeleteAfter && <p className="text-small">We'll delete your photo on {new Date(design.photoDeleteAfter).toLocaleDateString()}.</p>}
               <Button variant="ghost" size="sm" className="text-danger" onClick={() => setConfirm(true)}>
                 Delete my photo now
               </Button>
@@ -168,6 +168,6 @@ export function CustomDesignPage() {
       >
         <p>Your outline stays in your account, but you won't be able to make new versions from this photo.</p>
       </Sheet>
-    </main>
+    </div>
   );
 }

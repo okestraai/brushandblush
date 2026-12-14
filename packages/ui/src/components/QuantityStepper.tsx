@@ -83,7 +83,7 @@ export function QuantityStepper({
 
   const describedBy = [hint ? hintId : null, limitText ? limitId : null].filter(Boolean).join(' ') || undefined;
   const btn = cn(
-    'inline-flex items-center justify-center rounded-full text-ink transition-colors duration-fast hover:bg-surface-2',
+    'inline-flex items-center justify-center rounded-full text-ink transition-[background-color,transform] duration-fast hover:bg-ink/5 active:scale-90',
     'disabled:cursor-not-allowed disabled:text-ink-muted disabled:hover:bg-transparent',
     size === 'md' ? 'h-tap w-tap' : 'h-10 w-10',
     focusRing,
@@ -91,11 +91,11 @@ export function QuantityStepper({
 
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <label htmlFor={inputId} className={cn('text-small font-bold text-ink', hideLabel && 'sr-only')}>
+      <label htmlFor={inputId} className={cn('text-small font-semibold text-ink', hideLabel && 'sr-only')}>
         {label}
       </label>
       <div className="flex items-center gap-2">
-        <div className={cn('inline-flex items-center rounded-full border border-line-strong bg-surface', disabled && 'opacity-50')}>
+        <div className={cn('inline-flex items-center rounded-full border border-line-strong bg-surface p-0.5 shadow-e1', disabled && 'opacity-50')}>
           <button
             type="button"
             className={btn}
@@ -126,7 +126,7 @@ export function QuantityStepper({
               }
             }}
             className={cn(
-              'w-12 appearance-none bg-transparent text-center text-body tabular-nums text-ink',
+              'w-12 appearance-none rounded-md bg-transparent text-center font-display text-lead tabular-nums text-ink',
               '[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none',
               focusRing,
             )}

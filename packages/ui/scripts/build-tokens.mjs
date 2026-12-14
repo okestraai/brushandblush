@@ -22,6 +22,24 @@ html {
   color: rgb(var(--bb-color-ink));
   font-family: var(--bb-font-body);
   -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+}
+
+::selection {
+  background-color: rgb(var(--bb-color-primary-soft));
+  color: rgb(var(--bb-color-ink));
+}
+
+/* Inside dusk bands (FeatureBand, footer, announcement bar) text defaults to cream. */
+[data-surface="dusk"] {
+  color: rgb(var(--bb-color-on-dusk));
+}
+[data-surface="dusk"] ::selection {
+  background-color: rgb(var(--bb-color-gold-on-dusk));
+  color: rgb(var(--bb-color-dusk));
 }
 
 @media (prefers-reduced-motion: reduce) {

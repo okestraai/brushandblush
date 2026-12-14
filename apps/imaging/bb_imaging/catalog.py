@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 from .vector import compare, line_px_for, parse_svg, region_stats, render, to_svg, trace_centerlines
 from .vector.render import DEFAULT_LINE_PT
 from .vector.trace import estimate_line_px
+from .sizing import fit_scale, fitted_art_in, orient_size
 
 # ── defaults (overridable per job through params) ─────────────────────────────
 MIN_PIXELS = 800_000  # "generate at about 1 MP"
@@ -30,6 +31,14 @@ COLOUR_MAX = 0.03  # share of saturated pixels: above = coloured art
 SPECK_PX = 12  # ink blobs smaller than this many px are specks
 DUP_HAMMING = 8  # of 64 bits: closer than this = near-duplicate (EC-GEN-05, EC-SEED-05)
 OVERLAP_MIN = 0.85  # render-back precision and recall
+# SIZE-1 calibration (DECISIONS 2026-12-13): printed regions smaller than this are pockets (between fingers, an ear,
+# a raindrop tip) that take one dab of colour or stay as line; they never decide whether a size is colourable.
+POCKET_MAX_MM2 = 4.0
+# A size stays colourable with a few narrow strips (a horizon band, a gap beside a wall): it fails only when a region
+# is narrower than HARD_FLOOR_SHARE x MIN_REGION (no tool fits) or narrow regions cover more than NARROW_SHARE_MAX of
+# the printed art.
+HARD_FLOOR_SHARE = 0.5
+NARROW_SHARE_MAX = 0.015
 
 
 class TaskError(ValueError):
@@ -45,6 +54,12 @@ def _decode(b64: Optional[str]) -> np.ndarray:
         img.load()
     except Exception as exc:  # noqa: BLE001 - any decode failure is a bad payload
         raise TaskError(f"cannot decode image: {exc}") from exc
+    # Providers may return line art on a transparent background (GPT Image does). A plain convert("RGB") turns
+    # transparent pixels black, so the page reads as solid ink ("cluttered"). Flatten onto white paper instead.
+    if img.mode in ("RGBA", "LA", "PA") or (img.mode == "P" and "transparency" in img.info):
+        rgba = img.convert("RGBA")
+        paper = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+        img = Image.alpha_composite(paper, rgba)
     return np.asarray(img.convert("RGB"))
 
 
@@ -91,10 +106,33 @@ def clean(rgb: np.ndarray, speck_px: int = SPECK_PX) -> Dict[str, Any]:
     return {"cleaned": cleaned, "grey_share": grey_share, "colour_share": colour_share, "specks_removed": int((~keep[1:]).sum())}
 
 
+def bridge_gaps(cleaned: np.ndarray, close_px: Optional[int] = None, max_area_kernels: float = 3.0) -> Dict[str, Any]:
+    """Draw the small bridges a line drawing is missing (EC-GEN-02), so near-touching line ends become closed shapes
+    and paint cannot bleed through. Uses the same closing as `gap_leaks`, but keeps only small bridge components
+    (at most `max_area_kernels` kernel areas); a long open stretch is a real gap, stays open and still fails the check.
+    Callers can escalate the strength (0.5, 1, 3): bigger bridges close more but blur thin details."""
+    ink = (cleaned < 128).astype(np.uint8)
+    line_px = max(1.0, estimate_line_px(ink.astype(bool)))
+    k_px = close_px or gap_close_px(line_px)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k_px, k_px))
+    added = (cv2.morphologyEx(ink, cv2.MORPH_CLOSE, k) & (1 - ink)).astype(np.uint8)
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(added, connectivity=8)
+    max_area = max_area_kernels * k_px * k_px
+    keep = np.zeros(n, bool)
+    keep[1:] = stats[1:, cv2.CC_STAT_AREA] <= max_area
+    bridged = ink | keep[labels].astype(np.uint8)
+    return {"cleaned": np.where(bridged > 0, 0, 255).astype(np.uint8), "bridges": int(keep[1:].sum())}
+
+
 def task_clean_lineart(job: Dict[str, Any]) -> Dict[str, Any]:
     p = job["params"]
     rgb = _decode(p.get("imageB64"))
     out = clean(rgb, int(p.get("speckPx", SPECK_PX)))
+    bridges = 0
+    strength = p.get("bridgeGaps")
+    if strength:
+        b = bridge_gaps(out["cleaned"], max_area_kernels=3.0 if strength is True else float(strength))
+        out["cleaned"], bridges = b["cleaned"], b["bridges"]
     shaded = out["grey_share"] > float(p.get("greyMax", GREY_MAX))
     coloured = out["colour_share"] > float(p.get("colourMax", COLOUR_MAX))
     reasons = (["shaded"] if shaded else []) + (["coloured"] if coloured else [])
@@ -106,6 +144,7 @@ def task_clean_lineart(job: Dict[str, Any]) -> Dict[str, Any]:
         "greyShare": round(out["grey_share"], 4),
         "colourShare": round(out["colour_share"], 4),
         "specksRemoved": out["specks_removed"],
+        "bridgesAdded": bridges,
         "widthPx": int(rgb.shape[1]),
         "heightPx": int(rgb.shape[0]),
         "phash": phash(out["cleaned"]),
@@ -131,25 +170,34 @@ def gap_leaks(cleaned: np.ndarray, close_px: int, min_area_share: float = 0.002)
     return max(0, _big_regions(closed, min_area) - _big_regions(ink, min_area))
 
 
-def smallest_region_width_mm(art, width_in: float, height_in: float, line_pt: float, dpi: float = 150.0) -> float:
-    """Narrowest closed paper region once printed at this size and line weight, measured as the widest
-    circle that fits inside it (a sliver has a big area but cannot be coloured). Junction pockets smaller
-    than 0.1 mm^2 are ignored: ink fills them."""
-    img = render(art, width_px=int(round(width_in * dpi)), height_px=int(round(height_in * dpi)), line_px=line_px_for(dpi, line_pt))
+def region_profile(art, width_in: float, height_in: float, line_pt: float, dpi: float = 150.0, pocket_mm2: float = POCKET_MAX_MM2):
+    """Closed paper regions once printed at this size and line weight: (width_mm, area_mm2) per region, where width
+    is the widest circle that fits inside (a sliver has a big area but cannot be coloured), plus the printed art
+    area in mm2. Regions touching the edge and pockets smaller than `pocket_mm2` (one dab of colour fills them) are
+    left out. The art is placed as the print file places it (SIZE-1: oriented, uniformly fitted, footer band
+    reserved), never stretched to the page."""
+    art_w_in, art_h_in = fitted_art_in(art.width, art.height, width_in, height_in)
+    img = render(art, width_px=max(1, int(round(art_w_in * dpi))), height_px=max(1, int(round(art_h_in * dpi))), line_px=line_px_for(dpi, line_pt))
     paper = (img > 127).astype(np.uint8)
     n, labels, stats, _ = cv2.connectedComponentsWithStats(paper, connectivity=4)
     px_mm = dpi / 25.4
     dist = cv2.distanceTransform(paper, cv2.DIST_L2, 5)
     border = set(np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]])).tolist())
-    min_px = 0.1 * px_mm * px_mm
-    best = float("inf")
+    min_px = pocket_mm2 * px_mm * px_mm
     maxima = np.zeros(n, np.float32)
     np.maximum.at(maxima, labels.ravel(), dist.ravel())
+    regions = []
     for lab in range(1, n):
         if lab in border or stats[lab, cv2.CC_STAT_AREA] < min_px:
             continue
-        best = min(best, 2.0 * float(maxima[lab]) / px_mm)
-    return best if best != float("inf") else 0.0
+        regions.append((2.0 * float(maxima[lab]) / px_mm, float(stats[lab, cv2.CC_STAT_AREA]) / (px_mm * px_mm)))
+    return regions, (art_w_in * 25.4) * (art_h_in * 25.4)
+
+
+def smallest_region_width_mm(art, width_in: float, height_in: float, line_pt: float, dpi: float = 150.0, pocket_mm2: float = POCKET_MAX_MM2) -> float:
+    """Narrowest closed paper region (not a pocket) once printed at this size; 0 when there is none."""
+    regions, _ = region_profile(art, width_in, height_in, line_pt, dpi, pocket_mm2)
+    return min((w for w, _ in regions), default=0.0)
 
 
 def gap_close_px(line_px: float) -> int:
@@ -203,13 +251,18 @@ def task_quality_check(job: Dict[str, Any]) -> Dict[str, Any]:
 
 
 # ── step 4b + gate: centerline trace and the vector quality gate ─────────────
-def size_gate(art, sizes: List[Dict[str, Any]], min_region_mm: float) -> List[Dict[str, Any]]:
-    """Per size: is the narrowest closed region still colourable at that size's line weight? A failing size is not offered."""
+def size_gate(art, sizes: List[Dict[str, Any]], min_region_mm: float, required: Optional[List[str]] = None, pocket_mm2: float = POCKET_MAX_MM2) -> List[Dict[str, Any]]:
+    """Per size: is the art still colourable at that size's line weight (no region under the hard floor, narrow
+    regions under NARROW_SHARE_MAX of the art)? A failing size is not offered. `required` (SIZE-1) marks the sizes the design must be sellable at; the trace task fails on any of them."""
+    req = set(required or [])
     out = []
     for s in sizes:
         pt = float(s.get("linePt") or DEFAULT_LINE_PT.get(s["code"], 1.5))
-        mm = smallest_region_width_mm(art, float(s["widthIn"]), float(s["heightIn"]), pt)
-        out.append({"code": s["code"], "linePt": pt, "smallestRegionMm": round(mm, 2), "offered": mm >= min_region_mm})
+        regions, art_mm2 = region_profile(art, float(s["widthIn"]), float(s["heightIn"]), pt, pocket_mm2=pocket_mm2)
+        mm = min((w for w, _ in regions), default=0.0)
+        narrow = sum(a for w, a in regions if w < min_region_mm) / max(art_mm2, 1e-9)
+        offered = bool(regions) and mm >= min_region_mm * HARD_FLOOR_SHARE and narrow <= NARROW_SHARE_MAX
+        out.append({"code": s["code"], "linePt": pt, "smallestRegionMm": round(mm, 2), "narrowShare": round(narrow, 4), "offered": offered, "required": s["code"] in req})
     return out
 
 
@@ -223,7 +276,9 @@ def task_vector_trace(job: Dict[str, Any]) -> Dict[str, Any]:
     back = render(art, width_px=w, height_px=h, line_px=line_px)
     cmp = compare(cleaned, back)
     leaks = gap_leaks(back, gap_close_px(line_px))
-    sizes = size_gate(art, p.get("sizes") or [], float(p.get("minRegionMm", 2.5)))
+    # SIZE-1: `requiredSizes` lists size codes the design must be colourable at. Absent = old rule (any one size).
+    required = p.get("requiredSizes")
+    sizes = size_gate(art, p.get("sizes") or [], float(p.get("minRegionMm", 2.5)), required, float(p.get("pocketMm2", POCKET_MAX_MM2)))
     reasons: List[str] = []
     overlap_min = float(p.get("overlapMin", OVERLAP_MIN))
     if cmp["precision"] < overlap_min or cmp["recall"] < overlap_min:
@@ -232,6 +287,14 @@ def task_vector_trace(job: Dict[str, Any]) -> Dict[str, Any]:
         reasons.append("vector_open_regions")
     if sizes and not any(s["offered"] for s in sizes):
         reasons.append("no_colourable_size")
+    if required is not None:
+        known = {s["code"] for s in sizes}
+        missing = [c for c in required if c not in known]
+        if missing:
+            raise TaskError(f"requiredSizes not in sizes: {', '.join(missing)}")
+        for s in sizes:
+            if s["required"] and not s["offered"]:
+                reasons.append(f"size_not_colourable:{s['code']}")
     svg = to_svg(art, stroke_px=line_px, title=str(p.get("title", "Outline"))[:120])
     return {
         "status": "ok",
@@ -251,7 +314,10 @@ def task_vector_trace(job: Dict[str, Any]) -> Dict[str, Any]:
 def sized_svg(svg_text: str, width_in: float, height_in: float, line_pt: float, colour: str = "#000") -> str:
     """Per-size master: same paths, physical size in inches, stroke width in viewBox units = line_pt at that size."""
     art = parse_svg(svg_text)
-    units_per_in = art.width / width_in
+    # SIZE-1: page turned to the art's orientation; with "meet" the art scales by the tighter axis, so the stroke
+    # is computed from that same scale (in/unit), not from the width alone.
+    width_in, height_in = orient_size(art.width, art.height, width_in, height_in)
+    units_per_in = 1.0 / fit_scale(art.width, art.height, width_in, height_in)
     stroke = line_pt / 72.0 * units_per_in
     body = to_svg(art, stroke_px=stroke)
     body = body.replace(f'width="{_num(art.width)}" height="{_num(art.height)}"', f'width="{_num(width_in)}in" height="{_num(height_in)}in" preserveAspectRatio="xMidYMid meet"', 1)
@@ -264,9 +330,18 @@ def _num(v: float) -> str:
 
 
 def render_size(svg_text: str, width_in: float, height_in: float, line_pt: float, dpi: float = 300.0, ink: int = 0, antialias: bool = True) -> np.ndarray:
-    """Print raster rendered from the vector at exact size; the stroke is line_pt wide in print at any size."""
+    """Print raster rendered from the vector at exact size; the stroke is line_pt wide in print at any size.
+    SIZE-1: the page is turned to the art's orientation and the art is fitted and centred, never stretched."""
     art = parse_svg(svg_text)
-    return render(art, width_px=int(round(width_in * dpi)), height_px=int(round(height_in * dpi)), line_px=line_px_for(dpi, line_pt), ink=ink, antialias=antialias)
+    width_in, height_in = orient_size(art.width, art.height, width_in, height_in)
+    page_w, page_h = int(round(width_in * dpi)), int(round(height_in * dpi))
+    s = fit_scale(art.width, art.height, page_w, page_h)
+    box_w, box_h = min(page_w, max(1, int(round(art.width * s)))), min(page_h, max(1, int(round(art.height * s))))
+    art_img = render(art, width_px=box_w, height_px=box_h, line_px=line_px_for(dpi, line_pt), ink=ink, antialias=antialias)
+    page = np.full((page_h, page_w), 255, np.uint8)
+    x0, y0 = (page_w - box_w) // 2, (page_h - box_h) // 2
+    page[y0 : y0 + box_h, x0 : x0 + box_w] = art_img
+    return page
 
 
 def task_render_master(job: Dict[str, Any]) -> Dict[str, Any]:

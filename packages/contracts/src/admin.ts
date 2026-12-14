@@ -203,6 +203,35 @@ export const ReprintBody = z.object({ itemIds: z.array(z.string().max(40)).min(1
 export type ReprintBody = z.infer<typeof ReprintBody>;
 export const OrderNoteBody = z.object({ body: z.string().min(1).max(2000) });
 
+// ── ADM-7 print package: production files for an order (2026-12-13) ──────────────
+/** print-pdf / print-png: the file rendered at the exact ordered canvas size (FUL-1). colour-guide: generated sheet. */
+export const PRINT_PACKAGE_FILE_KINDS = ['print-pdf', 'print-png', 'colour-guide'] as const;
+export const PrintPackageFileKind = z.enum(PRINT_PACKAGE_FILE_KINDS);
+export type PrintPackageFileKind = z.infer<typeof PrintPackageFileKind>;
+export type PrintFileStatus = 'pending' | 'rendering' | 'ready' | 'failed' | 'purged';
+/** GET /api/admin/orders/:number/package. Every href is a same-origin API route behind the staff session. */
+export interface AdminPrintPackage {
+  orderNumber: string;
+  status: string;
+  /** Every item's print files are rendered. */
+  ready: boolean;
+  items: Array<{
+    itemId: string;
+    title: string;
+    sizeLabel: string;
+    mediumName: string | null;
+    kitType: string;
+    copies: number;
+    extras: string[];
+    fileStatus: PrintFileStatus;
+    files: Array<{ kind: PrintPackageFileKind; label: string; href: string }>;
+  }>;
+  /** Null for download-only orders (nothing to ship). */
+  packingSlipHref: string | null;
+  /** One ZIP: a folder per item, the packing slip and a README. */
+  zipHref: string;
+}
+
 // ── Audit log (ADM-10) ─────────────────────────────────────────────────────────
 export const AuditQuery = z.object({
   action: z.string().max(80).optional(),

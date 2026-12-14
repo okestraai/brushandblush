@@ -29,28 +29,29 @@ export function Stepper({ steps, current, label = 'Progress', className }: Stepp
         <p className="text-small text-ink-muted">
           Step {safe + 1} of {steps.length} · <span className="font-medium text-ink">{steps[safe]}</span>
         </p>
-        <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-surface-2">
-          <div className="h-full rounded-full bg-primary transition-[width] duration-base" style={{ width: `${pct}%` }} />
+        <div className="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-ink/10">
+          <div className="h-full rounded-full bg-primary transition-[width] duration-slow ease-emphasized" style={{ width: `${pct}%` }} />
         </div>
       </div>
-      <ol className="sr-only flex-wrap items-center gap-x-6 gap-y-2 md:not-sr-only md:flex">
+      <ol className="sr-only flex-wrap items-center gap-x-3 gap-y-2 md:not-sr-only md:flex">
         {steps.map((step, i) => {
           const done = i < safe;
           const isCurrent = i === safe;
           return (
-            <li key={step} aria-current={isCurrent ? 'step' : undefined} className="flex items-center gap-2 text-small">
+            <li key={step} aria-current={isCurrent ? 'step' : undefined} className="flex items-center gap-2.5 text-small">
+              {i > 0 && <span aria-hidden className={cn('h-px w-8 lg:w-12', i <= safe ? 'bg-primary/60' : 'bg-ink/15')} />}
               <span
                 aria-hidden
                 className={cn(
-                  'inline-flex h-6 w-6 items-center justify-center rounded-full text-micro font-bold',
-                  done && 'bg-success text-primary-ink',
-                  isCurrent && 'bg-primary text-primary-ink',
+                  'inline-flex h-7 w-7 items-center justify-center rounded-full font-display text-small transition-[background-color,box-shadow] duration-base',
+                  done && 'bg-primary-soft text-ink',
+                  isCurrent && 'bg-primary text-primary-ink shadow-e1 ring-4 ring-primary/15',
                   !done && !isCurrent && 'border border-line-strong text-ink-muted',
                 )}
               >
                 {done ? <Check className="h-3.5 w-3.5" /> : i + 1}
               </span>
-              <span className={cn(isCurrent ? 'font-bold text-ink' : 'text-ink-muted')}>
+              <span className={cn(isCurrent ? 'font-semibold text-ink' : done ? 'text-ink' : 'text-ink-muted')}>
                 {step}
                 {done && <span className="sr-only"> (done)</span>}
               </span>

@@ -1,0 +1,9 @@
+{
+  "id": "lineart",
+  "version": 4,
+  "job": "outline",
+  "description": "v2 (strict retry) plus no tiny repeated details, same reason as v3.",
+  "template": "Simple colouring book outline: {{subject}}, {{scene}}. {{audiencePhrase}} {{detailPhrase}} {{orientationPhrase}} Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text.",
+  "negative": "shading, gradient, grey, colour, hatching, texture, text, watermark, signature, logo, photo, windows, bricks, tiles, tiny details",
+  "strictSuffix": " STRICT: only black outlines on white. No grey anywhere."
+}

@@ -31,7 +31,7 @@ export function AddressCard({ heading, lines, badge, name, value, selected, onSe
   const body = (
     <>
       <span className="flex items-start justify-between gap-2">
-        <span className="flex items-center gap-1.5 text-body font-bold text-ink">
+        <span className="flex items-center gap-1.5 text-body font-semibold text-ink">
           <MapPin aria-hidden className="h-4 w-4 shrink-0 text-ink-muted" />
           {heading}
         </span>
@@ -52,9 +52,9 @@ export function AddressCard({ heading, lines, badge, name, value, selected, onSe
     return (
       <label
         className={cn(
-          'relative block cursor-pointer rounded-card border bg-surface p-4 transition-colors duration-fast',
+          'relative block cursor-pointer rounded-card border bg-surface p-5 transition-[border-color,background-color,box-shadow] duration-base ease-out',
           'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-focus has-[:focus-visible]:ring-offset-2',
-          selected ? 'border-2 border-primary bg-primary-soft/40' : 'border-line-strong hover:bg-surface-2',
+          selected ? 'border-primary bg-surface shadow-e2 ring-1 ring-inset ring-primary' : 'border-line-strong hover:border-ink-muted hover:shadow-e1',
           className,
         )}
       >
@@ -65,10 +65,10 @@ export function AddressCard({ heading, lines, badge, name, value, selected, onSe
   }
 
   return (
-    <div className={cn('rounded-card border border-line-strong bg-surface p-4', className)}>
+    <div className={cn('rounded-card border border-line/80 bg-surface p-5 shadow-e1', className)}>
       {body}
       {onEdit && (
-        <button type="button" onClick={onEdit} className={cn('mt-1 min-h-tap text-small font-medium text-primary underline', focusRing)}>
+        <button type="button" onClick={onEdit} className={cn('mt-1 min-h-tap text-small font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary', focusRing)}>
           {editLabel}
           <span className="sr-only"> {typeof heading === 'string' ? heading : 'address'}</span>
         </button>

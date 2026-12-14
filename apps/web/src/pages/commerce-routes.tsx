@@ -1,6 +1,6 @@
 import { Route } from 'react-router-dom';
 import { registerConfigurator } from './design/slots';
-import { Configurator } from './configurator/Configurator';
+import { OrderBuilder } from './configurator/OrderBuilder';
 import { GroupPackPage } from './configurator/GroupPackPage';
 import { EventsPage } from './configurator/EventsPage';
 import { CartPage } from './cart/CartPage';
@@ -10,8 +10,9 @@ import { ConfirmationPage } from './checkout/ConfirmationPage';
 import { DownloadExpiredPage, DownloadsPage, OrderDetailPage, OrdersPage } from './account/orders/OrdersPages';
 import { PrivacyPage } from './account/PrivacyPage';
 
-// The design page (catalog lane) renders the configurator through its slot.
-registerConfigurator(Configurator);
+// The design page (catalog lane) renders the stepped order builder through its configurator slot.
+// Keyed by design: moving from one design page to another starts a fresh builder (no scenes carried across).
+registerConfigurator((props) => <OrderBuilder key={props.design.id} {...props} />);
 
 /** Commerce lane routes (ia.md §1, §2). Spread inside the layout route in App.tsx. */
 export function commerceRoutes() {

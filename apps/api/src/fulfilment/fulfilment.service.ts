@@ -10,14 +10,17 @@ import { FULFILMENT_PROVIDER, type FulfilmentOrder, type FulfilmentProvider, typ
 import { EmailService } from '../orders/email.service';
 import { JobsService } from '../orders/jobs.service';
 import { OrderStateService } from '../orders/order-state.service';
-import { ORDER_INCLUDE, OrdersService, trackingUrl } from '../orders/orders.service';
+import { ORDER_INCLUDE, OrdersService, extrasLabels, trackingUrl } from '../orders/orders.service';
 import type { JobOutcome } from './print-files.service';
 
 interface ItemOptions {
   sizeCode?: string;
   supplySkus?: string[];
-  addOns?: Array<{ sku: string }>;
+  addOns?: Array<{ sku: string; qty?: number }>;
 }
+
+/** One SKU entry per unit to pack (an add-on with qty 2 is two entries). */
+const addOnSkus = (opts: ItemOptions) => (opts.addOns ?? []).flatMap((a) => Array.from({ length: Math.max(1, a.qty ?? 1) }, () => a.sku));
 
 export function partnerSignature(secret: string, rawBody: Buffer | string): string {
   return createHmac('sha256', secret).update(rawBody).digest('hex');
@@ -79,7 +82,7 @@ export class FulfilmentService {
         sizeCode: opts.sizeCode ?? '8x10',
         kit: i.kitType === 'full_kit' || (parent && firstChild && (parentOpts.supplySkus ?? []).length > 0) ? 'full_kit' : 'outline_only',
         quantity: si.quantity,
-        supplySkus: [...(opts.supplySkus ?? []), ...(opts.addOns ?? []).map((a) => a.sku), ...(firstChild ? [...(parentOpts.supplySkus ?? []), ...(parentOpts.addOns ?? []).map((a) => a.sku)] : [])],
+        supplySkus: [...(opts.supplySkus ?? []), ...addOnSkus(opts), ...(firstChild ? [...(parentOpts.supplySkus ?? []), ...addOnSkus(parentOpts)] : [])],
         printFileKey: i.printFileKey ?? '',
       });
     }
@@ -96,7 +99,8 @@ export class FulfilmentService {
         showPrices,
         lines: s.items.map((si) => ({
           title: si.orderItem.designTitle,
-          detail: [si.orderItem.sizeLabel, si.orderItem.mediumName].filter(Boolean).join(', '),
+          // FUL: the packer sees every extra on the slip (frames, brush sets, extra supply sets).
+          detail: [si.orderItem.sizeLabel, si.orderItem.mediumName, ...extrasLabels(si.orderItem.options)].filter(Boolean).join(', '),
           quantity: si.quantity,
           ...(showPrices ? { lineTotalCents: si.orderItem.lineTotalCents } : {}),
         })),

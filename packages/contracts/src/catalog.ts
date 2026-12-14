@@ -73,6 +73,8 @@ export const SupplyItemDto = z.object({
   stock: z.number().int(),
   priceCents: z.number().int(),
   kidsSafe: z.boolean(),
+  /** Frames: the print size this add-on fits (only offered at that size). Null = fits every size. */
+  fitsSizeId: z.string().nullable().default(null),
 });
 export type SupplyItemDto = z.infer<typeof SupplyItemDto>;
 
@@ -183,6 +185,10 @@ export const Page = <T extends z.ZodTypeAny>(item: T) =>
  * DECISIONS "Copies replace the Duet/Shared formats" (commerce, 2026-12-13): no `format`; `copies` of the design
  * (default 2 on Couples, 1 elsewhere; always 1 for downloads). Above the copies limit goes to the events form.
  */
+/** One extra on a line: a `SupplyItem` of kind `add_on` and how many. */
+export const AddOnPick = z.object({ id: z.string().max(64), qty: z.number().int().min(1).max(20) });
+export type AddOnPick = z.infer<typeof AddOnPick>;
+
 export const ConfigSelection = z.object({
   designId: z.string(),
   sizeId: z.string(),
@@ -191,6 +197,14 @@ export const ConfigSelection = z.object({
   /** Supply set size; full_kit only (null otherwise). */
   supplySet: z.union([z.literal(12), z.literal(24)]).nullable().default(null),
   copies: z.number().int().min(1).max(1000).default(1),
+  /** Legacy shorthand: each id = one of that add-on. Merged into `addOns` server-side; echoed as the ids of `addOns`. */
   addOnIds: z.array(z.string()).max(20).default([]),
+  /**
+   * Extras with quantities (commerce, 2026-12-13): frames (only the frame that fits the chosen size), extra brush
+   * sets, aprons, table covers. Never for downloads. Kids designs only get kids-safe extras (CFG-6).
+   */
+  addOns: z.array(AddOnPick).max(20).default([]),
+  /** Full kit only: supply sets on top of the included ones (one per 2 copies), e.g. a spare set to share. */
+  extraSupplySets: z.number().int().min(0).max(10).default(0),
 });
 export type ConfigSelection = z.infer<typeof ConfigSelection>;

@@ -1,59 +1,179 @@
 /* GENERATED from src/tokens.ts by scripts/build-tokens.mjs. Do not edit by hand. */
 :root,
 [data-theme="main"] {
-  --bb-color-bg: 251 246 241;
-  --bb-color-surface: 255 255 255;
-  --bb-color-surface-2: 244 234 227;
-  --bb-color-ink: 42 31 45;
-  --bb-color-ink-muted: 107 90 102;
-  --bb-color-line: 230 217 208;
-  --bb-color-line-strong: 138 124 133;
-  --bb-color-primary: 168 50 74;
-  --bb-color-primary-hover: 142 42 63;
-  --bb-color-primary-ink: 255 255 255;
-  --bb-color-primary-soft: 242 199 184;
-  --bb-color-accent: 232 163 61;
-  --bb-color-accent-ink: 42 31 45;
-  --bb-color-success: 62 107 85;
-  --bb-color-warning: 154 91 0;
-  --bb-color-danger: 180 35 24;
-  --bb-color-info: 47 94 138;
-  --bb-color-focus: 47 94 138;
-  --bb-color-overlay: 42 31 45;
-  --bb-font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --bb-font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --bb-radius-card: 12px;
-  --bb-radius-control: 9999px;
-  --bb-radius-chip: 9999px;
-  --bb-radius-sheet: 20px;
-}
-
-[data-theme="kids"] {
-  --bb-color-bg: 255 250 242;
-  --bb-color-surface: 255 255 255;
-  --bb-color-surface-2: 252 239 214;
-  --bb-color-ink: 42 31 45;
-  --bb-color-ink-muted: 107 90 102;
-  --bb-color-line: 240 224 200;
-  --bb-color-line-strong: 138 124 133;
-  --bb-color-primary: 168 50 74;
-  --bb-color-primary-hover: 142 42 63;
-  --bb-color-primary-ink: 255 255 255;
-  --bb-color-primary-soft: 252 220 168;
-  --bb-color-accent: 242 169 59;
-  --bb-color-accent-ink: 42 31 45;
-  --bb-color-success: 62 107 85;
-  --bb-color-warning: 154 91 0;
-  --bb-color-danger: 180 35 24;
-  --bb-color-info: 47 94 138;
-  --bb-color-focus: 47 94 138;
-  --bb-color-overlay: 42 31 45;
+  --bb-color-bg: 250 245 238;
+  --bb-color-surface: 255 253 249;
+  --bb-color-surface-2: 243 235 225;
+  --bb-color-surface-3: 234 223 210;
+  --bb-color-ink: 36 23 42;
+  --bb-color-ink-muted: 94 77 91;
+  --bb-color-line: 230 218 205;
+  --bb-color-line-strong: 133 117 129;
+  --bb-color-primary: 155 58 79;
+  --bb-color-primary-hover: 127 45 65;
+  --bb-color-primary-ink: 255 253 249;
+  --bb-color-primary-soft: 243 220 213;
+  --bb-color-accent: 193 154 87;
+  --bb-color-accent-ink: 36 23 42;
+  --bb-color-accent-soft: 245 235 214;
+  --bb-color-dusk: 42 27 48;
+  --bb-color-dusk-raised: 58 40 66;
+  --bb-color-on-dusk: 247 239 230;
+  --bb-color-on-dusk-muted: 205 189 200;
+  --bb-color-gold-on-dusk: 220 191 134;
+  --bb-color-success: 59 87 68;
+  --bb-color-warning: 138 90 18;
+  --bb-color-danger: 166 50 34;
+  --bb-color-info: 47 88 120;
+  --bb-color-focus: 47 88 120;
+  --bb-color-overlay: 28 16 32;
+  --bb-rose-50: 251 244 242;
+  --bb-rose-100: 246 229 225;
+  --bb-rose-200: 237 205 198;
+  --bb-rose-300: 223 170 163;
+  --bb-rose-400: 203 131 130;
+  --bb-rose-500: 178 94 104;
+  --bb-rose-600: 155 58 79;
+  --bb-rose-700: 127 45 65;
+  --bb-rose-800: 95 34 50;
+  --bb-rose-900: 66 24 36;
+  --bb-plum-50: 248 244 246;
+  --bb-plum-100: 239 231 236;
+  --bb-plum-200: 223 209 218;
+  --bb-plum-300: 196 177 190;
+  --bb-plum-400: 159 137 153;
+  --bb-plum-500: 123 102 118;
+  --bb-plum-600: 94 77 91;
+  --bb-plum-700: 70 55 74;
+  --bb-plum-800: 51 36 58;
+  --bb-plum-900: 36 23 42;
+  --bb-gold-50: 251 247 238;
+  --bb-gold-100: 245 235 214;
+  --bb-gold-200: 235 216 177;
+  --bb-gold-300: 223 194 138;
+  --bb-gold-400: 209 172 106;
+  --bb-gold-500: 193 154 87;
+  --bb-gold-600: 162 125 62;
+  --bb-gold-700: 127 97 48;
+  --bb-gold-800: 94 71 36;
+  --bb-gold-900: 62 47 24;
+  --bb-sage-50: 243 246 242;
+  --bb-sage-100: 227 235 226;
+  --bb-sage-200: 200 215 200;
+  --bb-sage-300: 165 189 168;
+  --bb-sage-400: 127 158 132;
+  --bb-sage-500: 95 130 102;
+  --bb-sage-600: 75 108 84;
+  --bb-sage-700: 59 87 68;
+  --bb-sage-800: 44 66 52;
+  --bb-sage-900: 30 45 36;
+  --bb-sand-50: 255 253 249;
+  --bb-sand-100: 250 245 238;
+  --bb-sand-200: 243 235 225;
+  --bb-sand-300: 234 223 210;
+  --bb-sand-400: 214 199 183;
+  --bb-sand-500: 181 164 147;
+  --bb-sand-600: 143 127 113;
+  --bb-sand-700: 109 95 83;
+  --bb-sand-800: 75 64 56;
+  --bb-sand-900: 47 39 34;
   --bb-font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --bb-font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --bb-radius-card: 16px;
   --bb-radius-control: 9999px;
-  --bb-radius-chip: 9999px;
+  --bb-radius-chip: 10px;
   --bb-radius-sheet: 24px;
+  --bb-radius-image: 12px;
+  --bb-radius-field: 12px;
+  --bb-radius-tag: 6px;
+}
+
+[data-theme="kids"] {
+  --bb-color-bg: 255 249 240;
+  --bb-color-surface: 255 253 249;
+  --bb-color-surface-2: 252 239 216;
+  --bb-color-surface-3: 249 226 190;
+  --bb-color-ink: 36 23 42;
+  --bb-color-ink-muted: 94 77 91;
+  --bb-color-line: 240 224 200;
+  --bb-color-line-strong: 133 117 129;
+  --bb-color-primary: 155 58 79;
+  --bb-color-primary-hover: 127 45 65;
+  --bb-color-primary-ink: 255 253 249;
+  --bb-color-primary-soft: 252 220 174;
+  --bb-color-accent: 235 165 60;
+  --bb-color-accent-ink: 36 23 42;
+  --bb-color-accent-soft: 253 237 204;
+  --bb-color-dusk: 51 32 74;
+  --bb-color-dusk-raised: 69 48 94;
+  --bb-color-on-dusk: 247 239 230;
+  --bb-color-on-dusk-muted: 205 189 200;
+  --bb-color-gold-on-dusk: 220 191 134;
+  --bb-color-success: 59 87 68;
+  --bb-color-warning: 138 90 18;
+  --bb-color-danger: 166 50 34;
+  --bb-color-info: 47 88 120;
+  --bb-color-focus: 47 88 120;
+  --bb-color-overlay: 28 16 32;
+  --bb-rose-50: 251 244 242;
+  --bb-rose-100: 246 229 225;
+  --bb-rose-200: 237 205 198;
+  --bb-rose-300: 223 170 163;
+  --bb-rose-400: 203 131 130;
+  --bb-rose-500: 178 94 104;
+  --bb-rose-600: 155 58 79;
+  --bb-rose-700: 127 45 65;
+  --bb-rose-800: 95 34 50;
+  --bb-rose-900: 66 24 36;
+  --bb-plum-50: 248 244 246;
+  --bb-plum-100: 239 231 236;
+  --bb-plum-200: 223 209 218;
+  --bb-plum-300: 196 177 190;
+  --bb-plum-400: 159 137 153;
+  --bb-plum-500: 123 102 118;
+  --bb-plum-600: 94 77 91;
+  --bb-plum-700: 70 55 74;
+  --bb-plum-800: 51 36 58;
+  --bb-plum-900: 36 23 42;
+  --bb-gold-50: 251 247 238;
+  --bb-gold-100: 245 235 214;
+  --bb-gold-200: 235 216 177;
+  --bb-gold-300: 223 194 138;
+  --bb-gold-400: 209 172 106;
+  --bb-gold-500: 193 154 87;
+  --bb-gold-600: 162 125 62;
+  --bb-gold-700: 127 97 48;
+  --bb-gold-800: 94 71 36;
+  --bb-gold-900: 62 47 24;
+  --bb-sage-50: 243 246 242;
+  --bb-sage-100: 227 235 226;
+  --bb-sage-200: 200 215 200;
+  --bb-sage-300: 165 189 168;
+  --bb-sage-400: 127 158 132;
+  --bb-sage-500: 95 130 102;
+  --bb-sage-600: 75 108 84;
+  --bb-sage-700: 59 87 68;
+  --bb-sage-800: 44 66 52;
+  --bb-sage-900: 30 45 36;
+  --bb-sand-50: 255 253 249;
+  --bb-sand-100: 250 245 238;
+  --bb-sand-200: 243 235 225;
+  --bb-sand-300: 234 223 210;
+  --bb-sand-400: 214 199 183;
+  --bb-sand-500: 181 164 147;
+  --bb-sand-600: 143 127 113;
+  --bb-sand-700: 109 95 83;
+  --bb-sand-800: 75 64 56;
+  --bb-sand-900: 47 39 34;
+  --bb-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --bb-font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bb-radius-card: 20px;
+  --bb-radius-control: 9999px;
+  --bb-radius-chip: 9999px;
+  --bb-radius-sheet: 28px;
+  --bb-radius-image: 16px;
+  --bb-radius-field: 14px;
+  --bb-radius-tag: 9999px;
 }
 
 html {
@@ -61,6 +181,24 @@ html {
   color: rgb(var(--bb-color-ink));
   font-family: var(--bb-font-body);
   -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+}
+
+::selection {
+  background-color: rgb(var(--bb-color-primary-soft));
+  color: rgb(var(--bb-color-ink));
+}
+
+/* Inside dusk bands (FeatureBand, footer, announcement bar) text defaults to cream. */
+[data-surface="dusk"] {
+  color: rgb(var(--bb-color-on-dusk));
+}
+[data-surface="dusk"] ::selection {
+  background-color: rgb(var(--bb-color-gold-on-dusk));
+  color: rgb(var(--bb-color-dusk));
 }
 
 @media (prefers-reduced-motion: reduce) {

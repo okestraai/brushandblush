@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { CartLineType, CollectionAudience, InkProfile, KitType, OrderStatus, ShipmentStatus } from './enums';
-import { ConfigSelection } from './catalog';
+import { AddOnPick, ConfigSelection } from './catalog';
 
 /**
  * commerce lane (M3 configurator + pricing, M4 cart/checkout/orders/downloads, M8 fulfilment, Phase 2 group packs,
@@ -12,6 +12,10 @@ export const COMMERCE_ROUTES = {
   quote: (designId: string) => `/api/designs/${encodeURIComponent(designId)}/quote`,
   cart: '/api/cart',
   cartItems: '/api/cart/items',
+  /** Several lines in one write (the order builder: this scene plus "add another scene"); all or nothing. */
+  cartItemsBulk: '/api/cart/items/bulk',
+  /** What the cart would be with these lines added (server-priced, nothing saved): the order builder review step. */
+  cartPreview: '/api/cart/preview',
   cartItem: (id: string) => `/api/cart/items/${encodeURIComponent(id)}`,
   cartPromo: '/api/cart/promo',
   cartSupplyChoices: '/api/cart/supply-choices',
@@ -50,7 +54,7 @@ export const POLICY_TEXT = {
 
 // ─── Configurator quote (CFG-1..6, DIG-1) ──────────────────────────────────────
 
-export const ConfigField = z.enum(['kitType', 'size', 'medium', 'supplySet', 'copies']);
+export const ConfigField = z.enum(['kitType', 'size', 'medium', 'supplySet', 'copies', 'addOns', 'extraSupplySets']);
 export type ConfigField = z.infer<typeof ConfigField>;
 
 /** Partial selection; missing fields take the design's defaults (purchase.md §1). Size/medium accept id or code. */
@@ -61,6 +65,9 @@ export const QuoteRequest = z.object({
   supplySet: z.union([z.literal(12), z.literal(24)]).nullable().optional(),
   copies: z.number().int().min(1).max(1000).optional(),
   addOnIds: z.array(z.string().max(64)).max(20).optional(),
+  /** Extras with quantities; wins over `addOnIds` for the same id. */
+  addOns: z.array(AddOnPick).max(20).optional(),
+  extraSupplySets: z.number().int().min(0).max(10).optional(),
   /** The field the customer just changed: it wins; other fields move to the nearest valid value (§3.3). */
   touched: ConfigField.optional(),
 });
@@ -90,6 +97,41 @@ export const QuoteAdjustment = z.object({
 export type QuoteAdjustment = z.infer<typeof QuoteAdjustment>;
 
 export const PriceBreakdownLine = z.object({ label: z.string(), cents: z.number().int() });
+export type PriceBreakdownLine = z.infer<typeof PriceBreakdownLine>;
+
+/** Supplies & extras step: one extra the customer can add, with its server price and limits. */
+export const AddOnQuoteOption = z.object({
+  id: z.string(),
+  sku: z.string(),
+  name: z.string(),
+  /** frame = fits the chosen print size only; extra = anything else (brush set, apron, table cover). */
+  group: z.enum(['frame', 'extra']),
+  unitPriceCents: z.number().int(),
+  /** Chosen quantity in the current selection (0 = not chosen). */
+  qty: z.number().int(),
+  /** Most the line can take: frames one per copy; others ADD_ON_MAX_QTY; never more than in stock. */
+  maxQty: z.number().int(),
+  allowed: z.boolean(),
+  /** e.g. "Sold out right now". Null when allowed. */
+  reason: z.string().nullable(),
+  reasonCode: z.string().nullable(),
+  /** unitPriceCents x qty. */
+  lineCents: z.number().int(),
+});
+export type AddOnQuoteOption = z.infer<typeof AddOnQuoteOption>;
+
+/** Full kit only: more supply sets of the chosen medium and set size, on top of the included ones. */
+export const ExtraSupplySetOption = z.object({
+  supplyName: z.string(),
+  setSize: z.number().int(),
+  unitPriceCents: z.number().int(),
+  count: z.number().int(),
+  maxCount: z.number().int(),
+  allowed: z.boolean(),
+  reason: z.string().nullable(),
+  reasonCode: z.string().nullable(),
+});
+export type ExtraSupplySetOption = z.infer<typeof ExtraSupplySetOption>;
 
 export const QuoteResponse = z.object({
   designId: z.string(),
@@ -128,10 +170,26 @@ export const QuoteResponse = z.object({
   supplySetCount: z.number().int(),
   /** Custom designs only ($15 by default); 0 otherwise. Downloads of custom designs use the custom download price. */
   customSurchargeCents: z.number().int(),
+  /**
+   * Supplies & extras step (commerce, 2026-12-13). `addOns` lists only what this design can take at this size
+   * (the matching frame, kids-safe only for kids designs); empty for downloads. `extraSupplySet` is null unless Full kit.
+   */
+  extras: z.object({ addOns: z.array(AddOnQuoteOption), extraSupplySet: ExtraSupplySetOption.nullable(), extrasCents: z.number().int() }),
 });
 export type QuoteResponse = z.infer<typeof QuoteResponse>;
 
 // ─── Cart (CHK-1, CHK-5, CHK-8, CFG-5, CFG-7, CFG-8) ────────────────────────────
+
+export interface CartLineAddOn {
+  id: string;
+  sku: string;
+  name: string;
+  qty: number;
+  unitPriceCents: number;
+  totalCents: number;
+  /** Frames only: the size the frame fits. */
+  fitsSizeLabel: string | null;
+}
 
 export const CartLineStatus = z.enum(['ok', 'retired', 'supply_sold_out', 'price_changed', 'unavailable']);
 export type CartLineStatus = z.infer<typeof CartLineStatus>;
@@ -159,6 +217,14 @@ export interface CartLine {
   supplySet: 12 | 24 | null;
   copies: number;
   addOnIds: string[];
+  /** Extras on this line with their current server prices (commerce, 2026-12-13). */
+  addOns: CartLineAddOn[];
+  /** Full kit: supply sets on top of the included ones. */
+  extraSupplySets: number;
+  /** Current server price breakdown for the line (same labels as the quote). Empty for group-pack parents. */
+  breakdown: PriceBreakdownLine[];
+  /** Cart preview only: this line is new (or changed) in the preview and not saved yet. */
+  draft: boolean;
   /** Current server price for the whole line (all copies). */
   lineTotalCents: number;
   /** Line price when added / last accepted, set only when it differs (CHK-8, EC-CART-03). */
@@ -227,12 +293,29 @@ export const AddCartItemRequest = ConfigSelection.extend({
 });
 export type AddCartItemRequest = z.infer<typeof AddCartItemRequest>;
 
+const SupplyAnswers = z.array(z.object({ mediumId: z.string().max(64), choice: z.enum(['share', 'each']) })).max(10).default([]);
+
+/** Bulk add (order builder): every line is checked first, then all are written in one transaction. */
+export const AddCartItemsRequest = z.object({
+  lines: z.array(AddCartItemRequest).min(1).max(10),
+  /** CFG-5 answers given on the review step, applied after the lines are added. */
+  supplyChoices: SupplyAnswers,
+});
+export type AddCartItemsRequest = z.infer<typeof AddCartItemsRequest>;
+
+/** Server-priced preview of the cart with these lines added (nothing is saved). Same merge rules as adding. */
+export const CartPreviewRequest = z.object({ lines: z.array(AddCartItemRequest).min(1).max(10), supplyChoices: SupplyAnswers });
+export type CartPreviewRequest = z.infer<typeof CartPreviewRequest>;
+
 export const UpdateCartItemRequest = z
   .object({
     copies: z.number().int().min(1).max(1000).optional(),
     supplySet: z.union([z.literal(12), z.literal(24)]).nullable().optional(),
     kitType: KitType.optional(),
     destination: z.union([z.literal(0), z.literal(1)]).optional(),
+    /** Replaces the line's extras (send [] to remove them all). */
+    addOns: z.array(AddOnPick).max(20).optional(),
+    extraSupplySets: z.number().int().min(0).max(10).optional(),
   })
   .refine((v) => Object.keys(v).length > 0, 'Nothing to change');
 export type UpdateCartItemRequest = z.infer<typeof UpdateCartItemRequest>;
@@ -399,6 +482,9 @@ export interface OrderItemDto {
   kitType: KitType;
   copies: number;
   lineTotalCents: number;
+  /** Extras snapshot (commerce, 2026-12-13). */
+  addOns: Array<{ name: string; qty: number }>;
+  extraSupplySets: number;
 }
 
 export interface ShipmentDto {

@@ -1,0 +1,3311 @@
+{
+ "_doc": "Showcase sample art: built by pipeline/scripts/sample-art.ts from showcase-scenes.json. Job ids are Higgsfield jobs; gate = SIZE-1 result.",
+ "designs": [
+  {
+   "slug": "beach-umbrella-afternoon",
+   "collection": "couples",
+   "category": "at-the-beach",
+   "detail": "intricate",
+   "orientation": "portrait",
+   "pairing": "two_men",
+   "scene": "relaxing on beach towels under a big striped umbrella, a cooler and sandals beside them, gentle waves behind",
+   "outlinePrompt": "Colouring page line art of two men, both adults, relaxing on beach towels under a big striped umbrella, a cooler and sandals beside them, gentle waves behind. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two men, both adults, relaxing on beach towels under a big striped umbrella, a cooler and sandals beside them, gentle waves behind. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "cf87dec4-15b8-4c55-a1e8-9af01146528d",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "bba4e033396bf601",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "5751ea3b-ed8c-40ef-8f41-500018e742b3"
+  },
+  {
+   "slug": "sandcastle-builders",
+   "collection": "couples",
+   "category": "at-the-beach",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "scene": "kneeling on the sand building a big sandcastle together with a bucket and spade, the sea behind them",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, kneeling on the sand building a big sandcastle together with a bucket and spade, the sea behind them. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, kneeling on the sand building a big sandcastle together with a bucket and spade, the sea behind them. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "c6878fb2-d52f-46eb-8f99-61fc22b4d950",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "8ce88fd0b706793a",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "6f86cfe5-0fe9-4583-8460-181cce6ce9f9"
+  },
+  {
+   "slug": "shoreline-footprints",
+   "collection": "couples",
+   "category": "at-the-beach",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "two_women",
+   "scene": "walking barefoot hand in hand along the shoreline, a trail of footprints behind them, a low sun over the sea",
+   "outlinePrompt": "Colouring page line art of two women, both adults, walking barefoot hand in hand along the shoreline, a trail of footprints behind them, a low sun over the sea. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two women, both adults, walking barefoot hand in hand along the shoreline, a trail of footprints behind them, a low sun over the sea. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Apricot glow (#F2B880), Dusk rose (#D98C8C), Sunset coral (#E8735A), Plum shadow (#5B3A55), Twilight blue (#3E4C7A), Gold leaf (#C9A15B). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Apricot glow",
+      "hex": "#F2B880"
+     },
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Sunset coral",
+      "hex": "#E8735A"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Twilight blue",
+      "hex": "#3E4C7A"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     }
+    ],
+    "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
+   },
+   "outlineJobId": "a972cdbc-3b36-483c-8722-b76d09c90f4f",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "a402d0cbdbcf899e",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "aeefef96-7f93-41b2-a9e8-d86294b12c8b"
+  },
+  {
+   "slug": "blanket-fort",
+   "collection": "couples",
+   "category": "cuddling-at-home",
+   "detail": "simple",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "scene": "cuddled up inside a blanket fort in the living room with cushions, a bowl of popcorn and a string of fairy lights",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, cuddled up inside a blanket fort in the living room with cushions, a bowl of popcorn and a string of fairy lights. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, cuddled up inside a blanket fort in the living room with cushions, a bowl of popcorn and a string of fairy lights. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "65f9e47f-7d5a-4c40-8325-63191e6b47e6",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "b7ae8091d2e28f1b",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "5f045943-daf5-4798-8895-322ff5c5ca47"
+  },
+  {
+   "slug": "reading-together",
+   "collection": "couples",
+   "category": "cuddling-at-home",
+   "detail": "intricate",
+   "orientation": "landscape",
+   "pairing": "two_men",
+   "scene": "reading books side by side on a cosy armchair, a tall bookshelf, a lamp and a sleeping cat nearby",
+   "outlinePrompt": "Colouring page line art of two men, both adults, reading books side by side on a cosy armchair, a tall bookshelf, a lamp and a sleeping cat nearby. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two men, both adults, reading books side by side on a cosy armchair, a tall bookshelf, a lamp and a sleeping cat nearby. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "5f9f4b19-eb98-4c9d-96de-add2f5a15d89",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "9094b8cb7e46c277",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "98c8a840-870a-4750-92c2-59bb8a7e6ed4"
+  },
+  {
+   "slug": "sunday-sofa",
+   "collection": "couples",
+   "category": "cuddling-at-home",
+   "detail": "medium",
+   "orientation": "portrait",
+   "pairing": "two_women",
+   "scene": "curled up together on a sofa under a knitted throw, holding mugs of tea, a potted plant and a window with plain panes",
+   "outlinePrompt": "Colouring page line art of two women, both adults, curled up together on a sofa under a knitted throw, holding mugs of tea, a potted plant and a window with plain panes. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two women, both adults, curled up together on a sofa under a knitted throw, holding mugs of tea, a potted plant and a window with plain panes. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "563eb2a0-6e82-4cea-a37d-b6a34d68ca7d",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "ad05decae0d26e64",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "af318dab-8bf8-4def-ac92-870e194679a6"
+  },
+  {
+   "slug": "candlelit-dinner",
+   "collection": "couples",
+   "category": "date-night",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "scene": "sitting across a small table at a candlelit dinner, two glasses raised in a toast, a vase with one rose",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, sitting across a small table at a candlelit dinner, two glasses raised in a toast, a vase with one rose. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, sitting across a small table at a candlelit dinner, two glasses raised in a toast, a vase with one rose. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "ed433b03-b549-45f0-b315-1ab478f72658",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "aef28dd124826e6d",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "e420b9dd-dc8e-4f0b-a6dc-4317498360bf"
+  },
+  {
+   "slug": "cooking-side-by-side",
+   "collection": "couples",
+   "category": "date-night",
+   "detail": "intricate",
+   "orientation": "portrait",
+   "pairing": "two_men",
+   "scene": "cooking side by side in a home kitchen, stirring a pot and chopping vegetables, pans hanging above",
+   "outlinePrompt": "Colouring page line art of two men, both adults, cooking side by side in a home kitchen, stirring a pot and chopping vegetables, pans hanging above. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two men, both adults, cooking side by side in a home kitchen, stirring a pot and chopping vegetables, pans hanging above. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "0ff2362b-6cd3-4d29-b02b-ce7a0bba7f96",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "a9ac2ac3c649fc33",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "30bcd061-b19c-42c0-9028-42edd6675d0d"
+  },
+  {
+   "slug": "slow-dance",
+   "collection": "couples",
+   "category": "date-night",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "two_women",
+   "scene": "slow dancing in a living room, a record player on a side table and musical notes floating in the air",
+   "outlinePrompt": "Colouring page line art of two women, both adults, slow dancing in a living room, a record player on a side table and musical notes floating in the air. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two women, both adults, slow dancing in a living room, a record player on a side table and musical notes floating in the air. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "136672fa-c551-439d-948a-3d74737be10d",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "f233a04cd6c7f60c",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "89fe46eb-f20a-49fd-8552-1aa9cb16dbe1"
+  },
+  {
+   "slug": "kiss-in-the-rain",
+   "collection": "couples",
+   "category": "kisses",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "existing": true,
+   "scene": "kissing under a shared umbrella in the rain, puddles at their feet",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, kissing under a shared umbrella in the rain, puddles at their feet. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, kissing under a shared umbrella in the rain, puddles at their feet. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "referenceMediaId": "e00c64d5-cc5b-4930-9870-f33146ca903f",
+   "colouredJobId": "6fd913ca-f2a9-4ad5-abb6-bdebdedff803"
+  },
+  {
+   "slug": "forehead-kiss",
+   "collection": "couples",
+   "category": "kisses",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "two_women",
+   "existing": true,
+   "scene": "a gentle forehead kiss among flowers",
+   "outlinePrompt": "Colouring page line art of two women, both adults, a gentle forehead kiss among flowers. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two women, both adults, a gentle forehead kiss among flowers. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "referenceMediaId": "ef8cf366-6415-48cd-9d5e-0cd2910a9909",
+   "colouredJobId": "dfc1aaf9-5060-4e59-9aca-f93c5ea2e88b"
+  },
+  {
+   "slug": "midnight-kiss",
+   "collection": "couples",
+   "category": "kisses",
+   "detail": "intricate",
+   "orientation": "portrait",
+   "pairing": "two_men",
+   "scene": "sharing a kiss at midnight on a balcony on New Year's Eve, fireworks bursting in the sky over a city of plain building shapes",
+   "outlinePrompt": "Colouring page line art of two men, both adults, sharing a kiss at midnight on a balcony on New Year's Eve, fireworks bursting in the sky over a city of plain building shapes. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two men, both adults, sharing a kiss at midnight on a balcony on New Year's Eve, fireworks bursting in the sky over a city of plain building shapes. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Pine green (#3F6B54), Berry red (#B3404A), Candle gold (#E3B65B), Snow blue (#C9DCEB), Cocoa (#7A5240), Warm ivory (#F3E6D3). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Pine green",
+      "hex": "#3F6B54"
+     },
+     {
+      "name": "Berry red",
+      "hex": "#B3404A"
+     },
+     {
+      "name": "Candle gold",
+      "hex": "#E3B65B"
+     },
+     {
+      "name": "Snow blue",
+      "hex": "#C9DCEB"
+     },
+     {
+      "name": "Cocoa",
+      "hex": "#7A5240"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     }
+    ],
+    "notes": "Light the scene with candle gold first, then the greens and reds. Leave some white for snow and highlights."
+   },
+   "outlineJobId": "2cb133a4-cbb5-4e25-bc5a-3aa77712795b",
+   "outlineTemplate": 4,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "b6701047bd1de2b6",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "5a2535ca-05e7-43f0-8295-d43780124c17"
+  },
+  {
+   "slug": "first-letter",
+   "collection": "couples",
+   "category": "love-stories",
+   "detail": "simple",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "existing": true,
+   "scene": "reading a love letter together",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, reading a love letter together. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, reading a love letter together. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "referenceMediaId": "05e1286f-5a16-4b0e-837f-254bf1438b25",
+   "colouredJobId": "f7213df4-a08f-4bae-ba77-a07c214c5e58"
+  },
+  {
+   "slug": "pages-of-us",
+   "collection": "couples",
+   "category": "love-stories",
+   "detail": "intricate",
+   "orientation": "landscape",
+   "pairing": "two_men",
+   "existing": true,
+   "scene": "looking through a photo album together",
+   "outlinePrompt": "Colouring page line art of two men, both adults, looking through a photo album together. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two men, both adults, looking through a photo album together. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "referenceMediaId": "3a020135-60eb-46ec-b073-de54f66c7261",
+   "colouredJobId": "1fb7bd89-48e5-4f08-987e-378b70f02bbe"
+  },
+  {
+   "slug": "the-long-way-home",
+   "collection": "couples",
+   "category": "love-stories",
+   "detail": "medium",
+   "orientation": "portrait",
+   "pairing": "two_women",
+   "existing": true,
+   "scene": "walking home together down a country lane",
+   "outlinePrompt": "Colouring page line art of two women, both adults, walking home together down a country lane. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two women, both adults, walking home together down a country lane. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "referenceMediaId": "bed87a23-a0de-49c2-9f3c-6bcd77c068e1",
+   "colouredJobId": "57d5d117-99be-45e9-afd5-782785f1e908"
+  },
+  {
+   "slug": "the-proposal",
+   "collection": "couples",
+   "category": "milestones",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "scene": "one kneeling to propose with a ring box, the other delighted, in a park with a big tree and a few heart-shaped balloons",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, one kneeling to propose with a ring box, the other delighted, in a park with a big tree and a few heart-shaped balloons. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, one kneeling to propose with a ring box, the other delighted, in a park with a big tree and a few heart-shaped balloons. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "b05976fe-d32e-411f-90b8-49156f473e7b",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "aa99c7e17cc8e246",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "31007bc8-50b5-46e0-90b3-fe93c4206748"
+  },
+  {
+   "slug": "keys-to-our-first-home",
+   "collection": "couples",
+   "category": "milestones",
+   "detail": "intricate",
+   "orientation": "portrait",
+   "pairing": "two_men",
+   "scene": "standing at the front door of their first house holding up a key, moving boxes and a potted plant on the steps",
+   "outlinePrompt": "Colouring page line art of two men, both adults, standing at the front door of their first house holding up a key, moving boxes and a potted plant on the steps. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two men, both adults, standing at the front door of their first house holding up a key, moving boxes and a potted plant on the steps. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "998365ef-418a-4adc-abe2-7637e2cd1113",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "b2b39dca69c8892e",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "50f164f2-8ffc-46fb-9213-8b84306bd79c"
+  },
+  {
+   "slug": "wedding-day",
+   "collection": "couples",
+   "category": "milestones",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "two_women",
+   "scene": "on their wedding day under a flower arch, both in wedding dresses, holding bouquets and smiling",
+   "outlinePrompt": "Colouring page line art of two women, both adults, on their wedding day under a flower arch, both in wedding dresses, holding bouquets and smiling. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two women, both adults, on their wedding day under a flower arch, both in wedding dresses, holding bouquets and smiling. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "98403bc0-935a-41ca-a53c-430df76f6523",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "ae3cd5a4a19236f1",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "22dff1aa-07fa-437a-ac22-1fe8ee2b06de"
+  },
+  {
+   "slug": "lakeside-evening",
+   "collection": "couples",
+   "category": "nature-and-sunsets",
+   "detail": "intricate",
+   "orientation": "portrait",
+   "pairing": "two_men",
+   "existing": true,
+   "scene": "sitting on a jetty at a mountain lake in the evening",
+   "outlinePrompt": "Colouring page line art of two men, both adults, sitting on a jetty at a mountain lake in the evening. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two men, both adults, sitting on a jetty at a mountain lake in the evening. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Apricot glow (#F2B880), Dusk rose (#D98C8C), Sunset coral (#E8735A), Plum shadow (#5B3A55), Twilight blue (#3E4C7A), Gold leaf (#C9A15B). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Apricot glow",
+      "hex": "#F2B880"
+     },
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Sunset coral",
+      "hex": "#E8735A"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Twilight blue",
+      "hex": "#3E4C7A"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     }
+    ],
+    "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
+   },
+   "referenceMediaId": "10c62bc2-f6f1-4739-bb9d-2ac820fe8d4f",
+   "colouredJobId": "7a13119a-5839-40d8-99aa-96e073f65224"
+  },
+  {
+   "slug": "sunset-over-the-dunes",
+   "collection": "couples",
+   "category": "nature-and-sunsets",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "existing": true,
+   "scene": "watching the sun set over the sea from sand dunes",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, watching the sun set over the sea from sand dunes. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, watching the sun set over the sea from sand dunes. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Apricot glow (#F2B880), Dusk rose (#D98C8C), Sunset coral (#E8735A), Plum shadow (#5B3A55), Twilight blue (#3E4C7A), Gold leaf (#C9A15B). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Apricot glow",
+      "hex": "#F2B880"
+     },
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Sunset coral",
+      "hex": "#E8735A"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Twilight blue",
+      "hex": "#3E4C7A"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     }
+    ],
+    "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
+   },
+   "referenceMediaId": "15c4f37f-9889-4357-b218-2ea89718ffbd",
+   "colouredJobId": "45b97eb9-fe9f-474b-a3f9-53c48d8470c8"
+  },
+  {
+   "slug": "under-the-old-oak",
+   "collection": "couples",
+   "category": "nature-and-sunsets",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "two_women",
+   "existing": true,
+   "scene": "a picnic under an old oak tree",
+   "outlinePrompt": "Colouring page line art of two women, both adults, a picnic under an old oak tree. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two women, both adults, a picnic under an old oak tree. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Apricot glow (#F2B880), Dusk rose (#D98C8C), Sunset coral (#E8735A), Plum shadow (#5B3A55), Twilight blue (#3E4C7A), Gold leaf (#C9A15B). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Apricot glow",
+      "hex": "#F2B880"
+     },
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Sunset coral",
+      "hex": "#E8735A"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Twilight blue",
+      "hex": "#3E4C7A"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     }
+    ],
+    "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
+   },
+   "referenceMediaId": "29546f5b-d90b-4f25-b69c-a2059c50cef3",
+   "colouredJobId": "c8127bb7-e1fa-4f55-b0d4-9a864217fd31"
+  },
+  {
+   "slug": "moon-over-the-bay",
+   "collection": "couples",
+   "category": "paint-night-scenery",
+   "detail": "intricate",
+   "orientation": "portrait",
+   "pairing": "two_men",
+   "existing": true,
+   "scene": "a full moon over a quiet bay",
+   "outlinePrompt": "Colouring page line art of two men, both adults, a full moon over a quiet bay. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two men, both adults, a full moon over a quiet bay. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Apricot glow (#F2B880), Dusk rose (#D98C8C), Sunset coral (#E8735A), Plum shadow (#5B3A55), Twilight blue (#3E4C7A), Gold leaf (#C9A15B). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Apricot glow",
+      "hex": "#F2B880"
+     },
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Sunset coral",
+      "hex": "#E8735A"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Twilight blue",
+      "hex": "#3E4C7A"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     }
+    ],
+    "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
+   },
+   "referenceMediaId": "681ef4c7-83fd-4c82-b220-06a8f70d0d06",
+   "colouredJobId": "d0b28743-9ab6-4342-9c13-f5badb011496"
+  },
+  {
+   "slug": "palms-at-golden-hour",
+   "collection": "couples",
+   "category": "paint-night-scenery",
+   "detail": "medium",
+   "orientation": "landscape",
+   "pairing": "two_women",
+   "existing": true,
+   "scene": "palm trees at golden hour by the sea",
+   "outlinePrompt": "Colouring page line art of two women, both adults, palm trees at golden hour by the sea. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two women, both adults, palm trees at golden hour by the sea. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Apricot glow (#F2B880), Dusk rose (#D98C8C), Sunset coral (#E8735A), Plum shadow (#5B3A55), Twilight blue (#3E4C7A), Gold leaf (#C9A15B). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Apricot glow",
+      "hex": "#F2B880"
+     },
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Sunset coral",
+      "hex": "#E8735A"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Twilight blue",
+      "hex": "#3E4C7A"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     }
+    ],
+    "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
+   },
+   "referenceMediaId": "ce0592cc-2d49-4317-ae6c-d6f29762040a",
+   "colouredJobId": "a2756120-e899-4e2b-a92d-273f4958fc89"
+  },
+  {
+   "slug": "skyline-at-sundown",
+   "collection": "couples",
+   "category": "paint-night-scenery",
+   "detail": "simple",
+   "orientation": "portrait",
+   "pairing": "woman_man",
+   "existing": true,
+   "scene": "a city skyline at sundown seen across the water",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, a city skyline at sundown seen across the water. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, a city skyline at sundown seen across the water. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Apricot glow (#F2B880), Dusk rose (#D98C8C), Sunset coral (#E8735A), Plum shadow (#5B3A55), Twilight blue (#3E4C7A), Gold leaf (#C9A15B). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Apricot glow",
+      "hex": "#F2B880"
+     },
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Sunset coral",
+      "hex": "#E8735A"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Twilight blue",
+      "hex": "#3E4C7A"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     }
+    ],
+    "notes": "Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint the figures and land in plum shadow, and touch the water with gold leaf where the light reflects."
+   },
+   "referenceMediaId": "bd812171-56c7-4c6b-88f8-b5a58f9b205d",
+   "colouredJobId": "39422e9c-7807-443a-9272-868b2cece405"
+  },
+  {
+   "slug": "holiday-lights",
+   "collection": "couples",
+   "category": "seasonal",
+   "detail": "medium",
+   "orientation": "portrait",
+   "pairing": "two_women",
+   "scene": "hanging holiday lights on a decorated tree together, wrapped presents at its base, snow falling outside",
+   "outlinePrompt": "Colouring page line art of two women, both adults, hanging holiday lights on a decorated tree together, wrapped presents at its base, snow falling outside. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two women, both adults, hanging holiday lights on a decorated tree together, wrapped presents at its base, snow falling outside. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Pine green (#3F6B54), Berry red (#B3404A), Candle gold (#E3B65B), Snow blue (#C9DCEB), Cocoa (#7A5240), Warm ivory (#F3E6D3). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Pine green",
+      "hex": "#3F6B54"
+     },
+     {
+      "name": "Berry red",
+      "hex": "#B3404A"
+     },
+     {
+      "name": "Candle gold",
+      "hex": "#E3B65B"
+     },
+     {
+      "name": "Snow blue",
+      "hex": "#C9DCEB"
+     },
+     {
+      "name": "Cocoa",
+      "hex": "#7A5240"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     }
+    ],
+    "notes": "Light the scene with candle gold first, then the greens and reds. Leave some white for snow and highlights."
+   },
+   "outlineJobId": "7263ab1d-e23c-4291-87a6-ab2640d2e25d",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "bc82b7cb48d1ad2c",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "0fe90a2a-18f7-466d-862b-a6296850f305"
+  },
+  {
+   "slug": "pumpkin-patch",
+   "collection": "couples",
+   "category": "seasonal",
+   "detail": "intricate",
+   "orientation": "landscape",
+   "pairing": "two_men",
+   "scene": "choosing pumpkins in an autumn pumpkin patch, a wheelbarrow, hay bales and a wooden fence",
+   "outlinePrompt": "Colouring page line art of two men, both adults, choosing pumpkins in an autumn pumpkin patch, a wheelbarrow, hay bales and a wooden fence. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two men, both adults, choosing pumpkins in an autumn pumpkin patch, a wheelbarrow, hay bales and a wooden fence. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "2c802aa0-e887-4cde-a945-cefcf5f1a3a0",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "8cc98f83bf3084db",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "25819327-93cc-4fd2-bcdc-df095a341812"
+  },
+  {
+   "slug": "valentines-picnic",
+   "collection": "couples",
+   "category": "seasonal",
+   "detail": "simple",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "scene": "a Valentine's picnic on a blanket with a basket, a heart-shaped cake and big balloons",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, a Valentine's picnic on a blanket with a basket, a heart-shaped cake and big balloons. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, a Valentine's picnic on a blanket with a basket, a heart-shaped cake and big balloons. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "70f2f02f-03ab-4549-a57c-872040bc7831",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "eb98e6cc0d33328d",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "1d758658-b98f-49a3-b0b8-525a411a0fe0"
+  },
+  {
+   "slug": "rooftop-in-paris",
+   "collection": "couples",
+   "category": "travel-and-cities",
+   "detail": "simple",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "scene": "sitting on a Paris rooftop with croissants and coffee, the Eiffel Tower as a simple shape in the distance",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, sitting on a Paris rooftop with croissants and coffee, the Eiffel Tower as a simple shape in the distance. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, sitting on a Paris rooftop with croissants and coffee, the Eiffel Tower as a simple shape in the distance. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "94b7f7f7-5996-4b26-a4fd-4e9fb2c40509",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "aed6810933dc3ae6",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "8ef04ca5-439d-4690-b5a0-57ef0e9534f1"
+  },
+  {
+   "slug": "tokyo-lanterns",
+   "collection": "couples",
+   "category": "travel-and-cities",
+   "detail": "intricate",
+   "orientation": "landscape",
+   "pairing": "two_men",
+   "scene": "walking down a Tokyo street lined with large paper lanterns, cherry blossom branches above, plain building shapes",
+   "outlinePrompt": "Colouring page line art of two men, both adults, walking down a Tokyo street lined with large paper lanterns, cherry blossom branches above, plain building shapes. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two men, both adults, walking down a Tokyo street lined with large paper lanterns, cherry blossom branches above, plain building shapes. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "303a871f-6544-4a73-bdbc-d3c294585c2b",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "bc5b902bfa1fb410",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "f5586965-3ce4-4e33-8603-6f2ef49dd5ed"
+  },
+  {
+   "slug": "venice-gondola",
+   "collection": "couples",
+   "category": "travel-and-cities",
+   "detail": "medium",
+   "orientation": "portrait",
+   "pairing": "two_women",
+   "scene": "riding a gondola along a Venice canal under an arched bridge, plain building shapes along the water",
+   "outlinePrompt": "Colouring page line art of two women, both adults, riding a gondola along a Venice canal under an arched bridge, plain building shapes along the water. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two women, both adults, riding a gondola along a Venice canal under an arched bridge, plain building shapes along the water. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "465a5db4-bab8-4e40-a4b0-e1ff777b441f",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "bfe9d3009642d987",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "30171e2f-43b1-4c4a-97ac-00f07ac99445"
+  },
+  {
+   "slug": "autumn-stroll",
+   "collection": "couples",
+   "category": "walks-and-strolls",
+   "detail": "simple",
+   "orientation": "landscape",
+   "pairing": "woman_man",
+   "scene": "strolling arm in arm along a park path with big autumn trees and a few large falling leaves",
+   "outlinePrompt": "Colouring page line art of a woman and a man, both adults, strolling arm in arm along a park path with big autumn trees and a few large falling leaves. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a woman and a man, both adults, strolling arm in arm along a park path with big autumn trees and a few large falling leaves. Warm, wholesome, fully clothed adults. Simple composition with large open areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "e9d97d50-6b0e-428b-bab6-aa7c5482f24c",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "b205eacdcda9d072",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "81cd897f-f7d5-40ae-8cda-380eea7049d2"
+  },
+  {
+   "slug": "hand-in-hand-on-the-pier",
+   "collection": "couples",
+   "category": "walks-and-strolls",
+   "detail": "medium",
+   "orientation": "portrait",
+   "pairing": "two_women",
+   "scene": "walking hand in hand along a wooden pier, seagulls and a lighthouse at the end",
+   "outlinePrompt": "Colouring page line art of two women, both adults, walking hand in hand along a wooden pier, seagulls and a lighthouse at the end. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two women, both adults, walking hand in hand along a wooden pier, seagulls and a lighthouse at the end. Warm, wholesome, fully clothed adults. Moderate detail with medium-sized areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "eb4bd21b-d88d-401d-9d9a-d05488c25147",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "eefe948385a43c34",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "3107dc8a-4d5a-426f-bffa-f8f937bbb033"
+  },
+  {
+   "slug": "park-bench-pause",
+   "collection": "couples",
+   "category": "walks-and-strolls",
+   "detail": "intricate",
+   "orientation": "landscape",
+   "pairing": "two_men",
+   "scene": "resting on a park bench feeding ducks by a pond, a lamp post and trees around them",
+   "outlinePrompt": "Colouring page line art of two men, both adults, resting on a park bench feeding ducks by a pond, a lamp post and trees around them. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: two men, both adults, resting on a park bench feeding ducks by a pond, a lamp post and trees around them. Warm, wholesome, fully clothed adults. Intricate detail with many small areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: soft watercolour and coloured-pencil finish, like a beautifully completed paint-night canvas. Colours stay inside the lines. Natural, varied skin tones and natural hair colours. Main palette: Dusk rose (#D98C8C), Warm ivory (#F3E6D3), Sea glass (#9CC5B8), Plum shadow (#5B3A55), Gold leaf (#C9A15B), Soft sky (#A9C4E2). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Dusk rose",
+      "hex": "#D98C8C"
+     },
+     {
+      "name": "Warm ivory",
+      "hex": "#F3E6D3"
+     },
+     {
+      "name": "Sea glass",
+      "hex": "#9CC5B8"
+     },
+     {
+      "name": "Plum shadow",
+      "hex": "#5B3A55"
+     },
+     {
+      "name": "Gold leaf",
+      "hex": "#C9A15B"
+     },
+     {
+      "name": "Soft sky",
+      "hex": "#A9C4E2"
+     }
+    ],
+    "notes": "Start with the background, then skin and clothing, then the small details. Keep plum shadow for hair and the darkest folds."
+   },
+   "outlineJobId": "369bb092-191f-43b1-a21c-4d74caf78eee",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "bcf98bcd892ecc10",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "22f7e935-cb6e-47d1-aef7-344a6249835f"
+  },
+  {
+   "slug": "1-to-10-garden",
+   "collection": "kids",
+   "category": "alphabet-and-numbers",
+   "detail": "medium",
+   "orientation": "portrait",
+   "ageBand": "age_9_12",
+   "scene": "a garden with ten things to count: one sun, two birds, three butterflies, four flowers, five ladybirds, big and easy to count, no written numbers",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a garden with ten things to count: one sun, two birds, three butterflies, four flowers, five ladybirds, big and easy to count, no written numbers. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a garden with ten things to count: one sun, two birds, three butterflies, four flowers, five ladybirds, big and easy to count, no written numbers. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "1163cefa-3eb5-4a8f-ad57-c41abd89eedc",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "size_not_colourable:5x7"
+    ],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "afb5e0f0830cafa2",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "a2647f00-60b2-4eac-86dd-93d093d56494"
+  },
+  {
+   "slug": "a-is-for-apple",
+   "collection": "kids",
+   "category": "alphabet-and-numbers",
+   "detail": "simple",
+   "orientation": "portrait",
+   "ageBand": "age_3_5",
+   "scene": "a big smiling apple with a leaf next to a large bubble letter A drawn as an outline shape",
+   "allowLetters": true,
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a big smiling apple with a leaf next to a large bubble letter A drawn as an outline shape. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no other text, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a big smiling apple with a leaf next to a large bubble letter A drawn as an outline shape. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "a7c1a9b5-d428-4790-85c6-23f8a222869d",
+   "outlineTemplate": 4,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "c3cd82b0372f684f",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "8e11e970-607c-4aaa-a93c-6681a63a4265"
+  },
+  {
+   "slug": "counting-ducks",
+   "collection": "kids",
+   "category": "alphabet-and-numbers",
+   "detail": "simple",
+   "orientation": "landscape",
+   "ageBand": "age_6_8",
+   "scene": "a mother duck leading five ducklings across a pond with lily pads, easy to count",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a mother duck leading five ducklings across a pond with lily pads, easy to count. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a mother duck leading five ducklings across a pond with lily pads, easy to count. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "c421adf2-39f8-4b83-b3e3-eac0814e44bb",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions",
+     "size_not_colourable:5x7"
+    ],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "83ed8039f6932f0d",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "01e381a1-52d1-4ae4-a5f9-4cf3b6d5563c"
+  },
+  {
+   "slug": "friendly-fox",
+   "collection": "kids",
+   "category": "animals",
+   "detail": "simple",
+   "orientation": "portrait",
+   "ageBand": "age_3_5",
+   "existing": true,
+   "scene": "a friendly smiling fox sitting in a meadow",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a friendly smiling fox sitting in a meadow. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a friendly smiling fox sitting in a meadow. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "referenceMediaId": "bc132cca-47c7-4fb9-90f2-2a7757e14587",
+   "colouredJobId": "e7875de8-8958-4788-aac8-d0d440a912da"
+  },
+  {
+   "slug": "busy-beavers",
+   "collection": "kids",
+   "category": "animals",
+   "detail": "medium",
+   "orientation": "portrait",
+   "ageBand": "age_9_12",
+   "scene": "two cheerful beavers building a dam of logs across a stream, trees and rocks around them",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, two cheerful beavers building a dam of logs across a stream, trees and rocks around them. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, two cheerful beavers building a dam of logs across a stream, trees and rocks around them. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "42549ef4-6f48-4200-b427-244a0fe7fa9f",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "size_not_colourable:5x7",
+     "size_not_colourable:8x10"
+    ],
+    "offered": [
+     "11x14",
+     "16x20"
+    ],
+    "phash": "c98f962a057dea89",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "573c2a98-9cfd-4f7d-910c-5281de6d2f5e"
+  },
+  {
+   "slug": "jungle-parade",
+   "collection": "kids",
+   "category": "animals",
+   "detail": "simple",
+   "orientation": "landscape",
+   "ageBand": "age_3_5",
+   "scene": "a happy parade of an elephant, a giraffe and a monkey walking in a line through big jungle leaves",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a happy parade of an elephant, a giraffe and a monkey walking in a line through big jungle leaves. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a happy parade of an elephant, a giraffe and a monkey walking in a line through big jungle leaves. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "c91c3cb3-35f7-491b-9a3d-a9cb2df439a9",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "cfa49c599a12936d",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "55a71afb-a2e8-4706-9133-818858e798dd"
+  },
+  {
+   "slug": "castle-in-the-clouds",
+   "collection": "kids",
+   "category": "fantasy-and-fairy-tales",
+   "detail": "simple",
+   "orientation": "portrait",
+   "ageBand": "age_6_8",
+   "existing": true,
+   "scene": "a fairy-tale castle on clouds with a rainbow",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a fairy-tale castle on clouds with a rainbow. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a fairy-tale castle on clouds with a rainbow. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "referenceMediaId": "51aff250-ea50-4066-a566-6f97afdbae0f",
+   "colouredJobId": "0ee776df-1ed2-4145-b75f-d95393339c09"
+  },
+  {
+   "slug": "fairy-garden",
+   "collection": "kids",
+   "category": "fantasy-and-fairy-tales",
+   "detail": "simple",
+   "orientation": "portrait",
+   "ageBand": "age_3_5",
+   "scene": "a little fairy with big wings sitting on a giant mushroom among large flowers",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a little fairy with big wings sitting on a giant mushroom among large flowers. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a little fairy with big wings sitting on a giant mushroom among large flowers. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "679a5cc2-12af-4cac-b03b-3cfb1c881d45",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "aae44ca1eaccb393",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "1574e68f-b496-422f-93e4-4aadd1d62a40"
+  },
+  {
+   "slug": "friendly-dragon",
+   "collection": "kids",
+   "category": "fantasy-and-fairy-tales",
+   "detail": "medium",
+   "orientation": "landscape",
+   "ageBand": "age_9_12",
+   "scene": "a friendly smiling dragon curled up beside a small castle on a hill, puffing a heart-shaped cloud",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a friendly smiling dragon curled up beside a small castle on a hill, puffing a heart-shaped cloud. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a friendly smiling dragon curled up beside a small castle on a hill, puffing a heart-shaped cloud. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "0c793b19-6c5e-47be-9259-086d5ac9c618",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "size_not_colourable:5x7"
+    ],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "baf6c1c7c1528f06",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "03b9e735-709f-4de5-83a0-1691c62389b2"
+  },
+  {
+   "slug": "baby-t-rex-hatching",
+   "collection": "kids",
+   "category": "dinosaurs",
+   "detail": "medium",
+   "orientation": "portrait",
+   "ageBand": "age_9_12",
+   "scene": "a baby T-rex hatching from a cracked egg in a nest, ferns and a volcano in the background",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a baby T-rex hatching from a cracked egg in a nest, ferns and a volcano in the background. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a baby T-rex hatching from a cracked egg in a nest, ferns and a volcano in the background. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "729156c4-dd02-4d42-abbb-307e447c3753",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "size_not_colourable:5x7"
+    ],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "82b6994e3457e173",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "b5b089bc-2897-4e91-badf-13206114a3d0"
+  },
+  {
+   "slug": "dino-volcano",
+   "collection": "kids",
+   "category": "dinosaurs",
+   "detail": "simple",
+   "orientation": "landscape",
+   "ageBand": "age_3_5",
+   "scene": "a smiling long-necked dinosaur next to a small friendly volcano puffing round clouds",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a smiling long-necked dinosaur next to a small friendly volcano puffing round clouds. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a smiling long-necked dinosaur next to a small friendly volcano puffing round clouds. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "83cbc1f5-2a12-4668-b338-828b6e1d9d0d",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "ebec94029af2ca1e",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "9b975452-ab99-49b2-b3e2-0423144a5023"
+  },
+  {
+   "slug": "stegosaurus-stroll",
+   "collection": "kids",
+   "category": "dinosaurs",
+   "detail": "simple",
+   "orientation": "landscape",
+   "ageBand": "age_6_8",
+   "scene": "a happy stegosaurus walking past big palm-like plants and rocks",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a happy stegosaurus walking past big palm-like plants and rocks. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a happy stegosaurus walking past big palm-like plants and rocks. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "0cc96f98-3b7d-42c8-8703-50930771c41f",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "9abca588b561d63c",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "52a76f63-3ce1-4386-9da7-75efab843151"
+  },
+  {
+   "slug": "fruit-friends",
+   "collection": "kids",
+   "category": "food",
+   "detail": "simple",
+   "orientation": "portrait",
+   "ageBand": "age_6_8",
+   "scene": "smiling fruit friends: a banana, a strawberry, an orange and a pear standing together",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, smiling fruit friends: a banana, a strawberry, an orange and a pear standing together. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, smiling fruit friends: a banana, a strawberry, an orange and a pear standing together. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "d9b7fb99-bee2-48d9-86c4-4b75d2d85cd5",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "bbc0a692e807f91b",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "b1eabdf2-8610-49af-bb45-93b1e2b2e9f9"
+  },
+  {
+   "slug": "pancake-stack",
+   "collection": "kids",
+   "category": "food",
+   "detail": "simple",
+   "orientation": "landscape",
+   "ageBand": "age_3_5",
+   "scene": "a tall stack of smiling pancakes with a pat of butter and berries on a plate",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a tall stack of smiling pancakes with a pat of butter and berries on a plate. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a tall stack of smiling pancakes with a pat of butter and berries on a plate. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "d9dfa001-e785-4b49-9d91-4ec740a9d581",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "aa9650d6ae84afc5",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "b9dec494-16b7-47dd-b036-8e68dc4af825"
+  },
+  {
+   "slug": "pizza-party",
+   "collection": "kids",
+   "category": "food",
+   "detail": "medium",
+   "orientation": "landscape",
+   "ageBand": "age_9_12",
+   "scene": "a big pizza on a table with slices being shared, party hats, a jug of lemonade and cupcakes",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a big pizza on a table with slices being shared, party hats, a jug of lemonade and cupcakes. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a big pizza on a table with slices being shared, party hats, a jug of lemonade and cupcakes. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "cda0952e-6fe0-4c67-a6b4-af503d2a38fa",
+   "outlineTemplate": 4,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "size_not_colourable:5x7"
+    ],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "a9918d80de3acf72",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "e6008d71-0251-4f7c-852b-fbf298ca7c0e"
+  },
+  {
+   "slug": "autumn-leaves",
+   "collection": "kids",
+   "category": "seasonal-and-holidays",
+   "detail": "medium",
+   "orientation": "landscape",
+   "ageBand": "age_9_12",
+   "scene": "a child jumping into a big pile of autumn leaves under a tree, a squirrel and a rake nearby",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a child jumping into a big pile of autumn leaves under a tree, a squirrel and a rake nearby. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a child jumping into a big pile of autumn leaves under a tree, a squirrel and a rake nearby. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "c6b39987-30a6-40ce-9417-6ad63e520a18",
+   "outlineTemplate": 4,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions",
+     "size_not_colourable:5x7"
+    ],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "a2a81a0f97b99de8",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "65390ca1-341a-4e3d-9e51-e714f664278a"
+  },
+  {
+   "slug": "snowman-family",
+   "collection": "kids",
+   "category": "seasonal-and-holidays",
+   "detail": "simple",
+   "orientation": "landscape",
+   "ageBand": "age_3_5",
+   "scene": "a family of three snowmen with scarves and hats in the snow",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a family of three snowmen with scarves and hats in the snow. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a family of three snowmen with scarves and hats in the snow. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "3d7d45f4-b00c-4617-9e78-905961570796",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "ab9d98b2acc268f2",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "e4902af5-1425-412c-929e-f9bbc3b56c79"
+  },
+  {
+   "slug": "spring-chicks",
+   "collection": "kids",
+   "category": "seasonal-and-holidays",
+   "detail": "simple",
+   "orientation": "portrait",
+   "ageBand": "age_6_8",
+   "scene": "fluffy chicks hatching from eggs in a basket among big spring flowers",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, fluffy chicks hatching from eggs in a basket among big spring flowers. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, fluffy chicks hatching from eggs in a basket among big spring flowers. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "4f401697-7aad-45b7-a480-1f5cf845d446",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions",
+     "size_not_colourable:5x7"
+    ],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "8ab4b5c2f5a3a3e0",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "8a16c5f2-542b-4252-99c0-94972769a29e"
+  },
+  {
+   "slug": "rocket-launch",
+   "collection": "kids",
+   "category": "space",
+   "detail": "medium",
+   "orientation": "portrait",
+   "ageBand": "age_9_12",
+   "existing": true,
+   "scene": "a rocket blasting off with smoke clouds and stars",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a rocket blasting off with smoke clouds and stars. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a rocket blasting off with smoke clouds and stars. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "referenceMediaId": "15614c90-3b1e-4a1c-bdde-8adc20ff497f",
+   "colouredJobId": "68f84436-120e-446c-9048-573cc9470e5f"
+  },
+  {
+   "slug": "moon-picnic",
+   "collection": "kids",
+   "category": "space",
+   "detail": "simple",
+   "orientation": "landscape",
+   "ageBand": "age_3_5",
+   "scene": "a little astronaut having a picnic on the moon with a friendly alien, Earth in the sky",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a little astronaut having a picnic on the moon with a friendly alien, Earth in the sky. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a little astronaut having a picnic on the moon with a friendly alien, Earth in the sky. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "ab237522-26a6-4c69-8a71-bbd45365fe9a",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "ebcde47802b9c48b",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "08a356ac-d730-48e1-bb04-e1a4baa97cd2"
+  },
+  {
+   "slug": "planet-parade",
+   "collection": "kids",
+   "category": "space",
+   "detail": "simple",
+   "orientation": "portrait",
+   "ageBand": "age_6_8",
+   "scene": "smiling planets with rings and a big sun lined up in space with a few large stars",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, smiling planets with rings and a big sun lined up in space with a few large stars. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, smiling planets with rings and a big sun lined up in space with a few large stars. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "8147c70c-5cb1-4362-8f30-7be978baddf6",
+   "outlineTemplate": 4,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "e1a560b9166178fe",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "fa6a1f3f-c39f-4881-b28d-212b71bf7111"
+  },
+  {
+   "slug": "coral-reef-friends",
+   "collection": "kids",
+   "category": "under-the-sea",
+   "detail": "simple",
+   "orientation": "portrait",
+   "ageBand": "age_3_5",
+   "scene": "a smiling fish, a crab and a starfish among big coral shapes",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a smiling fish, a crab and a starfish among big coral shapes. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a smiling fish, a crab and a starfish among big coral shapes. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "25dbe223-da5a-4a3b-864e-e889683da51a",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions"
+    ],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "afecb3b0d432a245",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "93007a25-cacb-43c7-99d3-fe549b941542"
+  },
+  {
+   "slug": "octopus-garden",
+   "collection": "kids",
+   "category": "under-the-sea",
+   "detail": "medium",
+   "orientation": "landscape",
+   "ageBand": "age_9_12",
+   "scene": "a friendly octopus tending a sea garden of seaweed and shells, a turtle and fish swimming by",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a friendly octopus tending a sea garden of seaweed and shells, a turtle and fish swimming by. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a friendly octopus tending a sea garden of seaweed and shells, a turtle and fish swimming by. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "975f0493-51cf-4d5e-a2e4-b163b5b0fd73",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions",
+     "size_not_colourable:5x7"
+    ],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "828fee469087c9f6",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "0a43788f-e687-49bb-9491-f1f96ffc4612"
+  },
+  {
+   "slug": "treasure-chest",
+   "collection": "kids",
+   "category": "under-the-sea",
+   "detail": "simple",
+   "orientation": "landscape",
+   "ageBand": "age_6_8",
+   "scene": "an open treasure chest on the sea floor with big coins, bubbles and a curious fish",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, an open treasure chest on the sea floor with big coins, bubbles and a curious fish. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, an open treasure chest on the sea floor with big coins, bubbles and a curious fish. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "b7b3b6ca-e5ad-45cb-85ce-a6bfdd845af1",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "size_not_colourable:5x7"
+    ],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "aff0ed1681c07c36",
+    "duplicateOf": null,
+    "bridgeLevel": 1
+   },
+   "colouredJobId": "9a74250f-6d6f-4e2a-a77e-f4bcd3008cc9"
+  },
+  {
+   "slug": "fire-engine",
+   "collection": "kids",
+   "category": "vehicles",
+   "detail": "simple",
+   "orientation": "portrait",
+   "ageBand": "age_6_8",
+   "scene": "a big friendly fire engine with a ladder and a hose, a fire station behind it",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a big friendly fire engine with a ladder and a hose, a fire station behind it. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a big friendly fire engine with a ladder and a hose, a fire station behind it. For children aged 6 to 8: clear shapes with some detail. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "e468028a-3f98-4d82-a28f-8b1b3eee0c18",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "open_regions",
+     "vector_open_regions",
+     "size_not_colourable:5x7"
+    ],
+    "offered": [
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "bee19311e684ce39",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "450dbd13-cb70-40b1-b634-e15eff7ad254"
+  },
+  {
+   "slug": "hot-air-balloon",
+   "collection": "kids",
+   "category": "vehicles",
+   "detail": "simple",
+   "orientation": "portrait",
+   "ageBand": "age_3_5",
+   "scene": "a big hot air balloon with wide stripes floating above round hills and clouds",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a big hot air balloon with wide stripes floating above round hills and clouds. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Portrait composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a big hot air balloon with wide stripes floating above round hills and clouds. For children aged 3 to 5: very large shapes, few details. Simple composition with large open areas. Portrait composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "0d956c62-1977-49b0-853e-6cfa97502104",
+   "outlineTemplate": 3,
+   "gate": {
+    "passed": true,
+    "reasons": [],
+    "offered": [
+     "5x7",
+     "8x10",
+     "11x14",
+     "16x20"
+    ],
+    "phash": "e8abc67124fae530",
+    "duplicateOf": null,
+    "bridgeLevel": 0
+   },
+   "colouredJobId": "faca5d25-5b6f-4f4d-9141-5ba129ad5ca6"
+  },
+  {
+   "slug": "steam-train",
+   "collection": "kids",
+   "category": "vehicles",
+   "detail": "medium",
+   "orientation": "landscape",
+   "ageBand": "age_9_12",
+   "scene": "a cheerful steam train with three carriages crossing a bridge over a river, hills and trees behind",
+   "outlinePrompt": "Colouring page line art of a children's colouring scene, a cheerful steam train with three carriages crossing a bridge over a river, hills and trees behind. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Landscape composition. Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+   "outlinePromptStrict": "Simple colouring book outline: a children's colouring scene, a cheerful steam train with three carriages crossing a bridge over a river, hills and trees behind. For children aged 9 to 12: more detail, still clear shapes. Moderate detail with medium-sized areas. Landscape composition. Thick clean black contour lines only, pure white paper, large closed regions that are easy to colour, buildings as plain shapes with no windows, no tiny repeated details, flat vector line art, no shading, no grey, no colour, no text. STRICT: only black outlines on white. No grey anywhere.",
+   "colouredPrompt": "Colour in this exact colouring-page line art. Keep every black line, shape and the composition exactly as drawn: do not add, remove or move anything, no new objects, no text. Style: bright, cheerful crayon and marker colouring like a proud child finished it neatly. Colours stay inside the lines. Friendly natural colours for animals and people. Main palette: Sunny yellow (#F6C945), Sky blue (#6BB6E8), Leaf green (#7CC47F), Berry pink (#E5739A), Pumpkin (#F39A4C), Grape (#9B7BC8). Plain white background outside the drawing, flat even lighting, no paper texture, no shadows outside the artwork.",
+   "colourGuide": {
+    "palette": [
+     {
+      "name": "Sunny yellow",
+      "hex": "#F6C945"
+     },
+     {
+      "name": "Sky blue",
+      "hex": "#6BB6E8"
+     },
+     {
+      "name": "Leaf green",
+      "hex": "#7CC47F"
+     },
+     {
+      "name": "Berry pink",
+      "hex": "#E5739A"
+     },
+     {
+      "name": "Pumpkin",
+      "hex": "#F39A4C"
+     },
+     {
+      "name": "Grape",
+      "hex": "#9B7BC8"
+     }
+    ],
+    "notes": "Big bright areas first, then the small ones. Any colour is the right colour."
+   },
+   "outlineJobId": "366c23e4-c1c0-4741-9967-bda82cdf6aef",
+   "outlineTemplate": 4,
+   "gate": {
+    "passed": false,
+    "reasons": [
+     "size_not_colourable:5x7",
+     "size_not_colourable:8x10"
+    ],
+    "offered": [
+     "11x14",
+     "16x20"
+    ],
+    "phash": "c8cb943afad0fb08",
+    "duplicateOf": null,
+    "bridgeLevel": 0.5
+   },
+   "colouredJobId": "8c91916f-9ba7-44e8-a880-61bc32fe74ea"
+  }
+ ]
+}

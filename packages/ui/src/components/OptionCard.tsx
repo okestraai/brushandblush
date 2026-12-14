@@ -51,9 +51,9 @@ export interface OptionGroupProps<V extends string = string> {
 }
 
 const layoutClasses = {
-  row: 'grid auto-cols-fr grid-flow-col gap-2',
+  row: 'grid auto-cols-fr grid-flow-col gap-2 sm:gap-3',
   stack: 'flex flex-col gap-2',
-  grid: { 2: 'grid grid-cols-2 gap-2', 3: 'grid grid-cols-2 gap-2 md:grid-cols-3', 4: 'grid grid-cols-2 gap-2 md:grid-cols-4' },
+  grid: { 2: 'grid grid-cols-2 gap-2 sm:gap-3', 3: 'grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3', 4: 'grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4' },
 };
 
 export function OptionGroup<V extends string = string>({
@@ -77,7 +77,7 @@ export function OptionGroup<V extends string = string>({
   return (
     <Ctx.Provider value={{ name: groupName, value, onChange: onChange as (v: string) => void, variant }}>
       <fieldset className={cn('min-w-0', className)} aria-describedby={descId}>
-        <legend className={cn('mb-2 flex items-center gap-2 text-small font-bold text-ink', hideLegend && 'sr-only')}>
+        <legend className={cn('mb-3 flex items-center gap-2 text-eyebrow uppercase text-ink', hideLegend && 'sr-only')}>
           {legend}
           {legendAddon}
         </legend>
@@ -169,14 +169,14 @@ export function OptionCard({
       />
       <span
         className={cn(
-          'flex h-full min-h-tap gap-3 rounded-card border p-3 transition-colors duration-fast',
+          'flex h-full min-h-tap gap-3 rounded-card border p-3.5 sm:p-4 transition-[border-color,background-color,box-shadow] duration-base ease-out',
           row ? 'flex-row items-center' : 'flex-col',
           'peer-focus-visible:ring-2 peer-focus-visible:ring-focus peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-bg',
           disabled
             ? 'border-dashed border-line-strong bg-surface-2'
             : checked
-              ? 'border-2 border-primary bg-primary-soft/40'
-              : 'border-line-strong bg-surface hover:border-ink-muted',
+              ? 'border-primary bg-surface shadow-e2 ring-1 ring-inset ring-primary'
+              : 'border-line-strong bg-surface hover:border-ink-muted hover:shadow-e1',
         )}
       >
         {row && (
@@ -192,14 +192,24 @@ export function OptionCard({
         )}
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="flex items-start justify-between gap-2">
-            <span id={titleId} className="flex items-center gap-2 text-small font-medium text-ink">
+            <span id={titleId} className="flex items-center gap-2 text-body font-medium text-ink">
               {icon && <span aria-hidden className="inline-flex [&>svg]:h-5 [&>svg]:w-5">{icon}</span>}
               {title}
             </span>
-            {!row && checked && <Check aria-hidden className="h-4 w-4 shrink-0 text-primary" />}
+            {!row && !disabled && (
+              <span
+                aria-hidden
+                className={cn(
+                  'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color] duration-base',
+                  checked ? 'border-primary bg-primary text-primary-ink' : 'border-line-strong bg-transparent',
+                )}
+              >
+                {checked && <Check className="h-3 w-3" strokeWidth={3} />}
+              </span>
+            )}
           </span>
           {(description || meta) && (
-            <span id={descId} className="flex flex-col text-micro text-ink-muted">
+            <span id={descId} className="flex flex-col text-small text-ink-muted">
               {description && <span>{description}</span>}
               {meta && <span>{meta}</span>}
             </span>
@@ -210,7 +220,7 @@ export function OptionCard({
             </span>
           )}
           {reasonId && (
-            <span id={reasonId} className="mt-1 flex items-start gap-1 text-micro text-ink-muted">
+            <span id={reasonId} className="mt-1 flex items-start gap-1 text-small text-ink-muted">
               <Info aria-hidden className="mt-px h-3.5 w-3.5 shrink-0" />
               <span>{disabledReason}</span>
             </span>

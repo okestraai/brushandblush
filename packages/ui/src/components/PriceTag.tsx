@@ -11,7 +11,10 @@ export interface PriceTagProps extends FormatMoneyOptions {
   prefix?: string;
   /** e.g. "for 2 sheets". */
   suffix?: string;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  /** sm tiles · md option cards, cart lines · lg design page · xl order total · 2xl hero offer. */
+  size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+  /** inverse: cream amount and muted-cream labels for dusk bands. */
+  tone?: 'default' | 'inverse';
   /**
    * Live price (CFG-3): announces "{liveLabel} {price}" politely once the value has been stable
    * for `liveDelayMs`, so fast tapping through options doesn't flood a screen reader.
@@ -24,7 +27,13 @@ export interface PriceTagProps extends FormatMoneyOptions {
   className?: string;
 }
 
-const sizes = { sm: 'text-small', md: 'text-lead', lg: 'text-h2', xl: 'text-h1' };
+const sizes = {
+  sm: 'text-[0.9375rem] leading-5',
+  md: 'text-lead',
+  lg: 'text-h2',
+  xl: 'text-h1',
+  '2xl': 'text-display',
+};
 
 export function PriceTag({
   cents,
@@ -36,12 +45,14 @@ export function PriceTag({
   liveLabel = 'Price',
   liveDelayMs = 500,
   pending = false,
+  tone = 'default',
   className,
   ...money
 }: PriceTagProps) {
   const amount = formatCents(cents, money);
   const was = compareAtCents !== undefined && compareAtCents > cents ? formatCents(compareAtCents, money) : null;
   const [announced, setAnnounced] = useState('');
+  const muted = tone === 'inverse' ? 'text-on-dusk-muted' : 'text-ink-muted';
 
   useEffect(() => {
     if (!live) return;
@@ -50,18 +61,26 @@ export function PriceTag({
   }, [live, amount, liveLabel, liveDelayMs, suffix]);
 
   return (
-    <span className={cn('inline-flex flex-wrap items-baseline gap-x-1.5', pending && 'opacity-50', className)} aria-busy={pending || undefined}>
-      {prefix && <span className="text-small text-ink-muted">{prefix}</span>}
+    <span className={cn('inline-flex flex-wrap items-baseline gap-x-1.5 transition-opacity duration-base', pending && 'opacity-50', className)} aria-busy={pending || undefined}>
+      {prefix && <span className={cn('text-small', muted)}>{prefix}</span>}
       {was && (
         <>
-          <s className="text-small text-ink-muted" aria-hidden>
+          <s className={cn('text-small', muted)} aria-hidden>
             {was}
           </s>
           <span className="sr-only">Was {was}, now</span>
         </>
       )}
-      <span className={cn('font-display font-semibold tabular-nums text-ink', sizes[size])}>{amount}</span>
-      {suffix && <span className="text-small text-ink-muted">{suffix}</span>}
+      <span
+        className={cn(
+          'font-display font-medium tabular-nums tracking-[-0.01em] [font-variant-numeric:lining-nums_tabular-nums]',
+          tone === 'inverse' ? 'text-on-dusk' : 'text-ink',
+          sizes[size],
+        )}
+      >
+        {amount}
+      </span>
+      {suffix && <span className={cn('text-small', muted)}>{suffix}</span>}
       {live && (
         <span role="status" className="sr-only">
           {announced}

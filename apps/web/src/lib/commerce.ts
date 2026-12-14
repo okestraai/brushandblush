@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import {
   COMMERCE_ROUTES,
   type AddCartItemRequest,
+  type AddCartItemsRequest,
   type CartDto,
   type CheckoutQuoteRequest,
   type CheckoutQuoteResponse,
@@ -23,6 +24,10 @@ export const commerceApi = {
   quote: (designId: string, body: QuoteRequest) => http<QuoteResponse>(COMMERCE_ROUTES.quote(designId), { method: 'POST', json: body }),
   cart: () => http<CartDto>(COMMERCE_ROUTES.cart),
   addItem: (body: Partial<AddCartItemRequest>) => http<CartDto>(COMMERCE_ROUTES.cartItems, { method: 'POST', json: body }),
+  /** Order builder: every scene in one all-or-nothing write, with the review step's supply answers (CFG-5). */
+  addItems: (body: AddCartItemsRequest) => http<CartDto>(COMMERCE_ROUTES.cartItemsBulk, { method: 'POST', json: body }),
+  /** Order builder review: the cart as it would be with these lines (server-priced, nothing saved). */
+  previewCart: (lines: AddCartItemRequest[], supplyChoices: AddCartItemsRequest['supplyChoices'] = []) => http<CartDto>(COMMERCE_ROUTES.cartPreview, { method: 'POST', json: { lines, supplyChoices } }),
   updateItem: (id: string, body: UpdateCartItemRequest) => http<CartDto>(COMMERCE_ROUTES.cartItem(id), { method: 'PATCH', json: body }),
   removeItem: (id: string) => http<CartDto>(COMMERCE_ROUTES.cartItem(id), { method: 'DELETE' }),
   applyPromo: (code: string) => http<CartDto>(COMMERCE_ROUTES.cartPromo, { method: 'POST', json: { code } }),

@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { ShieldCheck } from 'lucide-react';
+import { ArrowRight, KeyRound, Lock, Mail, ShieldCheck, Smartphone } from 'lucide-react';
 import type { AuthUser } from '@bb/contracts';
-import { Button } from '@bb/ui';
+import { Button, cn } from '@bb/ui';
 import { ApiError, mfaEnable, mfaSetup, mfaVerify, signIn } from './api';
+import { Notice, TextField, Wordmark } from './ui/kit';
 
 type Step = { kind: 'password' } | { kind: 'verify'; mfaToken: string } | { kind: 'enrol'; mfaToken: string; secret: string | null; otpauthUrl: string | null };
 
@@ -55,63 +56,144 @@ export function SignIn({ onSignedIn, notice }: { onSignedIn: (u: AuthUser) => vo
     });
   };
 
-  const input = 'mt-1 w-full h-11 rounded-lg border border-line-strong px-3 bg-surface text-ink';
+  const stepIndex = step.kind === 'password' ? 0 : 1;
+  const heading = step.kind === 'password' ? 'Sign in' : step.kind === 'enrol' ? 'Set up two-factor' : 'Enter your code';
+  const lede =
+    step.kind === 'password' ? 'Use your staff email and password.' : step.kind === 'enrol' ? 'Required once for every staff account.' : 'Open your authenticator app for the 6-digit code.';
+
   return (
-    <main className="min-h-screen bg-bg flex items-center justify-center p-6">
-      <section className="max-w-md w-full rounded-2xl bg-surface border border-line p-8 space-y-4 shadow-sm">
-        <h1 className="flex items-center gap-2 text-2xl font-display">
-          <ShieldCheck aria-hidden className="h-6 w-6 text-success" /> Brush and Blush Admin
-        </h1>
-        {notice && <p className="text-sm text-ink-muted">{notice}</p>}
-        {step.kind === 'password' && (
-          <form onSubmit={submitPassword} className="space-y-3">
-            <label className="block text-sm font-medium">
-              Email
-              <input className={input} type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
-            </label>
-            <label className="block text-sm font-medium">
-              Password
-              <input className={input} type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-            </label>
-            <Button type="submit" disabled={busy} className="w-full">
-              Continue
-            </Button>
-          </form>
-        )}
-        {step.kind !== 'password' && (
-          <form onSubmit={submitCode} className="space-y-3">
-            {step.kind === 'enrol' ? (
-              <div className="text-sm space-y-2">
-                <p>Two-factor sign-in is required for every staff account. Add this account to your authenticator app, then enter the 6-digit code.</p>
-                {step.secret && (
-                  <p>
-                    Setup key: <code className="font-mono bg-surface-2 px-1 rounded break-all">{step.secret}</code>
+    <div className="grid min-h-screen bg-bg lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      {/* Brand panel */}
+      <aside data-surface="dusk" className="relative hidden overflow-hidden bg-dusk bg-dusk-glow text-on-dusk lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
+        <Ornament />
+        <div className="relative flex items-baseline gap-3">
+          <Wordmark tone="inverse" className="text-[1.625rem]" />
+          <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-gold-on-dusk">Admin</span>
+        </div>
+        <div className="relative max-w-md">
+          <p className="flex items-center gap-3 text-eyebrow uppercase text-gold-on-dusk">
+            <span aria-hidden className="h-px w-8 bg-gold-on-dusk/70" />
+            The studio console
+          </p>
+          <p className="mt-5 text-balance font-display text-[2.75rem] font-light leading-[1.08] tracking-[-0.025em] text-on-dusk xl:text-[3.25rem]">
+            Every design, <em className="font-light italic text-gold-on-dusk">checked</em> by people.
+          </p>
+          <p className="mt-5 max-w-sm text-body text-on-dusk-muted">Review new outlines, moderate uploads and look after orders, all in one calm place.</p>
+        </div>
+        <ul className="relative space-y-2.5 text-small text-on-dusk-muted">
+          <li className="flex items-center gap-2.5">
+            <ShieldCheck aria-hidden className="h-4 w-4 text-gold-on-dusk" /> Two-factor sign-in for every staff account
+          </li>
+          <li className="flex items-center gap-2.5">
+            <Lock aria-hidden className="h-4 w-4 text-gold-on-dusk" /> Every decision is written to the audit log
+          </li>
+        </ul>
+      </aside>
+
+      {/* Form */}
+      <main className="flex flex-col bg-bg bg-ivory-glow px-6 py-10 sm:px-10">
+        <div className="lg:hidden">
+          <Wordmark className="text-[1.5rem]" />
+        </div>
+        <div className="mx-auto flex w-full max-w-narrow flex-1 flex-col justify-center py-10">
+          <ol aria-label="Sign-in steps" className="mb-8 flex items-center gap-3 text-micro font-medium">
+            {['Password', 'Authenticator code'].map((label, i) => (
+              <li key={label} className="flex items-center gap-3">
+                {i > 0 && <span aria-hidden className="h-px w-8 bg-line-strong/50" />}
+                <span aria-current={i === stepIndex ? 'step' : undefined} className={cn('flex items-center gap-2', i <= stepIndex ? 'text-ink' : 'text-ink-muted')}>
+                  <span
+                    aria-hidden
+                    className={cn('flex h-6 w-6 items-center justify-center rounded-full font-display text-small', i < stepIndex ? 'bg-ink text-bg' : i === stepIndex ? 'bg-primary text-primary-ink' : 'border border-line-strong/60 text-ink-muted')}
+                  >
+                    {i + 1}
+                  </span>
+                  {label}
+                </span>
+              </li>
+            ))}
+          </ol>
+
+          <h1 className="font-display text-h1 font-normal text-ink">{heading}</h1>
+          <p className="mt-2 text-body text-ink-muted">{lede}</p>
+          {notice && (
+            <Notice tone="warning" className="mt-6">
+              {notice}
+            </Notice>
+          )}
+
+          <div className="mt-8 rounded-card border border-line/80 bg-surface p-6 shadow-e2 sm:p-7">
+            {step.kind === 'password' && (
+              <form onSubmit={submitPassword} className="space-y-5">
+                <TextField label="Email" prefix={<Mail />} type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required inputClassName="min-h-[46px] text-body" />
+                <TextField label="Password" prefix={<KeyRound />} type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required inputClassName="min-h-[46px] text-body" />
+                <Button type="submit" disabled={busy} loading={busy} fullWidth trailingIcon={<ArrowRight />}>
+                  Continue
+                </Button>
+              </form>
+            )}
+            {step.kind !== 'password' && (
+              <form onSubmit={submitCode} className="space-y-5">
+                {step.kind === 'enrol' ? (
+                  <div className="space-y-4 text-small text-ink">
+                    <p className="flex gap-3">
+                      <Smartphone aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      Two-factor sign-in is required for every staff account. Add this account to your authenticator app, then enter the 6-digit code.
+                    </p>
+                    {step.secret && (
+                      <div className="rounded-field bg-surface-2 px-4 py-3">
+                        <p className="text-eyebrow uppercase text-ink-muted">Setup key</p>
+                        <code className="mt-1 block break-all font-mono text-small tracking-wider text-ink">{step.secret}</code>
+                      </div>
+                    )}
+                    {step.otpauthUrl && (
+                      <a className="inline-flex text-small font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary" href={step.otpauthUrl}>
+                        Open in authenticator app
+                      </a>
+                    )}
+                  </div>
+                ) : (
+                  <p className="flex gap-3 text-small text-ink">
+                    <Smartphone aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    Enter the 6-digit code from your authenticator app.
                   </p>
                 )}
-                {step.otpauthUrl && (
-                  <a className="underline text-primary" href={step.otpauthUrl}>
-                    Open in authenticator app
-                  </a>
-                )}
-              </div>
-            ) : (
-              <p className="text-sm">Enter the 6-digit code from your authenticator app.</p>
+                <TextField
+                  label="Code"
+                  inputClassName="min-h-[52px] text-center font-mono text-[1.375rem] tracking-[0.5em]"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="\d{6}"
+                  maxLength={6}
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+                  required
+                  autoFocus
+                />
+                <Button type="submit" disabled={busy || code.length !== 6} loading={busy} fullWidth>
+                  {step.kind === 'enrol' ? 'Turn on two-factor and sign in' : 'Sign in'}
+                </Button>
+              </form>
             )}
-            <label className="block text-sm font-medium">
-              Code
-              <input className={`${input} tracking-widest font-mono`} inputMode="numeric" autoComplete="one-time-code" pattern="\d{6}" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} required autoFocus />
-            </label>
-            <Button type="submit" disabled={busy || code.length !== 6} className="w-full">
-              {step.kind === 'enrol' ? 'Turn on two-factor and sign in' : 'Sign in'}
-            </Button>
-          </form>
-        )}
-        {error && (
-          <p role="alert" className="text-sm text-danger">
-            {error}
-          </p>
-        )}
-      </section>
-    </main>
+            {error && (
+              <p role="alert" className="mt-4 text-small font-medium text-danger">
+                {error}
+              </p>
+            )}
+          </div>
+          <p className="mt-6 text-center text-micro text-ink-muted">Staff only. This console is never shown to shoppers.</p>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+/** Thin gold rings, drawn once, behind the brand panel copy. Decorative. */
+function Ornament() {
+  return (
+    <svg aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] text-gold-on-dusk opacity-[0.14]" viewBox="0 0 400 400" fill="none">
+      {[190, 150, 110, 70].map((r) => (
+        <circle key={r} cx="200" cy="200" r={r} stroke="currentColor" strokeWidth="0.75" />
+      ))}
+    </svg>
   );
 }

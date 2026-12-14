@@ -180,6 +180,26 @@ describe('seeding run (SEED-1, SEED-4, SEED-7, MOD-5)', () => {
     expect(g.templateVersion).toBe(2);
   });
 
+  it('SIZE-1 a design that is not colourable at every sellable size is rejected', async () => {
+    const col = couples(['sharing a towel on the dunes', 'a beach picnic at noon', 'watching boats from the pier', 'a sandcastle with flags']);
+    const d = deps({ matrix: matrixOf([col]), imaging: fakeImaging({ offered: (s) => s.code !== '5x7' }) });
+    const state = await startRun(d, opts({ target: await targetFor(col, 1), maxRows: 1 }), runId('size1'));
+    expect(state.rows[0].status).toBe('rejected');
+    expect(state.rows[0].reason).toContain('size_not_colourable:5x7');
+    // simple designs are sold at every active size, so every size is required
+    const active = (await prisma.sizeOption.findMany({ where: { active: true } })).map((s) => s.code).sort();
+    expect([...d.imaging.requiredSeen[0]].sort()).toEqual(active);
+  });
+
+  it('SIZE-1 sizes a compatibility rule never sells for the detail level are not required (intricate starts at 8x10)', async () => {
+    const col = { ...couples(['reading in a hammock between palms', 'a sunset swim', 'beach chairs at dusk', 'a striped umbrella']), detailLevels: ['intricate' as const] };
+    const d = deps({ matrix: matrixOf([col]), imaging: fakeImaging({ offered: (s) => s.code !== '5x7' }) });
+    const state = await startRun(d, opts({ target: await targetFor(col, 1), maxRows: 1 }), runId('size1i'));
+    expect(state.rows[0].status).toBe('done');
+    expect(d.imaging.requiredSeen[0]).not.toContain('5x7');
+    expect(d.imaging.requiredSeen[0]).toContain('8x10');
+  });
+
   it('SEED-4 EC-SEED-04 the cost cap stops the run with progress saved, and resume continues after the cap is raised', async () => {
     const col = couples(['a beach volleyball game', 'a seaside lighthouse walk', 'a sunrise beach jog', 'feeding gulls on the pier']);
     const id = runId('cap');

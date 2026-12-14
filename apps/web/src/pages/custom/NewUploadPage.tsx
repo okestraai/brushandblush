@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { CUSTOM_ACCEPTED_MIME, CUSTOM_CONSENT_TEXT, CUSTOM_CONSENT_VERSION, CUSTOM_MAX_BYTES, CUSTOM_WEB, AUTH_ROUTES, type CustomRefusalCode } from '@bb/contracts';
-import { Button, EmptyState, FileDrop, ProgressBar, Sheet, Stepper, type FileRejection } from '@bb/ui';
+import { Button, Card, EmptyState, Eyebrow, FileDrop, ProgressBar, Sheet, Stepper, buttonClasses, type FileRejection } from '@bb/ui';
 import { HttpError, http } from '../../lib/http';
 import { usePageTitle } from '../../lib/commerce';
 import { REFUSALS, STEPS, customApi, uploadPhoto, type UploadHandle } from './api';
@@ -76,23 +76,29 @@ export function CustomNewPage() {
 
   if (off) {
     return (
-      <main className="mx-auto max-w-xl px-4 py-10">
-        <EmptyState title="Custom outlines are almost ready" description="Check back soon." action={<Link to={CUSTOM_WEB.guide}>Back</Link>} />
-      </main>
+      <div className="mx-auto w-full max-w-reading px-gutter py-section">
+        <EmptyState title="Custom outlines are almost ready" description="Check back soon." action={<Link className={buttonClasses({ variant: "secondary" })} to={CUSTOM_WEB.guide}>Back</Link>} />
+      </div>
     );
   }
   if (blocked) {
     const r = REFUSALS[blocked];
     return (
-      <main className="mx-auto max-w-xl px-4 py-10">
-        <EmptyState title={r.title} description={r.body} action={<Link className="underline" to="/contact">Contact us</Link>} />
-      </main>
+      <div className="mx-auto w-full max-w-reading px-gutter py-section">
+        <EmptyState title={r.title} description={r.body} action={<Link className="font-medium underline underline-offset-4 hover:text-primary" to="/contact">Contact us</Link>} />
+      </div>
     );
   }
 
   return (
-    <main className="mx-auto max-w-xl px-4 pb-32 pt-4 space-y-6">
+    <div className="mx-auto w-full max-w-reading space-y-8 px-gutter pb-32 pt-8 sm:pb-section lg:pt-14">
       <Stepper steps={STEPS} current={0} label="Custom outline steps" />
+      <header>
+        <Eyebrow rule>Custom outline</Eyebrow>
+        <h1 className="mt-4 text-balance font-display text-h1 font-normal">
+          Choose your <em className="font-light italic text-primary">photo</em>
+        </h1>
+      </header>
       {!file ? (
         <FileDrop
           label="Choose a photo"
@@ -110,22 +116,22 @@ export function CustomNewPage() {
           }}
         />
       ) : (
-        <div className="flex items-center gap-4">
-          {thumb ? <img src={thumb} alt="Your chosen photo" className="h-24 w-24 rounded-lg object-cover" /> : <span className="rounded-full bg-surface-2 px-3 py-1 text-sm">{file.name}</span>}
-          <div className="text-sm">
+        <Card padding="md" className="flex items-center gap-4">
+          {thumb ? <img src={thumb} alt="Your chosen photo" className="h-24 w-24 rounded-image object-cover shadow-frame" /> : <span className="rounded-tag bg-surface-2 px-3 py-1 text-small">{file.name}</span>}
+          <div className="text-small">
             <p>
               {file.name} · {mb(file.size)} MB
             </p>
             {progress === null && (
-              <button type="button" className="underline" onClick={() => setFile(null)}>
+              <button type="button" className="font-medium underline underline-offset-4 hover:text-primary" onClick={() => setFile(null)}>
                 Change photo
               </button>
             )}
           </div>
-        </div>
+        </Card>
       )}
       {error && (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-small text-danger">
           {error}
         </p>
       )}
@@ -135,7 +141,7 @@ export function CustomNewPage() {
           <input
             ref={consentRef}
             type="checkbox"
-            className="mt-1 h-5 w-5"
+            className="mt-1 h-5 w-5 shrink-0 accent-primary"
             checked={consent}
             aria-invalid={consentError}
             aria-describedby={consentError ? 'consent-error' : undefined}
@@ -146,11 +152,11 @@ export function CustomNewPage() {
           />
           <span>{CUSTOM_CONSENT_TEXT}</span>
         </label>
-        <button type="button" className="text-sm underline" onClick={() => setHelp(true)}>
+        <button type="button" className="text-small font-medium underline underline-offset-4 hover:text-primary" onClick={() => setHelp(true)}>
           What does this mean?
         </button>
         {consentError && (
-          <p id="consent-error" role="alert" className="text-sm text-danger">
+          <p id="consent-error" role="alert" className="text-small text-danger">
             Tick the box to confirm you can use this photo.
           </p>
         )}
@@ -165,7 +171,7 @@ export function CustomNewPage() {
         </div>
       )}
 
-      <div className="fixed inset-x-0 bottom-0 border-t border-line bg-surface p-4 sm:static sm:border-0 sm:p-0">
+      <div className="fixed inset-x-0 bottom-0 z-sticky border-t border-line bg-surface/95 px-gutter py-3 pb-[max(.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:static sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
         <Button fullWidth size="lg" disabled={!file} loading={progress !== null} onClick={submit}>
           Upload and check
         </Button>
@@ -174,12 +180,12 @@ export function CustomNewPage() {
       <Sheet open={help} onClose={() => setHelp(false)} title="What does this mean?" side="bottom">
         <p>
           If someone in the photo hasn't agreed, don't upload it. Anyone can ask us to remove an image of them; see our{' '}
-          <Link className="underline" to="/legal/takedown">
+          <Link className="font-medium underline underline-offset-4 hover:text-primary" to="/legal/takedown">
             takedown page
           </Link>
           .
         </p>
       </Sheet>
-    </main>
+    </div>
   );
 }

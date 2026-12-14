@@ -2,7 +2,9 @@ import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Patch, Post, Re
 import type { Request, Response } from 'express';
 import {
   AddCartItemRequest,
+  AddCartItemsRequest,
   ApplyPromoRequest,
+  CartPreviewRequest,
   EventEnquiryRequest,
   GroupPackRequest,
   SupplyChoiceRequest,
@@ -79,6 +81,22 @@ export class CartController {
   @Post('cart/items')
   add(@Body(new ZodPipe(AddCartItemRequest)) body: AddCartItemRequest, @Req() req: Request, @Res({ passthrough: true }) res: Response, @CurrentAuth() auth?: AuthContext) {
     return this.write(req, res, auth, (cart) => this.carts.addItem(cart, body, this.viewer(auth)));
+  }
+
+  /** Order builder: this scene plus any others in one all-or-nothing write; CFG-5 answers applied after. */
+  @Post('cart/items/bulk')
+  addMany(@Body(new ZodPipe(AddCartItemsRequest)) body: AddCartItemsRequest, @Req() req: Request, @Res({ passthrough: true }) res: Response, @CurrentAuth() auth?: AuthContext) {
+    return this.write(req, res, auth, (cart) => this.carts.addItems(cart, body, this.viewer(auth)));
+  }
+
+  /** Order builder review step: the cart as it would be with these lines, server-priced. Writes nothing (no cookie). */
+  @Post('cart/preview')
+  @HttpCode(200)
+  async preview(@Body(new ZodPipe(CartPreviewRequest)) body: CartPreviewRequest, @Req() req: Request, @Res({ passthrough: true }) res: Response, @CurrentAuth() auth?: AuthContext): Promise<CartDto> {
+    res.setHeader('Cache-Control', 'private, no-store');
+    const guestToken = (req.cookies as Record<string, string> | undefined)?.[CART_COOKIE] ?? null;
+    // No guest merge here: a preview never moves or deletes anything.
+    return this.carts.preview(auth ? { userId: auth.userId, guestToken: null } : { userId: null, guestToken }, body, this.viewer(auth));
   }
 
   @Patch('cart/items/:id')

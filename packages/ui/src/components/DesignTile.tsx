@@ -30,6 +30,14 @@ export interface DesignTileProps {
   meta?: ReactNode;
   /** Top-left badges, e.g. <Badge>New</Badge>. */
   badges?: ReactNode;
+  /** Small overline above the title, e.g. the collection: "Couples" or "Watercolour". */
+  eyebrow?: ReactNode;
+  /**
+   * plain (default): full-bleed image in a rounded frame.
+   * mat: the outline sits on a warm-white mount inside a parchment frame, like a framed print. Use for line-art
+   * previews on white so the art does not dissolve into the page.
+   */
+  frame?: 'plain' | 'mat';
   /**
    * Top-right action outside the link, e.g. the wishlist heart <IconButton label="Save Sunset pier walk to wishlist" pressed …/>
    * (CAT-9). Rendered as a sibling of the link so the button never nests inside an anchor. Grid layout only.
@@ -64,6 +72,8 @@ export function DesignTile({
   price,
   meta,
   badges,
+  eyebrow,
+  frame = 'plain',
   action,
   loading = 'lazy',
   blur = 'none',
@@ -99,13 +109,17 @@ export function DesignTile({
     setRevealed(false);
   };
 
+  const mat = frame === 'mat' && !compact;
   const image = (
     <span
       className={cn(
-        'relative block overflow-hidden rounded-card bg-surface-2',
+        'relative block overflow-hidden rounded-image bg-surface-2 shadow-hairline',
         compact ? 'h-[72px] w-[72px] shrink-0' : aspectClass[aspect],
+        !compact && 'transition-shadow duration-slow ease-emphasized group-hover/tile:shadow-frame',
+        mat && 'p-[7%]',
       )}
     >
+      <span className={cn('relative block h-full w-full overflow-hidden', mat && 'rounded-[4px] bg-surface shadow-e1')}>
       {imageSrc && !failed ? (
         <img
           src={imageSrc}
@@ -116,8 +130,9 @@ export function DesignTile({
           decoding="async"
           onError={() => setFailed(true)}
           className={cn(
-            'h-full w-full object-cover transition-[filter,transform] duration-base',
-            hidden && 'scale-110 blur-xl',
+            'h-full w-full transition-[filter,transform] duration-slower ease-emphasized',
+            mat ? 'object-contain' : 'object-cover',
+            hidden ? 'scale-110 blur-xl' : !compact && 'group-hover/tile:scale-[1.04] motion-reduce:group-hover/tile:scale-100',
           )}
         />
       ) : (
@@ -126,15 +141,27 @@ export function DesignTile({
           {!compact && failed && <span className="text-micro">Preview unavailable</span>}
         </span>
       )}
-      {badges && !compact && <span className="absolute left-2 top-2 flex gap-1">{badges}</span>}
+      </span>
+      {badges && !compact && <span className="absolute left-3 top-3 flex flex-wrap gap-1">{badges}</span>}
     </span>
   );
 
-  const text = (
+  const text = compact ? (
     <span className="flex min-w-0 flex-col gap-0.5">
-      <span className={cn('text-small font-medium text-ink', compact ? 'line-clamp-2' : 'line-clamp-1')}>{shownTitle}</span>
+      <span className="line-clamp-2 text-small font-medium text-ink">{shownTitle}</span>
       {meta && <span className="text-micro text-ink-muted">{meta}</span>}
       {price && <span>{price}</span>}
+    </span>
+  ) : (
+    <span className="flex min-w-0 flex-col gap-1 px-0.5">
+      {eyebrow && !hidden && <span className="text-eyebrow uppercase text-ink-muted">{eyebrow}</span>}
+      <span className="flex items-baseline justify-between gap-3">
+        <span className="line-clamp-2 font-display text-[1.125rem] font-normal leading-snug tracking-[-0.01em] text-ink decoration-ink/30 underline-offset-4 group-hover/tile:underline">
+          {shownTitle}
+        </span>
+        {price && <span className="shrink-0">{price}</span>}
+      </span>
+      {meta && <span className="text-small text-ink-muted">{meta}</span>}
     </span>
   );
 
@@ -144,7 +171,7 @@ export function DesignTile({
       {text}
     </>
   );
-  const bodyClass = cn('flex rounded-card', compact ? 'flex-row items-start gap-3' : 'flex-col gap-2');
+  const bodyClass = cn('group/tile flex rounded-image', compact ? 'flex-row items-start gap-3' : 'flex-col gap-3.5');
 
   // While hidden, the image must not act as a link: a tap reveals instead of navigating.
   const linkable = href && !hidden;
@@ -164,7 +191,7 @@ export function DesignTile({
         <div className={bodyClass}>{body}</div>
       )}
 
-      {action && !compact && blur !== 'discreet' && <span className="absolute right-1 top-1 z-[1] rounded-full bg-surface/90">{action}</span>}
+      {action && !compact && blur !== 'discreet' && <span className="absolute right-2 top-2 z-[1] rounded-full bg-surface/85 shadow-e1 backdrop-blur-md">{action}</span>}
 
       {blur === 'discreet' &&
         (hidden ? (
@@ -173,7 +200,7 @@ export function DesignTile({
             type="button"
             onClick={reveal}
             className={cn(
-              'absolute inline-flex items-center justify-center gap-1.5 rounded-control bg-surface/90 text-small font-medium text-ink shadow-card',
+              'absolute inline-flex items-center justify-center gap-1.5 rounded-control bg-surface/90 text-small font-medium text-ink shadow-e2 backdrop-blur-md',
               compact ? 'left-0 top-0 h-[72px] w-[72px] flex-col text-micro' : 'inset-x-2 top-2 min-h-tap px-3',
               focusRing,
             )}
@@ -188,7 +215,7 @@ export function DesignTile({
             onClick={conceal}
             aria-label={`${hideLabel} ${title}`}
             className={cn(
-              'absolute inline-flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-ink shadow-card',
+              'absolute inline-flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-ink shadow-e1 backdrop-blur-md',
               compact ? 'left-[44px] top-[44px] h-7 w-7' : 'right-2 top-2',
               focusRing,
             )}

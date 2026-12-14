@@ -57,7 +57,7 @@ export function StarRating({ value, onChange, legend = 'Your rating', labels = S
   const shown = hover ?? value;
   return (
     <fieldset className={className} aria-describedby={error ? `${groupName}-err` : undefined} aria-invalid={error ? true : undefined}>
-      <legend className="text-small font-bold text-ink">{legend}</legend>
+      <legend className="text-small font-semibold text-ink">{legend}</legend>
       <div className="mt-1 flex items-center gap-1" onMouseLeave={() => setHover(null)}>
         {[1, 2, 3, 4, 5].map((n) => (
           <label key={n} className="cursor-pointer rounded-full p-1.5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-focus" onMouseEnter={() => setHover(n)}>

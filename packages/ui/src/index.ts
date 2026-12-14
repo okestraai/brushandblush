@@ -24,3 +24,38 @@ export { FileDrop, type FileDropProps, type FileRejection, type FileRejectReason
 export { AddressCard, type AddressCardProps } from './components/AddressCard';
 export { StarRating, STAR_LABELS, type StarRatingProps } from './components/StarRating';
 export { ImageCompare, type ImageCompareProps, type ImageCompareSide } from './components/ImageCompare';
+
+// Sunday Studio v2 (2026-12-13): motion, layout primitives, Radix-based interactive components, carousel.
+export { motionPresets, durations, easings, springs } from './motion';
+export { focusRingInverse } from './utils/cn';
+export { MotionProvider, Reveal, RevealGroup, RevealItem, StepTransition, type RevealProps, type RevealGroupProps, type StepTransitionProps } from './components/Reveal';
+export {
+  Container,
+  Section,
+  SectionHeader,
+  Eyebrow,
+  FeatureBand,
+  Divider,
+  AnnouncementBar,
+  StatCard,
+  type ContainerProps,
+  type SectionProps,
+  type SectionTone,
+  type SectionHeaderProps,
+  type EyebrowProps,
+  type FeatureBandProps,
+  type DividerProps,
+  type AnnouncementBarProps,
+  type StatCardProps,
+} from './components/Layout';
+export { ImageFrame, imageAspectClass, type ImageFrameProps, type ImageAspect } from './components/ImageFrame';
+export { Dialog, type DialogProps } from './components/Dialog';
+export { RichSelect, type RichSelectProps, type RichSelectOption } from './components/RichSelect';
+export { Tabs, type TabsProps, type TabItem } from './components/Tabs';
+export { Tooltip, TooltipProvider, type TooltipProps } from './components/Tooltip';
+export { Popover, type PopoverProps } from './components/Popover';
+export { Accordion, type AccordionProps, type AccordionItem } from './components/Accordion';
+export { DropdownMenu, type DropdownMenuProps, type DropdownMenuEntry } from './components/DropdownMenu';
+export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './components/SegmentedControl';
+export { SwatchGroup, type SwatchGroupProps, type Swatch } from './components/SwatchGroup';
+export { Carousel, type CarouselProps } from './components/Carousel';

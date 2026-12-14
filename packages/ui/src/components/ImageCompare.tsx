@@ -85,7 +85,7 @@ export function ImageCompare({ left, right, label = 'Compare images', minZoom = 
   const transform = `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`;
   const pane = (side: 'left' | 'right', img: ImageCompareSide) => (
     <figure className="min-w-0">
-      <div className={cn('relative overflow-hidden rounded-card border border-line bg-surface-2', heightClass, zoom > 1 ? 'cursor-grab' : 'cursor-zoom-in')}>
+      <div className={cn('relative overflow-hidden rounded-image bg-surface-2 shadow-hairline', heightClass, zoom > 1 ? 'cursor-grab' : 'cursor-zoom-in')}>
         <img
           src={img.src}
           alt={img.alt}

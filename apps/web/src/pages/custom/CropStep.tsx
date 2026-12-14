@@ -98,7 +98,7 @@ export function CropStep(props: {
 
   return (
     <section className="space-y-4" aria-labelledby="crop-h">
-      <h1 id="crop-h" className="font-display text-2xl">
+      <h1 id="crop-h" className="font-display text-h1 font-normal text-balance">
         Crop your photo
       </h1>
       {props.manyFaces && (
@@ -111,7 +111,7 @@ export function CropStep(props: {
         <OptionCard value="landscape" title="Landscape" />
       </OptionGroup>
 
-      <div ref={box} className="relative mx-auto w-full max-w-lg select-none overflow-hidden rounded-xl bg-surface-2" style={{ aspectRatio: `${widthPx} / ${heightPx}` }}>
+      <div ref={box} className="relative mx-auto w-full max-w-lg select-none overflow-hidden rounded-image bg-surface-2 shadow-hairline" style={{ aspectRatio: `${widthPx} / ${heightPx}` }}>
         {loaded !== 'error' && <img src={props.imageUrl} alt="" draggable={false} className="h-full w-full object-cover" onLoad={() => setLoaded('ok')} onError={() => setLoaded('error')} />}
         {loaded === 'error' && <p className="absolute inset-0 flex items-center justify-center p-4 text-center">Couldn't load your photo. Try again.</p>}
         <div
@@ -126,37 +126,37 @@ export function CropStep(props: {
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={() => (drag.current = null)}
-          className="absolute cursor-move border-2 border-white outline-none ring-primary focus-visible:ring-4"
+          className="absolute cursor-move border-2 border-surface shadow-[0_0_0_9999px_rgb(28_16_32_/0.45)] outline-none ring-primary focus-visible:ring-4"
           style={{ left: `${rect.x * 100}%`, top: `${rect.y * 100}%`, width: `${rect.w * 100}%`, height: `${rect.h * 100}%`, boxShadow: '0 0 0 9999px rgba(42,31,45,.55)' }}
         />
       </div>
 
-      <label className="flex items-center gap-3 text-sm">
+      <label className="flex items-center gap-3 text-small">
         Zoom
         <input type="range" min={1} max={3} step={0.05} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} className="flex-1" />
       </label>
-      <div className="flex gap-3 text-sm">
-        <button type="button" className="underline" onClick={reset}>
+      <div className="flex gap-3 text-small">
+        <button type="button" className="font-medium underline underline-offset-4 hover:text-primary" onClick={reset}>
           Reset crop
         </button>
-        <button type="button" className="underline" onClick={reset}>
+        <button type="button" className="font-medium underline underline-offset-4 hover:text-primary" onClick={reset}>
           Use the whole photo
         </button>
       </div>
 
       <div aria-live="polite" className="space-y-1">
         <p className="font-medium">{summary}</p>
-        {ok.length > 0 && notOk.length > 0 && <p className="text-sm text-ink-muted">{notOk.map((s) => s.label).join(', ')} needs a larger photo.</p>}
-        <ul className="flex flex-wrap gap-2 text-sm">
+        {ok.length > 0 && notOk.length > 0 && <p className="text-small text-ink-muted">{notOk.map((s) => s.label).join(', ')} needs a larger photo.</p>}
+        <ul className="flex flex-wrap gap-2 text-small">
           {sizes.map((s) => (
-            <li key={s.id} className="flex items-center gap-1 rounded-full border border-line px-2 py-0.5">
+            <li key={s.id} className="flex items-center gap-1 rounded-tag bg-surface-2 px-2 py-1">
               {s.label} {s.printable ? <Check aria-label="prints sharply" className="h-4 w-4 text-success" /> : <X aria-label="too small" className="h-4 w-4" />}
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 border-t border-line bg-surface p-4 sm:static sm:border-0 sm:p-0">
+      <div className="fixed inset-x-0 bottom-0 z-sticky border-t border-line bg-surface/95 px-gutter py-3 pb-[max(.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:static sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
         <Button fullWidth size="lg" disabled={!ok.length} onClick={() => props.onNext({ rect, orientation })}>
           Next: choose a style
         </Button>

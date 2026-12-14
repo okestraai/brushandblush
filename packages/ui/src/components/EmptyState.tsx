@@ -29,23 +29,24 @@ export function EmptyState({
   return (
     <div
       role={tone === 'error' ? 'alert' : undefined}
-      className={cn('mx-auto flex max-w-sm flex-col items-center gap-3 px-4 py-10 text-center', className)}
+      className={cn('mx-auto flex max-w-md flex-col items-center gap-3 px-4 py-14 text-center sm:py-20', className)}
     >
       {icon && (
         <span
           aria-hidden
           className={cn(
-            'flex h-14 w-14 items-center justify-center rounded-full [&>svg]:h-7 [&>svg]:w-7',
-            tone === 'error' ? 'bg-surface-2 text-danger' : 'bg-primary-soft text-ink',
+            'relative mb-2 flex h-20 w-20 items-center justify-center rounded-full [&>svg]:h-8 [&>svg]:w-8 [&>svg]:stroke-[1.5]',
+            'after:absolute after:-inset-2 after:rounded-full after:border after:border-accent/50',
+            tone === 'error' ? 'bg-surface-2 text-danger' : 'bg-primary-soft/70 text-primary',
           )}
         >
           {icon}
         </span>
       )}
-      <Heading className="font-display text-h2 text-ink">{title}</Heading>
-      {description && <p className="text-body text-ink-muted">{description}</p>}
+      <Heading className="text-balance font-display text-h2 font-normal text-ink">{title}</Heading>
+      {description && <p className="text-pretty text-body text-ink-muted">{description}</p>}
       {(action || secondaryAction) && (
-        <div className="mt-2 flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center">
+        <div className="mt-4 flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center">
           {action}
           {secondaryAction}
         </div>

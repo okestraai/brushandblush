@@ -5,6 +5,8 @@
  *
  *   npm run db:seed                 (uses DATABASE_URL / STORAGE_DRIVER from .env)
  */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import bcrypt from 'bcryptjs';
 import { PrismaClient, type DetailLevel, type Prisma } from '@prisma/client';
 import { DEFAULT_SEED_OWNER_PASSWORD, loadEnv, type Env } from '@bb/config';
@@ -57,6 +59,80 @@ export function assertSeedOwnerPasswordAllowed(env: Pick<Env, 'NODE_ENV' | 'SEED
   }
 }
 
+/** Real sample outlines checked into prisma/seed-assets/<slug>/ (master.svg from vector_trace, coloured.png from coloured_example). */
+const SEED_ASSETS_DIR = join(__dirname, 'seed-assets');
+
+/** Sample colour guides (same shape the pipeline's metadata step writes) so dev orders print a real guide sheet. */
+function sampleColourGuide(isKids: boolean, categorySlug: string): { palette: Array<{ name: string; hex: string }>; notes: string } {
+  if (isKids)
+    return {
+      palette: [
+        { name: 'Sunny yellow', hex: '#F6C945' },
+        { name: 'Sky blue', hex: '#6BB6E8' },
+        { name: 'Leaf green', hex: '#7CC47F' },
+        { name: 'Berry pink', hex: '#E5739A' },
+        { name: 'Pumpkin', hex: '#F39A4C' },
+        { name: 'Grape', hex: '#9B7BC8' },
+      ],
+      notes: 'Big bright areas first, then the small ones. Any colour is the right colour.',
+    };
+  if (categorySlug === 'paint-night-scenery')
+    return {
+      palette: [
+        { name: 'Apricot glow', hex: '#F2B880' },
+        { name: 'Dusk rose', hex: '#D98C8C' },
+        { name: 'Sunset coral', hex: '#E8735A' },
+        { name: 'Plum shadow', hex: '#5B3A55' },
+        { name: 'Twilight blue', hex: '#3E4C7A' },
+        { name: 'Gold leaf', hex: '#C9A15B' },
+      ],
+      notes: 'Blend the sky from apricot at the horizon to rose and twilight blue at the top. Paint buildings and figures in plum shadow, and touch the water with gold leaf where the sun reflects.',
+    };
+  return {
+    palette: [
+      { name: 'Dusk rose', hex: '#D98C8C' },
+      { name: 'Warm ivory', hex: '#F3E6D3' },
+      { name: 'Sea glass', hex: '#9CC5B8' },
+      { name: 'Plum shadow', hex: '#5B3A55' },
+      { name: 'Gold leaf', hex: '#C9A15B' },
+      { name: 'Soft sky', hex: '#A9C4E2' },
+    ],
+    notes: 'Start with the background, then skin and clothing, then the small details. Keep plum shadow for outlines of hair and the darkest folds.',
+  };
+}
+
+type ColourGuide = { palette: Array<{ name: string; hex: string }>; notes: string };
+
+/**
+ * Showcase manifest (pipeline/scripts/sample-art.ts): the designs with real Higgsfield art, 3 per category.
+ * Seed designs outside it are held (approved, off the store) until real art exists for them.
+ */
+function loadShowcase(): Map<string, { colourGuide?: ColourGuide }> | null {
+  const p = join(SEED_ASSETS_DIR, 'samples.json');
+  if (!existsSync(p)) return null;
+  const m = JSON.parse(readFileSync(p, 'utf8')) as { designs: Array<{ slug: string; colourGuide?: ColourGuide }> };
+  return new Map(m.designs.map((d) => [d.slug, d]));
+}
+
+/** SIZE-1: sizes the imaging worker's size gate passed for this master (seed-assets/<slug>/gate.json), if checked. */
+function gatedSizes(slug: string): string[] | null {
+  const p = join(SEED_ASSETS_DIR, slug, 'gate.json');
+  if (!existsSync(p)) return null;
+  const g = JSON.parse(readFileSync(p, 'utf8')) as { offered?: string[] };
+  return Array.isArray(g.offered) && g.offered.length > 0 ? g.offered : null;
+}
+
+function realSampleArt(slug: string, title: string): { svg: string; w: number; h: number; colouredPng: Buffer | null; colouredDims: { w: number; h: number } } | null {
+  const dir = join(SEED_ASSETS_DIR, slug);
+  if (!existsSync(join(dir, 'master.svg'))) return null;
+  const esc = title.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
+  const svg = readFileSync(join(dir, 'master.svg'), 'utf8').replace(/<title>[^<]*<\/title>/, `<title>${esc}</title>`);
+  const vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg);
+  const pngPath = join(dir, 'coloured.png');
+  const png = existsSync(pngPath) ? readFileSync(pngPath) : null;
+  return { svg, w: vb ? Math.round(Number(vb[1])) : 896, h: vb ? Math.round(Number(vb[2])) : 1120, colouredPng: png, colouredDims: png ? { w: png.readUInt32BE(16), h: png.readUInt32BE(20) } : { w: 0, h: 0 } };
+}
+
 export async function runSeed(prisma: PrismaClient, env: Env, opts: SeedOptions = {}): Promise<SeedSummary> {
   const log = opts.log ?? (() => undefined);
   const writeAssets = opts.writeAssets ?? true;
@@ -75,7 +151,7 @@ export async function runSeed(prisma: PrismaClient, env: Env, opts: SeedOptions 
     mediumIds[m.code] = row.id;
   }
   for (const s of SUPPLIES) {
-    const data = { mediumId: s.medium ? mediumIds[s.medium] : null, kind: s.kind, name: s.name, setSize: s.setSize, priceCents: s.priceCents, kidsSafe: s.kidsSafe, stock: s.stock };
+    const data = { mediumId: s.medium ? mediumIds[s.medium] : null, kind: s.kind, name: s.name, setSize: s.setSize, priceCents: s.priceCents, kidsSafe: s.kidsSafe, stock: s.stock, fitsSizeId: s.fitsSize ? sizeIds[s.fitsSize] : null };
     await prisma.supplyItem.upsert({ where: { sku: s.sku }, create: { sku: s.sku, ...data }, update: data });
   }
   // Rules have no natural key: replace the set wholesale.
@@ -133,6 +209,8 @@ export async function runSeed(prisma: PrismaClient, env: Env, opts: SeedOptions 
   // ── sample designs ────────────────────────────────────────────────────────
   let designCount = 0;
   const allSizeCodes = SIZES.map((s) => s.code);
+  const showcase = loadShowcase();
+  let held = 0;
   for (const { slug: collectionSlug, scenes } of SAMPLE_SCENES) {
     const collection = collectionRows[collectionSlug];
     const isKids = collection.audience === 'kids';
@@ -142,7 +220,12 @@ export async function runSeed(prisma: PrismaClient, env: Env, opts: SeedOptions 
         const detail: DetailLevel = (isKids ? KIDS_DETAIL : COUPLES_DETAIL)[n % 3];
         const orientation = ORIENTATIONS[n % 2];
         const slug = slugify(title);
-        const sizeCodes = allSizeCodes.filter((code) => !(code === '5x7' && detail === 'intricate'));
+        // SIZE-1: a gated master is sold only at the sizes it passed; intricate never at 5 x 7.
+        const gated = gatedSizes(slug);
+        const sizeCodes = allSizeCodes.filter((code) => (!gated || gated.includes(code)) && !(code === '5x7' && detail === 'intricate'));
+        const featured = showcase ? showcase.get(slug) : undefined;
+        const live = !showcase || featured !== undefined;
+        if (!live) held++;
         const mediums = isKids
           ? ['crayons', 'markers', 'coloured_pencils']
           : detail === 'intricate'
@@ -150,9 +233,11 @@ export async function runSeed(prisma: PrismaClient, env: Env, opts: SeedOptions 
             : detail === 'simple'
               ? ['watercolour', 'acrylic', 'coloured_pencils']
               : ['coloured_pencils', 'watercolour', 'markers'];
+        // Designs with real sample art rank first so the storefront shows real outlines before placeholders.
+        const hasRealArt = existsSync(join(SEED_ASSETS_DIR, slug, 'master.svg'));
         const data: Omit<Prisma.DesignUncheckedCreateInput, 'slug' | 'storefront'> = {
           title,
-          description: `${title}: a ${detail} ${isKids ? 'kids' : 'couples'} colouring outline. Placeholder art for development.`,
+          description: `${title}: a ${detail} ${isKids ? 'kids' : 'couples'} colouring outline.${hasRealArt ? '' : ' Placeholder art for development.'}`,
           collectionId: collection.id,
           categoryId: categoryIds[collectionSlug][categorySlug],
           audience: collection.audience,
@@ -162,9 +247,10 @@ export async function runSeed(prisma: PrismaClient, env: Env, opts: SeedOptions 
           orientation,
           pairing: isKids ? 'not_applicable' : COUPLE_PAIRINGS[n % 3],
           tags: [categorySlug, detail, ...(isKids ? ['kids'] : ['couples'])],
-          status: 'published',
-          popularity: 100 - n,
-          publishedAt: new Date(Date.UTC(2026, 11, 1) + n * 3_600_000),
+          status: live ? 'published' : 'approved',
+          popularity: (hasRealArt ? 1000 : 100) - n,
+          colourGuide: featured?.colourGuide ?? sampleColourGuide(isKids, categorySlug),
+          publishedAt: live ? new Date(Date.UTC(2026, 11, 1) + n * 3_600_000) : null,
         };
         const design = await prisma.design.upsert({
           where: { storefront_slug: { storefront: 'main', slug } },
@@ -182,19 +268,36 @@ export async function runSeed(prisma: PrismaClient, env: Env, opts: SeedOptions 
           { kind: 'master', container: 'masters', key: `designs/${slug}/master.svg` },
         ];
         await prisma.designAsset.deleteMany({ where: { designId: design.id } });
-        const { svg, w, h } = placeholderSvg(title, orientation, n + 1);
+        // Real sample art (vector master + coloured example from the imaging worker) when prisma/seed-assets/<slug>
+        // has it; otherwise placeholder art drawn from the title.
+        const real = realSampleArt(slug, title);
+        const { svg, w, h } = real ?? placeholderSvg(title, orientation, n + 1);
         for (const a of assets) {
+          const colouredPng = a.kind === 'coloured_example' && real?.colouredPng;
+          const key = colouredPng ? a.key.replace(/\.svg$/, '.png') : a.key;
+          const contentType = colouredPng ? 'image/png' : 'image/svg+xml';
+          const dims = colouredPng ? real!.colouredDims : { w, h };
           await prisma.designAsset.create({
-            data: { designId: design.id, kind: a.kind, container: a.container, storageKey: a.key, contentType: 'image/svg+xml', widthPx: w, heightPx: h },
+            data: { designId: design.id, kind: a.kind, container: a.container, storageKey: key, contentType, widthPx: dims.w, heightPx: dims.h },
           });
-          if (storage) await storage.put({ container: a.container, key: a.key, body: Buffer.from(svg), contentType: 'image/svg+xml' });
+          if (storage) await storage.put({ container: a.container, key, body: colouredPng ? real!.colouredPng! : Buffer.from(svg), contentType });
         }
         n++;
         designCount++;
       }
     }
   }
-  log(`designs: ${designCount}`);
+  log(`designs: ${designCount} (${held} held for later)`);
+
+  // Hold pipeline-generated designs published earlier without real art (dev mock runs) so the store shows only
+  // the showcase. Same state as the admin Hold action: Catalog → Publish brings any of them back.
+  if (showcase) {
+    const { count } = await prisma.design.updateMany({
+      where: { storefront: 'main', isCustom: false, status: 'published', generation: { isNot: null }, slug: { notIn: [...showcase.keys()] } },
+      data: { status: 'approved', publishedAt: null },
+    });
+    if (count) log(`held ${count} published designs without showcase art`);
+  }
 
   // ── Groups merchandising view: couples designs suited to parties ──────────
   for (const [i, v] of LAUNCH_MERCH_VIEWS.entries()) {
@@ -204,7 +307,7 @@ export async function runSeed(prisma: PrismaClient, env: Env, opts: SeedOptions 
       update: { name: v.name, description: v.description, audience: v.audience, sortOrder: i },
     });
     const picks = await prisma.design.findMany({
-      where: { audience: v.audience, status: 'published', category: { slug: { in: ['date-night', 'at-the-beach', 'travel-and-cities', 'seasonal', 'nature-and-sunsets'] } } },
+      where: { audience: v.audience, status: 'published', category: { slug: { in: ['date-night', 'at-the-beach', 'travel-and-cities', 'seasonal', 'nature-and-sunsets', 'paint-night-scenery'] } } },
       orderBy: { popularity: 'desc' },
       take: 12,
     });

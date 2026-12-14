@@ -54,9 +54,12 @@ export interface SnapshotLine {
   inkProfile: InkProfile | null;
   kitType: 'outline_only' | 'full_kit' | 'download';
   supplySet: number | null;
-  /** SKUs to pack, one entry per set (empty when this kit shares another line's set, CFG-5). */
+  /** SKUs to pack, one entry per set (included sets are left out when this kit shares another line's set, CFG-5; extra sets never are). */
   supplySkus: string[];
-  addOns: Array<{ id: string; sku: string; name: string; priceCents: number }>;
+  /** Extras with quantities (`qty` missing on snapshots from before 2026-12-13 means 1). */
+  addOns: Array<{ id: string; sku: string; name: string; priceCents: number; qty?: number }>;
+  /** Full kit: supply sets bought on top of the included ones (already counted in supplySkus). */
+  extraSupplySets?: number;
   copies: number;
   lineTotalCents: number;
   sharesSupplySet: boolean;
@@ -235,11 +238,14 @@ export class CheckoutService {
         const size = cat.sizes.find((s) => s.id === l.sizeId)!;
         const medium = cat.mediums.find((m) => m.id === l.mediumId);
         let supplySkus: string[] = [];
-        if (l.kitType === 'full_kit' && !(l.sharesSupplySet && !keepers.has(l.id))) {
-          const set = supplyFor(cat, design, l.mediumId, l.supplySet);
+        const set = l.kitType === 'full_kit' ? supplyFor(cat, design, l.mediumId, l.supplySet) : undefined;
+        if (set && !(l.sharesSupplySet && !keepers.has(l.id))) {
           const count = l.lineType === 'group_pack' ? Math.ceil((l.headCount ?? 2) / cat.settings.copiesPerSupplySet) : Math.ceil(l.copies / cat.settings.copiesPerSupplySet);
-          if (set) supplySkus = Array.from({ length: count }, () => set.sku);
+          supplySkus = Array.from({ length: count }, () => set.sku);
         }
+        // Extra sets were asked for explicitly: always packed, even when the included set is shared (CFG-5).
+        const extraSupplySets = set ? l.extraSupplySets : 0;
+        if (set) for (let i = 0; i < extraSupplySets; i++) supplySkus.push(set.sku);
         lines.push({
           cartItemId: l.id,
           lineType: l.lineType,
@@ -263,10 +269,8 @@ export class CheckoutService {
           kitType: l.kitType,
           supplySet: l.supplySet,
           supplySkus,
-          addOns: l.addOnIds
-            .map((aid) => cat.supplies.find((s) => s.id === aid))
-            .filter((s): s is NonNullable<typeof s> => !!s)
-            .map((s) => ({ id: s.id, sku: s.sku, name: s.name, priceCents: s.priceCents })),
+          addOns: l.addOns.filter((a) => !!a.sku).map((a) => ({ id: a.id, sku: a.sku, name: a.name, priceCents: a.unitPriceCents, qty: a.qty })),
+          extraSupplySets,
           copies: l.copies,
           lineTotalCents: l.lineType === 'group_pack' ? (computed.currentPrices.get(l.id) ?? 0) : l.lineTotalCents,
           sharesSupplySet: l.sharesSupplySet,
@@ -324,7 +328,7 @@ export class CheckoutService {
 
     const snapshot: CheckoutSnapshot = { ...c.snapshot, email, userId: viewer?.userId ?? null };
     const idempotencyKey = createHash('sha256')
-      .update(JSON.stringify({ cart: snapshot.cartId, email, lines: snapshot.lines.map((l) => [l.cartItemId, l.copies, l.lineTotalCents, l.destination]), dest: snapshot.destinations, total: snapshot.totalCents }))
+      .update(JSON.stringify({ cart: snapshot.cartId, email, lines: snapshot.lines.map((l) => [l.cartItemId, l.copies, l.lineTotalCents, l.destination, l.addOns.map((a) => `${a.id}:${a.qty ?? 1}`).join(','), l.extraSupplySets ?? 0]), dest: snapshot.destinations, total: snapshot.totalCents }))
       .digest('hex');
     const accessToken = randomBytes(24).toString('base64url');
     const accessTokenHash = sha256(accessToken);
@@ -403,7 +407,7 @@ export class CheckoutService {
       const children = lines.filter((c) => c.parentCartItemId === l.cartItemId);
       const amount = l.lineTotalCents + children.reduce((n, c) => n + c.lineTotalCents, 0);
       const rating = [l, ...children].map((x) => x.rating).find((r) => isAdultRating(r)) ?? l.rating;
-      const name = l.lineType === 'group_pack' ? `Group pack for ${l.headCount}, ${l.sizeLabel}` : `${l.designTitle}, ${l.sizeLabel}${l.kitType === 'download' ? ', download' : `, ${l.copies} ${l.copies === 1 ? 'copy' : 'copies'}`}`;
+      const name = l.lineType === 'group_pack' ? `Group pack for ${l.headCount}, ${l.sizeLabel}` : `${l.designTitle}, ${l.sizeLabel}${l.kitType === 'download' ? ', download' : `, ${l.copies} ${l.copies === 1 ? 'copy' : 'copies'}`}${l.addOns.length || (l.extraSupplySets ?? 0) > 0 ? ', with extras' : ''}`;
       return { name, rating, unitAmountCents: amount, quantity: 1 };
     });
   }

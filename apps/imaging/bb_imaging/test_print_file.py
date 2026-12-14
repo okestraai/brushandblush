@@ -108,6 +108,17 @@ class PrintFileTests(unittest.TestCase):
                 expected = line_px_for(300, pt)
                 self.assertAlmostEqual(measured, expected, delta=max(0.75, expected * 0.1), msg=f"{size}: {measured:.2f}px vs {expected:.2f}px")
 
+    def test_size_1_landscape_design_prints_on_a_turned_sheet(self):
+        land = VectorArt(width=H, height=W, paths=master().paths)  # 1250 x 1000: landscape
+        pdf = build_pdf(land, params("16x20", 16, 20, 2.5))
+        box = re.search(rb"/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]", pdf)
+        self.assertAlmostEqual(float(box.group(1)), 20.25 * 72, places=2)
+        self.assertAlmostEqual(float(box.group(2)), 16.25 * 72, places=2)
+        img = Image.open(io.BytesIO(build_png(land, params("16x20", 16, 20, 2.5))))
+        self.assertEqual(img.size, (round(20.25 * 300), round(16.25 * 300)))
+        # Portrait art on the stored portrait size is unchanged.
+        self.assertEqual(Image.open(io.BytesIO(build_png(master(), params("8x10", 8, 10, 1.5)))).size, (round(8.25 * 300), round(10.25 * 300)))
+
     def test_light_grey_ink_profile_strokes_grey(self):
         pdf = build_pdf(master(), params("8x10", 8, 10, 1.5, inkProfile="light_grey"))
         self.assertIn("0.6 G", pdf_content(pdf))

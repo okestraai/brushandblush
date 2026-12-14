@@ -1,0 +1,9 @@
+{
+  "id": "lineart",
+  "version": 3,
+  "job": "outline",
+  "description": "v1 plus no tiny repeated details (windows, bricks, tiles): in the 2026-12-13 skyline trial, small window squares were the only regions too narrow to offer 5x7..11x14.",
+  "template": "Colouring page line art of {{subject}}, {{scene}}. {{audiencePhrase}} {{detailPhrase}} {{orientationPhrase}} Clean continuous black outlines on a pure white background, every shape fully closed, uniform line weight, every area large enough to colour with a brush, buildings as plain shapes with no windows, no tiny repeated details such as bricks, tiles or small leaves, no shading, no hatching, no grey, no colour, no fill, no text, no letters, no logos, no signature, no border.",
+  "negative": "shading, gradient, grey tones, colour, cross-hatching, texture, text, watermark, signature, logo, photo, realistic, sketchy lines, broken lines, windows, bricks, tiles, tiny details",
+  "strictSuffix": " STRICT: pure black lines on pure white only. Absolutely no grey, no shading, no solid black areas."
+}
