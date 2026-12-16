@@ -632,3 +632,16 @@ The owner asked for "a proper ordering set up, where during order, they can add 
 - **A request the server had to change is refused at add-to-cart** (with the quote's message) rather than silently bought at a different size or format.
 - **A design moved out of couples leaves every kit** (database trigger `designs_leave_kits`), rather than blocking the move: staff can re-home a design without editing kits first, and no kit can point at a kids design. A kit that drops below its sizes simply offers fewer sizes or stops listing.
 - **Build-your-own is art only** (Prints only or Download), enforced by the API, not only the page. Group kits ignore a kit discount (they use the group pack tiers), so admin stores none for them. The kit slugs `build`, `for-design` and `quote` are reserved.
+
+## 2026-12-16 — Production on the Okestra host behind a Cloudflare tunnel
+- **Where:** the same Windows host as AffinityEcho, DocuIntelli and Hoops & Wheels, following their pattern: its own
+  compose project (`brushblush-prod`), Postgres, Redis and Cloudflare tunnel (`brushblush`), no published ports.
+  `docs/deploy.md` is the runbook. Store at getbrushblush.com, admin at admin.getbrushblush.com (host-only cookies, L-20/L-26).
+- **Shared with other Okestra products:** the Mailjet SMTP account (sender hello@getbrushblush.com, its own domain
+  records) and the Together AI key. **Not shared:** database, storage (Brush & Blush Azure account `brushblush`),
+  Stripe, tunnel credentials, JWT and job secrets (generated fresh for production).
+- **Owner decisions (2026-12-16):** Stripe in test mode from a Brush & Blush Stripe account until launch (DocuIntelli's
+  account would put DocuIntelli on card statements); orders fulfilled by hand from the admin print package
+  (`ALLOW_MOCK_FULFILMENT=true`, no partner yet); `STRIPE_TAX_ENABLED=false` until Stripe Tax is configured.
+- **DNS needs a zone-scoped token,** not `cloudflared tunnel route dns`: the host's tunnel login is scoped to
+  docuintelli.com and would create `getbrushblush.com.docuintelli.com`.

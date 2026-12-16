@@ -1,0 +1,13 @@
+# Brush & Blush production tunnel (docker-compose.prod.yml). The tunnel id is not a secret; its credentials file is
+# (CLOUDFLARED_CREDENTIALS in .env.production, kept in ~/.cloudflared on the host).
+tunnel: 471f7134-2e34-4f3f-886a-3f02733ee7e3
+credentials-file: /etc/cloudflared/credentials.json
+
+ingress:
+  - hostname: getbrushblush.com
+    service: http://nginx:80
+  - hostname: www.getbrushblush.com
+    service: http://nginx:80
+  - hostname: admin.getbrushblush.com
+    service: http://nginx:80
+  - service: http_status:404

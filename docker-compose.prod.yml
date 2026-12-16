@@ -1,0 +1,151 @@
+# Brush & Blush production stack: getbrushblush.com (store) and admin.getbrushblush.com (admin).
+# Same host pattern as the other Okestra stacks on this machine: its own compose project, database, Redis and
+# Cloudflare tunnel; no published ports (the tunnel is the only way in). Secrets live in .env.production (gitignored).
+#
+#   docker compose -f docker-compose.prod.yml --env-file .env.production build
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d
+# Runbook: docs/deploy.md
+name: brushblush-prod
+
+# Built once by `migrate` (the first node service to start); api and worker reuse the image.
+x-node: &node
+  image: brushblush-prod-node:latest
+  pull_policy: never
+  env_file:
+    - path: .env.production
+      required: true
+  environment: &node-env
+    NODE_ENV: production
+    DATABASE_URL: postgresql://bb:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.production}@postgres:5432/brushblush?schema=public
+    REDIS_URL: redis://redis:6379/0
+  restart: unless-stopped
+  networks: [bb]
+  logging: &logging
+    driver: json-file
+    options: { max-size: "20m", max-file: "5" }
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: bb
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.production}
+      POSTGRES_DB: brushblush
+    volumes: [pg-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bb -d brushblush"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks: [bb]
+    logging: *logging
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks: [bb]
+    logging: *logging
+
+  # One-off: `docker compose ... run --rm migrate` (also runs before every api start).
+  migrate:
+    <<: *node
+    build:
+      context: .
+      dockerfile: docker/prod.Dockerfile
+      target: node
+    pull_policy: build
+    command: ["npx", "prisma", "migrate", "deploy"]
+    restart: "no"
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    <<: *node
+    command: ["node", "apps/api/dist/main.js"]
+    environment:
+      <<: *node-env
+      API_PORT: "4000"
+      # Only nginx may set X-Forwarded-For (M1-F06).
+      TRUST_PROXY: 172.29.77.10
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  worker:
+    <<: *node
+    command: ["node", "apps/worker/dist/main.js"]
+    environment:
+      <<: *node-env
+      API_INTERNAL_URL: http://api:4000
+    depends_on:
+      api: { condition: service_healthy }
+
+  imaging:
+    build:
+      context: apps/imaging
+    image: brushblush-prod-imaging:latest
+    env_file:
+      - path: .env.production
+        required: true
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      STORAGE_DRIVER: azure
+    depends_on:
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+    networks: [bb]
+    logging: *logging
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/prod.Dockerfile
+      target: nginx
+    image: brushblush-prod-nginx:latest
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "--header", "Host: admin.getbrushblush.com", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      bb: { ipv4_address: 172.29.77.10 }
+    logging: *logging
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.2.0
+    command: ["tunnel", "--config", "/etc/cloudflared/config.yml", "--no-autoupdate", "run"]
+    volumes:
+      - ./docker/cloudflared/config.yml:/etc/cloudflared/config.yml:ro
+      - ${CLOUDFLARED_CREDENTIALS:?set CLOUDFLARED_CREDENTIALS in .env.production}:/etc/cloudflared/credentials.json:ro
+    depends_on:
+      nginx: { condition: service_started }
+    restart: unless-stopped
+    networks:
+      bb: { ipv4_address: 172.29.77.11 }
+    logging: *logging
+
+networks:
+  bb:
+    ipam:
+      config: [{ subnet: 172.29.77.0/24 }]
+
+volumes:
+  pg-data:
+  redis-data:
