@@ -95,6 +95,23 @@ export function checkoutTotal(input: Pick<CreateCheckoutInput, 'lines' | 'shippi
  * `MockPaymentProvider.signingSecret`, so commerce tests can exercise signature checks and
  * idempotent processing exactly as with Stripe.
  */
+/**
+ * PAYMENT_DRIVER=none (DECISIONS 2026-12-16): no payment account connected. Checkout is closed before it gets here
+ * (CheckoutService treats `none` as payments switched off); anything that still reaches the provider is refused.
+ */
+export class DisabledPaymentProvider implements PaymentProvider {
+  readonly name = 'none';
+  createCheckout(): Promise<CheckoutSession> {
+    return Promise.reject(new Error('No payment provider is connected (PAYMENT_DRIVER=none)'));
+  }
+  parseWebhook(): PaymentEvent {
+    throw new Error('No payment provider is connected (PAYMENT_DRIVER=none)');
+  }
+  refund(): Promise<{ refundId: string }> {
+    return Promise.reject(new Error('No payment provider is connected (PAYMENT_DRIVER=none)'));
+  }
+}
+
 @Injectable()
 export class MockPaymentProvider implements PaymentProvider {
   readonly name = 'mock';

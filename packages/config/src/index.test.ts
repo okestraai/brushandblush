@@ -111,6 +111,10 @@ describe('M1-F01 production config guard (PAY-1, ADM-11, ORD-2, DIG-5, NFR-4)', 
     });
   }
 
+  it('PAY-1 PAYMENT_DRIVER=none (pre-launch, no payment account) is allowed in production without Stripe keys', () => {
+    expect(parseProd({ IMAGE_GENERATOR_DRIVER: 'together', PAYMENT_DRIVER: 'none', STRIPE_SECRET_KEY: '', STRIPE_WEBHOOK_SECRET: '' }).PAYMENT_DRIVER).toBe('none');
+  });
+
   it('M1-F01 the image generator mock is refused in production', () => {
     expect(() => parseProd({})).toThrow(/IMAGE_GENERATOR_DRIVER: mock image generation/);
   });

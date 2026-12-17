@@ -133,7 +133,8 @@ export const envSchema = z
     REFRESH_REUSE_GRACE_SECONDS: int(20),
 
     // ── Providers ────────────────────────────────────────────────────────────
-    PAYMENT_DRIVER: z.enum(['mock', 'stripe']).default('mock'),
+    /** `none`: no payment account connected yet (pre-launch). The store runs; checkout stays closed and payment webhooks are refused. */
+    PAYMENT_DRIVER: z.enum(['none', 'mock', 'stripe']).default('mock'),
     STRIPE_SECRET_KEY: z.string().default(''),
     STRIPE_WEBHOOK_SECRET: z.string().default(''),
     /** commerce: Stripe Tax calculations for the pre-payment total (CHK-4). Off = placeholder tax table. */

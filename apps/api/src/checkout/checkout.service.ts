@@ -111,6 +111,11 @@ const URL_LIKE = /(https?:\/\/|www\.)/i;
 
 @Injectable()
 export class CheckoutService {
+  /** The admin kill switch, and no checkout at all while no payment account is connected (PAYMENT_DRIVER=none). */
+  private async paymentsOpen(): Promise<boolean> {
+    return this.payments.name !== 'none' && (await this.settings.get('PAYMENTS_ENABLED'));
+  }
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly settings: SettingsService,
@@ -143,7 +148,7 @@ export class CheckoutService {
     const computed = await this.carts.get(id, { email: req.email, viewer });
     const cart: CartDto = computed.dto;
     const [paymentsEnabled, giftingEnabled, twoAddressEnabled, ship] = await Promise.all([
-      this.settings.get('PAYMENTS_ENABLED'),
+      this.paymentsOpen(),
       this.settings.get('GIFTING_ENABLED'),
       this.settings.get('TWO_ADDRESS_SHIPPING_ENABLED'),
       this.shippingSettings(),
@@ -224,7 +229,7 @@ export class CheckoutService {
       taxCents,
       totalCents: total,
       ready: ready && paymentsEnabled,
-      problems: paymentsEnabled ? problems : [...problems, 'Checkout is paused for a few minutes. Your cart is saved.'],
+      problems: paymentsEnabled ? problems : [...problems, 'Checkout is closed right now. Your cart is saved.'],
       requiresDownloadAck,
       paymentsEnabled,
       giftingEnabled,
@@ -315,7 +320,7 @@ export class CheckoutService {
    * customer saw returns 409 `price_changed` with the changes, and nothing is charged until they accept.
    */
   async createSession(id: CartIdentity, req: CreateCheckoutRequest, viewer: Viewer | null, ip: string | null): Promise<CreateCheckoutResponse & { accessToken: string }> {
-    if (!(await this.settings.get('PAYMENTS_ENABLED'))) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, 'payments_paused', 'Checkout is paused for a few minutes. Your cart is saved.');
+    if (!(await this.paymentsOpen())) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, 'payments_paused', 'Checkout is closed right now. Your cart is saved.');
     if (!viewer && !(await this.settings.get('GUEST_CHECKOUT_ENABLED'))) throw new ApiException(HttpStatus.UNAUTHORIZED, 'sign_in_required', 'Sign in to check out');
     const email = normaliseEmail(req.email);
     const c = await this.compute(id, { ...req, email }, viewer, ip);

@@ -1,6 +1,6 @@
 import { Global, Module } from '@nestjs/common';
 import { ENV, type Env } from '../config/env.module';
-import { MockPaymentProvider, PAYMENT_PROVIDER, type PaymentProvider } from './payment/payment-provider';
+import { DisabledPaymentProvider, MockPaymentProvider, PAYMENT_PROVIDER, type PaymentProvider } from './payment/payment-provider';
 import { FULFILMENT_PROVIDER, MockFulfilmentProvider } from './fulfilment/fulfilment-provider';
 import { IMAGE_GENERATOR, MockImageGenerator } from './image/image-generator';
 import { EMAIL_SENDER, MockEmailSender, SmtpEmailSender, type EmailSender } from './email/email-sender';
@@ -29,6 +29,7 @@ import { StripePaymentProvider } from '../checkout/stripe-payment-provider';
           // commerce (PAY-1): the only place a Stripe client is built. Keys come from env, never from settings.
           return StripePaymentProvider.fromKeys(env.STRIPE_SECRET_KEY, env.STRIPE_WEBHOOK_SECRET);
         }
+        if (env.PAYMENT_DRIVER === 'none') return new DisabledPaymentProvider();
         return new MockPaymentProvider();
       },
     },

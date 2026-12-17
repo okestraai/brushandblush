@@ -645,3 +645,6 @@ The owner asked for "a proper ordering set up, where during order, they can add 
   (`ALLOW_MOCK_FULFILMENT=true`, no partner yet); `STRIPE_TAX_ENABLED=false` until Stripe Tax is configured.
 - **DNS needs a zone-scoped token,** not `cloudflared tunnel route dns`: the host's tunnel login is scoped to
   docuintelli.com and would create `getbrushblush.com.docuintelli.com`.
+- **Live before payments (2026-12-16, owner: "publish without stripe key"):** new `PAYMENT_DRIVER=none`, allowed in
+  production. The store, kits, cart and accounts work; checkout is closed whatever the admin Payments switch says
+  (`CheckoutService.paymentsOpen`) and every payment webhook route is 404. Switch to `stripe` with keys to open it.

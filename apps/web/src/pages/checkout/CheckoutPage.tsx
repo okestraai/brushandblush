@@ -298,7 +298,6 @@ export function CheckoutPage() {
                   {p}
                 </p>
               ))}
-              {!quote.paymentsEnabled && <p className="text-small text-danger">Checkout is paused for a moment. Please try again shortly.</p>}
               <div className="fixed inset-x-0 bottom-0 z-sticky border-t border-line bg-surface/95 px-gutter py-3 pb-[max(.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
                 <Button size="lg" fullWidth disabled={!canPay} loading={paying} onClick={() => void pay()} leadingIcon={<Lock aria-hidden className="h-4 w-4" />}>
                   Pay {formatCents(quote.totalCents)}

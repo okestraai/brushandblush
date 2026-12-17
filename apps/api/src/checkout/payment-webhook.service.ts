@@ -32,7 +32,7 @@ export class PaymentWebhookService {
   ) {}
 
   async handle(providerName: string, rawBody: Buffer | undefined, signature: string | undefined): Promise<WebhookResult> {
-    if (providerName !== this.payments.name) throw new ApiException(HttpStatus.NOT_FOUND, 'not_found', 'Unknown payment provider');
+    if (providerName !== this.payments.name || this.payments.name === 'none') throw new ApiException(HttpStatus.NOT_FOUND, 'not_found', 'Unknown payment provider');
     if (!rawBody) throw new ApiException(HttpStatus.BAD_REQUEST, 'invalid_signature', 'Missing body');
     let event: PaymentEvent;
     try {
