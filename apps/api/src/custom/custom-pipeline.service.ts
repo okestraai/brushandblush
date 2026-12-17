@@ -66,7 +66,8 @@ export class CustomPipelineService implements OnModuleInit {
   }
 
   async sizes(): Promise<SizeRow[]> {
-    const rows = await this.prisma.sizeOption.findMany({ where: { active: true }, orderBy: { sortOrder: 'asc' } });
+    // SIZE-2: a custom outline is a single design, so kits-only sizes are never offered for it.
+    const rows = await this.prisma.sizeOption.findMany({ where: { active: true, kitsOnly: false }, orderBy: { sortOrder: 'asc' } });
     return rows.map((s) => ({ id: s.id, code: s.code, label: s.label, widthIn: Number(s.widthIn), heightIn: Number(s.heightIn) }));
   }
 

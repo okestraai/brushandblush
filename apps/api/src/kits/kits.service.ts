@@ -133,7 +133,7 @@ export class KitsService {
 
   async list(q: KitListQuery): Promise<KitSummary[]> {
     await this.assertEnabled();
-    const cat = await this.pricing.catalog();
+    const cat = await this.pricing.catalog('kits');
     const kits = (await this.publishedKits()).filter((k) => (!q.kind || k.kind === q.kind) && (!q.pairing || k.pairing === q.pairing));
     const out: KitSummary[] = [];
     for (const k of kits) {
@@ -146,7 +146,7 @@ export class KitsService {
   async detail(slug: string): Promise<KitDetail> {
     await this.assertEnabled();
     const [kit] = await this.publishedKits({ slug });
-    const s = kit ? await this.summarise(kit, await this.pricing.catalog(), true) : null;
+    const s = kit ? await this.summarise(kit, await this.pricing.catalog('kits'), true) : null;
     if (!s) throw new ApiException(HttpStatus.NOT_FOUND, 'not_found', "We can't find that kit");
     return s;
   }
@@ -156,7 +156,7 @@ export class KitsService {
     if (!(await this.settings.get('KITS_ENABLED'))) return [];
     // CAT-7: only for a public couples design. A design moved to kids (or unpublished) lists no kits, whatever rows remain.
     if (!(await this.catalog.summariesByIds([designId], 'couples')).length) return [];
-    const cat = await this.pricing.catalog();
+    const cat = await this.pricing.catalog('kits');
     const out: KitSummary[] = [];
     for (const k of await this.publishedKits({ designId })) {
       const s = await this.summarise(k, cat);
@@ -289,7 +289,7 @@ export class KitsService {
 
   async quote(req: KitQuoteRequest, viewer: Viewer | null): Promise<{ quote: KitQuote; resolved: ResolvedKit; picked: Picked }> {
     await this.assertEnabled();
-    const cat = await this.pricing.catalog();
+    const cat = await this.pricing.catalog('kits');
     const r = await this.resolve(req, viewer, cat);
     const adjustments = [...r.adjustments];
     // BUN-4/BUN-5: build-your-own bundles are art only (prints or downloads); group kits are printed.

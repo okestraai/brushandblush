@@ -552,6 +552,8 @@ model SizeOption {
   isDefault           Boolean @default(false) @map("is_default")
   sortOrder           Int     @default(0) @map("sort_order")
   active              Boolean @default(true)
+  /// SIZE-2: sold only inside kits and art bundles (BUN-*), never as a single design or a group-pack-builder size.
+  kitsOnly            Boolean @default(false) @map("kits_only")
 
   designSizes     DesignSize[]
   assets          DesignAsset[]

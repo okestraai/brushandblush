@@ -36,6 +36,7 @@ import {
   linePrice,
   priceBundle,
   priceGroupPack,
+  scopeCatalog,
   supplyFor,
   supplySavingCents,
   supplySetsNeeded,
@@ -196,7 +197,9 @@ export class CartService {
   }
 
   async compute(cart: CartRow | null, opts: { email?: string; viewer: Viewer | null; draftIds?: Set<string> }): Promise<ComputedCart> {
-    const catalog = await this.pricing.catalog();
+    // SIZE-2: kit lines may use kits-only sizes; single lines and builder group packs are priced without them.
+    const catalog = await this.pricing.catalog('kits');
+    const singleCat = scopeCatalog(catalog, 'single');
     const maxCopies = catalog.settings.maxCopies;
     if (!cart || cart.items.length === 0) {
       return {
@@ -330,15 +333,15 @@ export class CartService {
       let breakdown: CartLine['breakdown'] = [];
       if (design) {
         const sel = selectionOf(item);
-        blocks = blocksFor(catalog, design, sel);
+        blocks = blocksFor(singleCat, design, sel);
         for (const p of item.kitType === 'download' ? [] : picksOf(item)) {
           const a = addOnById(catalog, p.id);
           if (a && !blocks.some((b) => b.field === 'addOns') && (addOnDemand.get(p.id) ?? 0) > a.stock) {
             blocks.push({ field: 'addOns', reasonCode: 'add_on_sold_out', reason: `${a.name}: only ${Math.max(0, a.stock)} left across your cart`.slice(0, 60) });
           }
         }
-        if (catalog.sizes.some((s) => s.id === item.sizeId)) {
-          const lp = linePrice(catalog, design, sel);
+        if (singleCat.sizes.some((s) => s.id === item.sizeId)) {
+          const lp = linePrice(singleCat, design, sel);
           price = lp.cents;
           breakdown = lp.breakdown;
         }
@@ -356,7 +359,7 @@ export class CartService {
       let reason = 'A design in this pack is no longer available.';
       if (ok) {
         try {
-          gp = priceGroupPack(catalog, {
+          gp = priceGroupPack(parent.bundleId ? catalog : singleCat, {
             headCount: parent.headCount ?? 2,
             sizeId: parent.sizeId,
             mediumId: parent.mediumId!,
@@ -791,7 +794,7 @@ export class CartService {
   /** CFG-7 group pack: head count, one design or a mix, shared supplies sized to the head count. */
   async addGroupPack(cart: CartRow, req: GroupPackRequest, viewer: Viewer | null, bundleId: string | null = null): Promise<void> {
     if (!(await this.settings.get('GROUP_PACKS_ENABLED'))) throw new ApiException(HttpStatus.FORBIDDEN, 'group_packs_disabled', 'Group packs are not available right now');
-    const catalog = await this.pricing.catalog();
+    const catalog = await this.pricing.catalog(bundleId ? 'kits' : 'single');
     const copies = req.designs.reduce((n, d) => n + d.copies, 0);
     if (req.headCount > catalog.settings.maxCopies || copies > catalog.settings.maxCopies) {
       throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, 'events_form_required', `For more than ${catalog.settings.maxCopies} people, tell us about your event`, {

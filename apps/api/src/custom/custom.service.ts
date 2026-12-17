@@ -456,7 +456,7 @@ export class CustomService {
     const d = await this.ownDesign(userId, id);
     const dto = await this.designDto(d);
     const [sizes, mediums] = await Promise.all([
-      this.prisma.sizeOption.findMany({ where: { id: { in: d.sizes.map((s) => s.sizeId) } }, orderBy: { sortOrder: 'asc' } }),
+      this.prisma.sizeOption.findMany({ where: { id: { in: d.sizes.map((s) => s.sizeId) }, kitsOnly: false }, orderBy: { sortOrder: 'asc' } }),
       this.prisma.medium.findMany({ where: { id: { in: d.mediums.map((m) => m.mediumId) } }, orderBy: { sortOrder: 'asc' } }),
     ]);
     return {

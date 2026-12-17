@@ -3,7 +3,7 @@ import { canReadDesign, isAdultRating, type CollectionAudience, type DesignRatin
 import { PrismaService } from '../prisma/prisma.service';
 import { SettingsService } from '../settings/settings.service';
 import { ApiException } from '../common/api-exception';
-import { buildQuote, defaultSelection, type PricingCatalog, type PricingDesign, type Selection } from './pricing-engine';
+import { buildQuote, defaultSelection, scopeCatalog, type PricingCatalog, type PricingDesign, type Selection, type SizeScope } from './pricing-engine';
 
 export interface LoadedDesign extends PricingDesign {
   slug: string;
@@ -31,7 +31,8 @@ export class PricingService {
     private readonly settings: SettingsService,
   ) {}
 
-  async catalog(): Promise<PricingCatalog> {
+  /** SIZE-2: `single` (default) leaves out kits-only sizes; kits and art bundles ask for `kits`. */
+  async catalog(scope: SizeScope = 'single'): Promise<PricingCatalog> {
     const [sizes, mediums, supplies, rules, s] = await Promise.all([
       this.prisma.sizeOption.findMany({ where: { active: true }, orderBy: { sortOrder: 'asc' } }),
       this.prisma.medium.findMany({ where: { active: true }, orderBy: { sortOrder: 'asc' } }),
@@ -39,7 +40,7 @@ export class PricingService {
       this.prisma.compatibilityRule.findMany(),
       this.pricingSettings(),
     ]);
-    return {
+    return scopeCatalog({
       sizes: sizes.map((z) => ({
         id: z.id,
         code: z.code,
@@ -51,12 +52,13 @@ export class PricingService {
         additionalCopyCents: z.additionalCopyCents,
         isDefault: z.isDefault,
         sortOrder: z.sortOrder,
+        kitsOnly: z.kitsOnly,
       })),
       mediums: mediums.map((m) => ({ id: m.id, code: m.code, name: m.name, surface: m.surface, inkProfile: m.inkProfile, kidsSafe: m.kidsSafe, surchargeCents: m.surchargeCents, sortOrder: m.sortOrder })),
       supplies: supplies.map((x) => ({ id: x.id, mediumId: x.mediumId, kind: x.kind, name: x.name, sku: x.sku, setSize: x.setSize, stock: x.stock, priceCents: x.priceCents, kidsSafe: x.kidsSafe, fitsSizeId: x.fitsSizeId })),
       rules: rules.map((r) => ({ sizeId: r.sizeId, mediumId: r.mediumId, detailLevel: r.detailLevel, audience: r.audience, format: r.format, kitType: r.kitType, allowed: r.allowed, reasonCode: r.reasonCode, reason: r.reason })),
       settings: s,
-    };
+    }, scope);
   }
 
   async pricingSettings(): Promise<PricingCatalog['settings']> {

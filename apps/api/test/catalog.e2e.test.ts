@@ -72,7 +72,7 @@ describe('Catalog API (CAT-1, CAT-2, CAT-3, CAT-4, CAT-6, CAT-7, CAT-8, STO-1, S
     const make = async (
       key: string,
       over: Partial<Prisma.DesignUncheckedCreateInput>,
-      sizes: string[] = ['8x10'],
+      sizes: string[] = ['11x14'],
       mediums: string[] = ['coloured_pencils'],
     ) => {
       const slug = `t-cat-${key}-${TOKEN}`;
@@ -104,11 +104,12 @@ describe('Catalog API (CAT-1, CAT-2, CAT-3, CAT-4, CAT-6, CAT-7, CAT-8, STO-1, S
       return d;
     };
 
-    // Visible couples designs: P1 from $6 (8x10 download), P2 from $9 (16x20), P3 from $5 (5x7).
-    await make('p1', { popularity: 900, publishedAt: new Date(Date.now() - 3 * 86400_000), pairing: 'two_women', detailLevel: 'medium', title: `Pier walk ${TOKEN}` }, ['8x10', '16x20'], ['watercolour', 'coloured_pencils']);
+    // Visible couples designs: P1 from $7 (11x14 download), P2 from $9 (16x20), P3 from $7 (11x14).
+    // 5x7 and 8x10 are linked but inactive (not on sale): they never show and never set a from-price.
+    await make('p1', { popularity: 900, publishedAt: new Date(Date.now() - 3 * 86400_000), pairing: 'two_women', detailLevel: 'medium', title: `Pier walk ${TOKEN}` }, ['8x10', '11x14', '16x20'], ['watercolour', 'coloured_pencils']);
     await make('p2', { popularity: 800, publishedAt: new Date(Date.now() - 1 * 86400_000), orientation: 'landscape', title: `Kitchen dance </title><script>x</script> ${TOKEN}` }, ['16x20'], ['acrylic']);
-    await make('p3', { popularity: 700, publishedAt: new Date(Date.now() - 2 * 86400_000), pairing: 'two_men', detailLevel: 'intricate', description: `Lighthouse picnic marmalade.` }, ['5x7'], ['markers']);
-    await make('k1', { audience: 'kids', popularity: 950, title: `Dino friends ${TOKEN}` }, ['8x10'], ['crayons', 'acrylic']);
+    await make('p3', { popularity: 700, publishedAt: new Date(Date.now() - 2 * 86400_000), pairing: 'two_men', detailLevel: 'intricate', description: `Lighthouse picnic marmalade.` }, ['5x7', '11x14'], ['markers']);
+    await make('k1', { audience: 'kids', popularity: 950, title: `Dino friends ${TOKEN}` }, ['11x14'], ['crayons', 'acrylic']);
     for (const s of HIDDEN_STATUSES) await make(`h-${s}`, { status: s, popularity: 10_000 });
     await make('custom', {
       isCustom: true,
@@ -171,12 +172,15 @@ describe('Catalog API (CAT-1, CAT-2, CAT-3, CAT-4, CAT-6, CAT-7, CAT-8, STO-1, S
     it('CAT-3 sorts by popular, newest and price', async () => {
       expect(await q('sort=popular')).toEqual([ids.p1, ids.p2, ids.p3]);
       expect(await q('sort=newest')).toEqual([ids.p2, ids.p3, ids.p1]);
-      expect(await q('sort=price_asc')).toEqual([ids.p3, ids.p1, ids.p2]);
+      expect(await q('sort=price_asc')).toEqual([ids.p1, ids.p3, ids.p2]);
       expect(await q('sort=price_desc')).toEqual([ids.p2, ids.p1, ids.p3]);
     });
 
     it('CAT-1 / CAT-6 filters by size, orientation, detail, medium and pairing (multi-select)', async () => {
       expect(await q('size=16x20')).toEqual([ids.p1, ids.p2]);
+      // Sizes not on sale never match (11 x 14 and 16 x 20 only).
+      expect(await q('size=8x10')).toEqual([]);
+      expect(await q('size=5x7')).toEqual([]);
       expect(await q('orientation=landscape')).toEqual([ids.p2]);
       expect(await q('detailLevel=intricate')).toEqual([ids.p3]);
       expect(await q('medium=watercolour')).toEqual([ids.p1]);
@@ -205,9 +209,9 @@ describe('Catalog API (CAT-1, CAT-2, CAT-3, CAT-4, CAT-6, CAT-7, CAT-8, STO-1, S
     it('fromPriceCents is the lowest (download) price across supported sizes', async () => {
       const res = (await t.http().get(`/api/catalog/designs?q=${TOKEN}`).expect(200)).body as DesignListResponse;
       const price = Object.fromEntries(res.items.map((i) => [i.id, i.fromPriceCents]));
-      expect(price[ids.p1]).toBe(600);
+      expect(price[ids.p1]).toBe(700);
       expect(price[ids.p2]).toBe(900);
-      expect(price[ids.p3]).toBe(500);
+      expect(price[ids.p3]).toBe(700);
     });
   });
 
@@ -276,9 +280,9 @@ describe('Catalog API (CAT-1, CAT-2, CAT-3, CAT-4, CAT-6, CAT-7, CAT-8, STO-1, S
     it('CAT-4 returns sizes, recommended mediums, from-price and previews', async () => {
       const d = (await t.http().get(`/api/catalog/designs/${slugs.p1}`).expect(200)).body as DesignDetail;
       expect(d.id).toBe(ids.p1);
-      expect(d.sizes.map((s) => s.code)).toEqual(['8x10', '16x20']);
+      expect(d.sizes.map((s) => s.code)).toEqual(['11x14', '16x20']);
       expect(d.recommendedMediums.map((m) => m.code).sort()).toEqual(['coloured_pencils', 'watercolour']);
-      expect(d.fromPriceCents).toBe(600);
+      expect(d.fromPriceCents).toBe(700);
       expect(d.previewUrl).toBe(`/api/assets/previews/${previewAssetId}`);
       expect(d.collectionName).toBe('Couples');
     });

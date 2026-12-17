@@ -655,3 +655,17 @@ The owner asked for "a proper ordering set up, where during order, they can add 
   sessions because they create no Stripe customer (it logs one line each). The hosted payment page shows the
   account's DocuIntelli branding; a separate Stripe account would fix that and the descriptor. `STRIPE_TAX_ENABLED`
   stays off, so no sales tax is collected yet.
+
+## 2026-12-16 Sizes: 11 x 14 and 16 x 20 for single designs; kits keep 5 x 7 and 8 x 10 (SIZE-2)
+- **Owner:** "Update available sizes for all designs to 11 x 14 in and 16 x 20 in. Remove all other size", then "for
+  kits you can leave the two smaller sizes".
+- **Kits-only, not deleted:** the 5 x 7 and 8 x 10 rows stay active with `kits_only = true`. Kits, group kits and
+  art bundles price from `PricingService.catalog('kits')`; the design page, catalogue filters and from-prices, the
+  group-pack builder and custom outlines use the `single` scope, which leaves them out. Deleting the rows was not an
+  option: assets, carts and past orders reference them (Restrict), and kits still sell them.
+- **Designs keep their gate links** to every size they passed (SIZE-1), so a kit at 8 x 10 still checks each design;
+  the seeding pipeline still gates all four sizes.
+- **11 x 14 is the default.** A single line already in a cart at 5 x 7 or 8 x 10 shows as unavailable and blocks
+  checkout; a request for a kits-only size on a single design snaps to the default, like any size a design doesn't
+  offer. The 8 x 10 frame is withdrawn (frames are a single-design extra).
+- The migration sets the flags and the default on deploy, so production needs no reseed.

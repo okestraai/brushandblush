@@ -154,7 +154,7 @@ export async function runSeed(prisma: PrismaClient, env: Env, opts: SeedOptions 
     mediumIds[m.code] = row.id;
   }
   for (const s of SUPPLIES) {
-    const data = { mediumId: s.medium ? mediumIds[s.medium] : null, kind: s.kind, name: s.name, setSize: s.setSize, priceCents: s.priceCents, kidsSafe: s.kidsSafe, stock: s.stock, fitsSizeId: s.fitsSize ? sizeIds[s.fitsSize] : null };
+    const data = { mediumId: s.medium ? mediumIds[s.medium] : null, kind: s.kind, name: s.name, setSize: s.setSize, priceCents: s.priceCents, kidsSafe: s.kidsSafe, stock: s.stock, fitsSizeId: s.fitsSize ? sizeIds[s.fitsSize] : null, active: s.active ?? true };
     await prisma.supplyItem.upsert({ where: { sku: s.sku }, create: { sku: s.sku, ...data }, update: data });
   }
   // Rules have no natural key: replace the set wholesale.
@@ -211,7 +211,8 @@ export async function runSeed(prisma: PrismaClient, env: Env, opts: SeedOptions 
 
   // ── sample designs ────────────────────────────────────────────────────────
   let designCount = 0;
-  const allSizeCodes = SIZES.map((s) => s.code);
+  // Every active size the gate passed is linked, kits-only ones too: kits check them per design (SIZE-1, SIZE-2).
+  const allSizeCodes: string[] = SIZES.filter((s) => s.active).map((s) => s.code);
   const showcase = loadShowcase();
   let held = 0;
   // One row per design with resolved attributes: SAMPLE_SCENES derive theirs from position (n % 3, n % 2, as

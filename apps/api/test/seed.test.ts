@@ -79,10 +79,14 @@ describe('Seed integrity (PRD §4, §5)', () => {
     expect(pairings.map((p) => p.pairing).sort()).toEqual(['two_men', 'two_women', 'woman_man']);
   });
 
-  it('loads the four sizes with 8 x 10 as the default and integer-cent prices', async () => {
+  it('SIZE-2 loads four sizes: 11 x 14 (default) and 16 x 20 sell singly, 5 x 7 and 8 x 10 are kits-only; integer-cent prices', async () => {
     const sizes = await prisma.sizeOption.findMany({ orderBy: { sortOrder: 'asc' } });
     expect(sizes.map((s) => s.code)).toEqual(['5x7', '8x10', '11x14', '16x20']);
-    expect(sizes.filter((s) => s.isDefault).map((s) => s.code)).toEqual(['8x10']);
+    expect(sizes.every((s) => s.active)).toBe(true);
+    expect(sizes.filter((s) => s.kitsOnly).map((s) => s.code)).toEqual(['5x7', '8x10']);
+    expect(sizes.filter((s) => s.isDefault).map((s) => s.code)).toEqual(['11x14']);
+    // Frames are a single-design extra: no 8 x 10 frame is sold.
+    expect((await prisma.supplyItem.findUniqueOrThrow({ where: { sku: 'ADD-FRAME-8X10' } })).active).toBe(false);
     for (const s of sizes) {
       expect(Number.isInteger(s.basePriceCents) && s.basePriceCents > 0).toBe(true);
       expect(Number.isInteger(s.downloadPriceCents) && s.downloadPriceCents > 0).toBe(true);

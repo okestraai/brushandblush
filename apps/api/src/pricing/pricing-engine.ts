@@ -38,6 +38,8 @@ export interface PricingSize {
   additionalCopyCents: number;
   isDefault: boolean;
   sortOrder: number;
+  /** SIZE-2: sold only inside kits and art bundles. Absent = false. */
+  kitsOnly?: boolean;
 }
 
 export interface PricingMedium {
@@ -136,6 +138,15 @@ export const PRINT_ON: Record<string, string> = {
 };
 
 // ─── Lookups ───────────────────────────────────────────────────────────────────
+
+/**
+ * SIZE-2: the catalogue a pricing path may sell from. `single` (a design on its own, the group-pack builder) drops
+ * kits-only sizes; `kits` (curated kits, group kits, art bundles) keeps every active size.
+ */
+export type SizeScope = 'single' | 'kits';
+export function scopeCatalog(cat: PricingCatalog, scope: SizeScope): PricingCatalog {
+  return scope === 'kits' ? cat : { ...cat, sizes: cat.sizes.filter((s) => !s.kitsOnly) };
+}
 
 export const sizeById = (cat: PricingCatalog, id: string) => cat.sizes.find((s) => s.id === id || s.code === id);
 export const mediumById = (cat: PricingCatalog, id: string | null | undefined) =>

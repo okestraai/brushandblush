@@ -24,7 +24,7 @@ export const SUMMARY_INCLUDE = {
   collection: { select: { slug: true } },
   category: { select: { slug: true } },
   assets: { where: { kind: { in: ['preview', 'coloured_example'] }, container: 'previews' }, select: { id: true, kind: true }, orderBy: { createdAt: 'asc' } },
-  sizes: { select: { size: { select: { downloadPriceCents: true, basePriceCents: true, active: true } } } },
+  sizes: { select: { size: { select: { downloadPriceCents: true, basePriceCents: true, active: true, kitsOnly: true } } } },
 } satisfies Prisma.DesignInclude;
 export type SummaryRow = Prisma.DesignGetPayload<{ include: typeof SUMMARY_INCLUDE }>;
 
@@ -50,7 +50,8 @@ export class CatalogService {
 
   // ─── mapping ─────────────────────────────────────────────────────────────────
   fromPrice(row: Pick<SummaryRow, 'sizes'>): number {
-    const prices = row.sizes.filter((s) => s.size.active).map((s) => s.size.downloadPriceCents);
+    // SIZE-2: kits-only sizes are not sold for a design on its own, so they never set its from-price.
+    const prices = row.sizes.filter((s) => s.size.active && !s.size.kitsOnly).map((s) => s.size.downloadPriceCents);
     return prices.length ? Math.min(...prices) : 0;
   }
 
@@ -109,7 +110,7 @@ export class CatalogService {
 
   async filters(): Promise<FilterOptions> {
     const [sizes, mediums] = await Promise.all([
-      this.prisma.sizeOption.findMany({ where: { active: true }, orderBy: { sortOrder: 'asc' } }),
+      this.prisma.sizeOption.findMany({ where: { active: true, kitsOnly: false }, orderBy: { sortOrder: 'asc' } }),
       this.prisma.medium.findMany({ where: { active: true }, orderBy: { sortOrder: 'asc' } }),
     ]);
     return {
@@ -164,7 +165,7 @@ export class CatalogService {
     if (q.pairing?.length && audience === 'couples') parts.push(Prisma.sql`d.pairing::text = ANY(${q.pairing}::text[])`);
     if (q.ageBand?.length && audience === 'kids') parts.push(Prisma.sql`d.age_band::text = ANY(${q.ageBand}::text[])`);
     if (q.size?.length) {
-      parts.push(Prisma.sql`EXISTS (SELECT 1 FROM design_sizes ds JOIN size_options so ON so.id = ds.size_id WHERE ds.design_id = d.id AND so.active AND so.code = ANY(${q.size}::text[]))`);
+      parts.push(Prisma.sql`EXISTS (SELECT 1 FROM design_sizes ds JOIN size_options so ON so.id = ds.size_id WHERE ds.design_id = d.id AND so.active AND NOT so.kits_only AND so.code = ANY(${q.size}::text[]))`);
     }
     if (q.medium?.length) {
       parts.push(Prisma.sql`EXISTS (SELECT 1 FROM design_mediums dm JOIN mediums m ON m.id = dm.medium_id WHERE dm.design_id = d.id AND m.active AND m.code = ANY(${q.medium}::text[]))`);
@@ -189,7 +190,7 @@ export class CatalogService {
     const rows = await this.prisma.$queryRaw<Array<{ id: string; total: bigint }>>`
       WITH base AS (
         SELECT d.id, d.popularity, d.published_at, ${rank} AS rank,
-          (SELECT MIN(so.download_price_cents) FROM design_sizes ds JOIN size_options so ON so.id = ds.size_id AND so.active WHERE ds.design_id = d.id) AS from_price
+          (SELECT MIN(so.download_price_cents) FROM design_sizes ds JOIN size_options so ON so.id = ds.size_id AND so.active AND NOT so.kits_only WHERE ds.design_id = d.id) AS from_price
         FROM designs d
         WHERE ${where}
       )
@@ -236,7 +237,7 @@ export class CatalogService {
     const coloured = row.assets.find((a) => a.kind === 'coloured_example');
     const sizes = row.sizes
       .map((s) => s.size)
-      .filter((s) => s.active)
+      .filter((s) => s.active && !s.kitsOnly)
       .sort((a, b) => a.sortOrder - b.sortOrder);
     // CFG-6: kids designs only recommend kids-safe media (the configurator still shows others disabled with a reason).
     const mediums = row.mediums

@@ -18,10 +18,12 @@ Paper/canvas is chosen from the medium (CFG-1), so its cost is the per-sheet sur
 
 | Size | First copy | Each additional copy | Download (PDF + PNG) |
 |---|---|---|---|
-| 5 x 7 | $12 | +$7 | $5 |
-| 8 x 10 (default) | $18 | +$10 | $6 |
-| 11 x 14 | $26 | +$15 | $7 |
+| 5 x 7 (kits only) | $12 | +$7 | $5 |
+| 8 x 10 (kits only) | $18 | +$10 | $6 |
+| 11 x 14 (default) | $26 | +$15 | $7 |
 | 16 x 20 | $38 | +$22 | $9 |
+
+SIZE-2 (2026-12-16): a design on its own, the group-pack builder and custom outlines sell at 11 x 14 and 16 x 20 only. 5 x 7 and 8 x 10 are sold inside kits and art bundles only (`size_options.kits_only`). The 8 x 10 frame is withdrawn.
 
 Customers choose the number of copies (default 2 for Couples designs, 1 elsewhere). 11 x 14 and 16 x 20 show a hint that one large sheet can be shared.
 
@@ -103,6 +105,8 @@ group kit                    = a group pack (below): head count spread over the 
 Gift message card and price-free packing slip: free.
 
 ## Worked examples (8 x 10)
+
+These show how the price is built. Since SIZE-2 an 8 x 10 design is sold only inside a kit; the same rules apply at 11 x 14 (for example 2 copies, watercolour, Full kit = $26 + $15 + $14 + 2 x $4 = $63).
 
 | Order | Price |
 |---|---|

@@ -4,11 +4,15 @@
  */
 import type { CollectionAudience, DetailLevel, InkProfile, Pairing, AgeBand, Orientation, KitFormat, KitType } from '@prisma/client';
 
+/**
+ * SIZE-2 (owner decision 2026-12-16, DECISIONS.md): a design on its own sells at 11 x 14 and 16 x 20 only; kits and
+ * art bundles also keep 5 x 7 and 8 x 10 (`kitsOnly`). 11 x 14 is the default.
+ */
 export const SIZES = [
-  { code: '5x7', label: '5 x 7 in', widthIn: 5, heightIn: 7, aspectRatio: '5:7', basePriceCents: 1200, downloadPriceCents: 500, additionalCopyCents: 700, isDefault: false, sortOrder: 1 },
-  { code: '8x10', label: '8 x 10 in', widthIn: 8, heightIn: 10, aspectRatio: '4:5', basePriceCents: 1800, downloadPriceCents: 600, additionalCopyCents: 1000, isDefault: true, sortOrder: 2 },
-  { code: '11x14', label: '11 x 14 in', widthIn: 11, heightIn: 14, aspectRatio: '11:14', basePriceCents: 2600, downloadPriceCents: 700, additionalCopyCents: 1500, isDefault: false, sortOrder: 3 },
-  { code: '16x20', label: '16 x 20 in', widthIn: 16, heightIn: 20, aspectRatio: '4:5', basePriceCents: 3800, downloadPriceCents: 900, additionalCopyCents: 2200, isDefault: false, sortOrder: 4 },
+  { code: '5x7', label: '5 x 7 in', widthIn: 5, heightIn: 7, aspectRatio: '5:7', basePriceCents: 1200, downloadPriceCents: 500, additionalCopyCents: 700, isDefault: false, sortOrder: 1, active: true, kitsOnly: true },
+  { code: '8x10', label: '8 x 10 in', widthIn: 8, heightIn: 10, aspectRatio: '4:5', basePriceCents: 1800, downloadPriceCents: 600, additionalCopyCents: 1000, isDefault: false, sortOrder: 2, active: true, kitsOnly: true },
+  { code: '11x14', label: '11 x 14 in', widthIn: 11, heightIn: 14, aspectRatio: '11:14', basePriceCents: 2600, downloadPriceCents: 700, additionalCopyCents: 1500, isDefault: true, sortOrder: 3, active: true, kitsOnly: false },
+  { code: '16x20', label: '16 x 20 in', widthIn: 16, heightIn: 20, aspectRatio: '4:5', basePriceCents: 3800, downloadPriceCents: 900, additionalCopyCents: 2200, isDefault: false, sortOrder: 4, active: true, kitsOnly: false },
 ] as const;
 
 export const MEDIUMS: Array<{ code: string; name: string; surface: string; inkProfile: InkProfile; kidsSafe: boolean; surchargeCents: number; sortOrder: number }> = [
@@ -19,7 +23,7 @@ export const MEDIUMS: Array<{ code: string; name: string; surface: string; inkPr
   { code: 'acrylic', name: 'Acrylic', surface: 'Canvas panel', inkProfile: 'waterproof', kidsSafe: false, surchargeCents: 900, sortOrder: 5 },
 ];
 
-export const SUPPLIES: Array<{ sku: string; medium: string | null; kind: 'supply_set' | 'add_on'; name: string; setSize: number | null; priceCents: number; kidsSafe: boolean; stock: number; fitsSize?: string }> = [
+export const SUPPLIES: Array<{ sku: string; medium: string | null; kind: 'supply_set' | 'add_on'; name: string; setSize: number | null; priceCents: number; kidsSafe: boolean; stock: number; fitsSize?: string; active?: boolean }> = [
   { sku: 'PEN-12', medium: 'coloured_pencils', kind: 'supply_set', name: 'Coloured pencil set (12) + sharpener', setSize: 12, priceCents: 900, kidsSafe: true, stock: 500 },
   { sku: 'PEN-24', medium: 'coloured_pencils', kind: 'supply_set', name: 'Coloured pencil set (24) + sharpener', setSize: 24, priceCents: 1500, kidsSafe: true, stock: 500 },
   { sku: 'CRY-12-W', medium: 'crayons', kind: 'supply_set', name: 'Washable crayon set (12)', setSize: 12, priceCents: 600, kidsSafe: true, stock: 500 },
@@ -32,7 +36,7 @@ export const SUPPLIES: Array<{ sku: string; medium: string | null; kind: 'supply
   { sku: 'WTC-PAN-W', medium: 'watercolour', kind: 'supply_set', name: 'Washable paint pan set, two brushes, mixing tray', setSize: 12, priceCents: 1300, kidsSafe: true, stock: 400 },
   { sku: 'ACR-POT', medium: 'acrylic', kind: 'supply_set', name: 'Acrylic paint pots, three brushes, palette', setSize: 12, priceCents: 2200, kidsSafe: false, stock: 300 },
   { sku: 'ADD-BRUSH', medium: null, kind: 'add_on', name: 'Extra brush set', setSize: null, priceCents: 600, kidsSafe: true, stock: 800 },
-  { sku: 'ADD-FRAME-8X10', medium: null, kind: 'add_on', name: 'Frame, 8 x 10', setSize: null, priceCents: 1800, kidsSafe: true, stock: 200, fitsSize: '8x10' },
+  { sku: 'ADD-FRAME-8X10', medium: null, kind: 'add_on', name: 'Frame, 8 x 10', setSize: null, priceCents: 1800, kidsSafe: true, stock: 200, fitsSize: '8x10', active: false },
   { sku: 'ADD-FRAME-11X14', medium: null, kind: 'add_on', name: 'Frame, 11 x 14', setSize: null, priceCents: 2600, kidsSafe: true, stock: 200, fitsSize: '11x14' },
   { sku: 'ADD-FRAME-16X20', medium: null, kind: 'add_on', name: 'Frame, 16 x 20', setSize: null, priceCents: 3800, kidsSafe: true, stock: 100, fitsSize: '16x20' },
   { sku: 'ADD-APRON', medium: null, kind: 'add_on', name: 'Apron', setSize: null, priceCents: 1200, kidsSafe: true, stock: 300 },
