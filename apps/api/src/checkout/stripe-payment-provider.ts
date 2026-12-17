@@ -80,7 +80,12 @@ export class StripePaymentProvider implements PaymentProvider {
         // The Stripe account is shared with another Okestra product (DECISIONS 2026-12-16): tag every payment with the
         // store and put Brush & Blush on the card statement.
         metadata: { reference: input.reference, store: "brushblush" },
-        payment_intent_data: { metadata: { reference: input.reference, store: "brushblush" }, statement_descriptor_suffix: "BRUSHBLUSH" },
+        payment_intent_data: {
+          // Shows in the Description column of the Stripe payments list, next to DocuIntelli's own payments.
+          description: `Brush & Blush order (checkout ${input.reference})`,
+          metadata: { reference: input.reference, store: "brushblush" },
+          statement_descriptor_suffix: "BRUSHBLUSH",
+        },
         success_url: input.successUrl,
         cancel_url: input.cancelUrl,
       },
