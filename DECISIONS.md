@@ -648,3 +648,10 @@ The owner asked for "a proper ordering set up, where during order, they can add 
 - **Live before payments (2026-12-16, owner: "publish without stripe key"):** new `PAYMENT_DRIVER=none`, allowed in
   production. The store, kits, cart and accounts work; checkout is closed whatever the admin Payments switch says
   (`CheckoutService.paymentsOpen`) and every payment webhook route is 404. Switch to `stripe` with keys to open it.
+- **Stripe: the Okestra account shared with DocuIntelli, live (2026-12-16, owner: "use the same stripe information
+  from docuintelli").** Supersedes test mode and `PAYMENT_DRIVER=none` the same day. Brush & Blush has its own
+  webhook endpoint and secret; every payment carries `metadata.store=brushblush` and the statement suffix
+  `BRUSHBLUSH` (statements read `DOCUINTELL* BRUSHBLUSH`, 22 characters). DocuIntelli's webhook ignores our
+  sessions because they create no Stripe customer (it logs one line each). The hosted payment page shows the
+  account's DocuIntelli branding; a separate Stripe account would fix that and the descriptor. `STRIPE_TAX_ENABLED`
+  stays off, so no sales tax is collected yet.

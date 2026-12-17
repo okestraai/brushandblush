@@ -59,9 +59,9 @@ write `getbrushblush.com.docuintelli.com`. Use a token scoped to this zone (`CLO
 
 ## Payments
 
-**Now:** `PAYMENT_DRIVER=none`: the store is live with checkout closed (owner, 2026-12-16). To open checkout, put a
-Brush & Blush Stripe key in `STRIPE_SECRET_KEY`, create the webhook below, set `STRIPE_WEBHOOK_SECRET`, set
-`PAYMENT_DRIVER=stripe`, then `$C up -d api worker`. Test mode (`sk_test_`) first. Webhook endpoint:
+**Now:** live on the Okestra Stripe account shared with DocuIntelli (DECISIONS 2026-12-16), own webhook endpoint
+(`we_1UnSO…`, metadata store=brushblush). `PAYMENT_DRIVER=none` closes checkout again without other changes.
+Webhook endpoint:
 `https://getbrushblush.com/api/webhooks/payments/stripe` (events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`,
 `checkout.session.expired`, `charge.refunded`); its signing secret is `STRIPE_WEBHOOK_SECRET`.
 `STRIPE_TAX_ENABLED=false` until Stripe Tax is set up on the account.

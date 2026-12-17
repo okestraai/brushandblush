@@ -77,8 +77,10 @@ export class StripePaymentProvider implements PaymentProvider {
           input.shippingCents > 0
             ? [{ shipping_rate_data: { display_name: 'Shipping', type: 'fixed_amount', fixed_amount: { amount: input.shippingCents, currency: 'usd' } } }]
             : undefined,
-        metadata: { reference: input.reference },
-        payment_intent_data: { metadata: { reference: input.reference } },
+        // The Stripe account is shared with another Okestra product (DECISIONS 2026-12-16): tag every payment with the
+        // store and put Brush & Blush on the card statement.
+        metadata: { reference: input.reference, store: "brushblush" },
+        payment_intent_data: { metadata: { reference: input.reference, store: "brushblush" }, statement_descriptor_suffix: "BRUSHBLUSH" },
         success_url: input.successUrl,
         cancel_url: input.cancelUrl,
       },
